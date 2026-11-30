@@ -68,7 +68,7 @@ export const siteConfig = {
   social: {
     instagram: "https://www.instagram.com/ortixdigital/",
     facebook: "https://www.facebook.com/ortixdigital",
-    googleBusinessProfile: "TODO_REPLACE: confirm the full Google Business Profile listing URL",
+    googleBusinessProfile: "https://www.google.com/maps/place/Ortix+Digital/@13.0974886,77.5753097,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae197a5d9d3e7d:0x595185c614187983!8m2!3d13.0974886!4d77.5778846!16s%2Fg%2F11p3305vjw",
     linkedin: "",
   },
   services: [
