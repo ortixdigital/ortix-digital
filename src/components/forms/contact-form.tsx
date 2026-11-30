@@ -16,10 +16,10 @@ const initialState: EnquiryState = {};
 
 type EnquiryIntent = "consultation" | "audit" | "quote";
 const submitLabels = {
-  default: "Prepare WhatsApp message",
-  compact: "Request a Free Consultation",
-  "audit-popup": "Request My Free Audit",
-} as const;
+  consultation: "Request a Free Consultation",
+  audit: "Request My Free Audit",
+  quote: "Request a Custom Quote",
+} satisfies Record<EnquiryIntent, string>;
 
 function trackEnquiry(event: "enquiry_prepared" | "enquiry_whatsapp_clicked", intent: EnquiryIntent) {
   const { dataLayer } = window as Window & { dataLayer?: unknown[] };
@@ -28,9 +28,8 @@ function trackEnquiry(event: "enquiry_prepared" | "enquiry_whatsapp_clicked", in
 
 export function ContactForm({
   intent = "consultation",
-  presentation = "default",
-}: { intent?: EnquiryIntent; presentation?: keyof typeof submitLabels } = {}) {
-  const auditPopup = presentation === "audit-popup";
+  auditPopup = false,
+}: { intent?: EnquiryIntent; auditPopup?: boolean } = {}) {
   const id = useId();
   const spamTrap = useRef<HTMLInputElement>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -84,7 +83,6 @@ export function ContactForm({
         <button className="button outline" type="button" onClick={() => setDismissedReview(state)}>Edit details</button>
       </div>
     </div> : <>
-      {presentation === "default" && <p className="form-wide form-note">This form prepares your message. You’ll review and send it in WhatsApp to complete your enquiry. <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>}
       <div className="contact-form-fields">
         {fields.map(({ name, label, ...props }) => <label key={name}>
           {label}{!auditPopup && !("required" in props) && " (optional)"}
@@ -100,9 +98,9 @@ export function ContactForm({
       <div hidden><label>Leave this field empty<input ref={spamTrap} name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="contact-form-actions">
         <button type="submit" disabled={pending} className="button form-wide">
-          {pending ? "Preparing..." : submitLabels[presentation]}
+          {pending ? "Preparing..." : submitLabels[intent]}
         </button>
-        {presentation !== "default" && <p className="form-note">You’ll review and send your {auditPopup ? "request" : "message"} in WhatsApp. <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>}
+        <p className="form-wide form-note">You’ll review and send your request in WhatsApp. <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
       </div>
       {state.message && <p className="form-wide form-error" role="alert">{state.message}</p>}
     </>}

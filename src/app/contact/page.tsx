@@ -36,7 +36,6 @@ export default function ContactPage() {
         <p className="location"><MapPin size={20} aria-hidden="true" />{serviceArea}</p>
         <div className="actions">
           <Link className="text-link" href="#office-location">View office location</Link>
-          <Link className="text-link" href="/locations/yelahanka/">Digital marketing in Yelahanka</Link>
         </div>
         <BusinessLinks />
       </div>

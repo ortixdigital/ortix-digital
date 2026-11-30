@@ -15,7 +15,7 @@ export function AuditDialog({ ref, onClose }: { ref: RefObject<HTMLDialogElement
         </button>
       </div>
       <p id="audit-dialog-description" className="copy">Get a quick review of your website, search visibility, and enquiry flow.</p>
-      <ContactForm intent="audit" presentation="audit-popup" />
+      <ContactForm intent="audit" auditPopup />
     </div>
   </dialog>;
 }
