@@ -1,0 +1,63 @@
+.related-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.related-service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 14px;
+  height: 100%;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #6d001a;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top right, #3a000e, #100406 68%);
+  color: white;
+  text-decoration: none;
+  transition: border-color .2s, box-shadow .2s, translate .2s;
+}
+
+.related-service-card:hover {
+  translate: 0 -3px;
+  border-color: #a92741;
+  box-shadow: 0 12px 30px #6d001a24;
+}
+
+.related-service-card:focus-visible {
+  outline-color: var(--burgundy);
+}
+
+.related-service-card h3 {
+  text-wrap: initial;
+}
+
+.related-service-card p {
+  color: #e0ced2;
+  line-height: 1.55;
+}
+
+.related-service-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  aspect-ratio: 1;
+  border: 1px solid #a92741;
+  border-radius: 12px;
+  background: var(--deep-gradient);
+}
+
+.related-service-icon svg {
+  width: 28px;
+}
+
+.related-service-action {
+  margin-top: auto;
+  border-color: #b65f75;
+  text-decoration: none;
+}
+
+.related-service-card:is(:hover, :focus-visible) .related-service-action {
+  background: #900d2b;
+}

@@ -16,6 +16,9 @@
 }
 
 .blog-article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
   margin-top: 22px;
   color: #e0ced2;
   font-size: .9rem;
@@ -82,12 +85,71 @@
 }
 
 .blog-article-body {
+  min-width: 0;
   max-width: 69ch;
 }
 
 .blog-article-body h2 {
   margin-top: 38px;
   color: black;
+}
+
+.blog-article-body h3 {
+  margin-top: 20px;
+  margin-bottom: 6px;
+  color: #21191c;
+  font-size: 1.12rem;
+}
+
+.blog-article-content p + p {
+  margin-top: 12px;
+}
+
+.blog-article-content ol {
+  list-style: decimal;
+  padding-inline-start: 1.4rem;
+}
+
+.blog-audit-criteria,
+.blog-draft-details,
+.blog-article-follow-up {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f8edf0;
+}
+
+:is(.blog-audit-criteria, .blog-draft-details) dt {
+  color: var(--burgundy);
+  font-weight: 750;
+}
+
+:is(.blog-audit-criteria, .blog-draft-details) dd + dt { margin-top: 10px; }
+.blog-article-follow-up ul { margin-top: 8px; }
+
+.blog-checklist-table {
+  margin-top: 14px;
+  overflow-x: auto;
+  border: 1px solid #ded4d6;
+  border-radius: 10px;
+}
+
+.blog-checklist-table table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+.blog-checklist-table :is(th, td) { padding: 10px 12px; text-align: start; vertical-align: top; }
+.blog-checklist-table thead { background: #f8edf0; color: var(--burgundy); }
+.blog-checklist-table tbody tr { border-top: 1px solid #ded4d6; }
+.blog-checklist-table tbody th { min-width: 9rem; }
+.blog-checklist-table td:last-child { width: 20%; }
+
+.blog-checklist-copy { display: grid; justify-items: start; gap: 8px; margin-top: 12px; }
+.blog-checklist-copy [role="status"]:empty { margin: 0; }
+.blog-checklist-copy textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #a59e9e;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: .85rem;
 }
 
 .blog-article-cta {

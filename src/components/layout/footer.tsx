@@ -1,8 +1,8 @@
 ﻿import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { servicePath } from "@/data/route-slugs";
-import { serviceGroups } from "@/data/services";
-import { officeDirectionsUrl } from "@/lib/business";
+import { serviceGroups, siteConfig } from "@/lib/siteConfig";
+import { businessOpeningHours, officeDirectionsUrl } from "@/lib/business";
 import { Brand } from "./brand";
 import { BusinessLinks } from "./business-links";
 import { BusinessProfiles } from "./business-profiles";
@@ -21,7 +21,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="shell footer-audit">
         <h2>Find out what’s holding back your enquiries</h2>
-        <Link className="button" href="/audit/">
+        <Link className="button" data-cta="audit" href="/audit/">
           Get a Free Audit <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
@@ -32,18 +32,18 @@ export default function Footer() {
           <BusinessProfiles className="footer-profiles" />
         </div>
 
-        <nav aria-label="Explore Ortix Digital">
+        <nav aria-label={`Explore ${siteConfig.displayName}`}>
           <h2>Explore</h2>
           <ul>{explore.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
         </nav>
 
-        <nav aria-label="Ortix Digital services" className="footer-services">
+        <nav aria-label={`${siteConfig.displayName} services`} className="footer-services">
           <h2>Services</h2>
           <div className="footer-service-groups">
             {serviceGroups.map(({ title, entries }) => (
               <div key={title}>
                 <h3>{title}</h3>
-                <ul>{entries.map(({ slug, title: name }) => <li key={slug}><Link href={servicePath(slug)}>{name}</Link></li>)}</ul>
+                <ul>{entries.map(({ id, name }) => <li key={id}><Link href={servicePath(id)}>{name}</Link></li>)}</ul>
               </div>
             ))}
           </div>
@@ -54,12 +54,13 @@ export default function Footer() {
           <BusinessLinks />
           <a className="footer-location" href={officeDirectionsUrl}>
             <MapPin size={18} aria-hidden="true" />
-            <span>Yelahanka, Bengaluru</span>
+            <span>{siteConfig.address.neighborhood}, {siteConfig.address.locality}</span>
           </a>
+          {businessOpeningHours && <p className="footer-hours">Opening hours: {businessOpeningHours.label}</p>}
         </div>
       </div>
       <div className="shell footer-bottom">
-        <p>© {new Date().getFullYear()} ORTIX DIGITAL</p>
+        <p>© {new Date().getFullYear()} {siteConfig.siteName}</p>
         <nav aria-label="Legal">
           <Link href="/privacy-policy/">Privacy Policy</Link>
           <Link href="/terms-and-conditions/">Terms &amp; Conditions</Link>

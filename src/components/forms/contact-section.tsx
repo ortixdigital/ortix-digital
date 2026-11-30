@@ -6,7 +6,7 @@ export function ContactSection() {
       <div className="contact-intro">
         <h2 id="home-contact-title">Tell Us What You Need Help With</h2>
       </div>
-      <ContactForm />
+      <ContactForm location="homepage" />
     </div>
   </section>;
 }

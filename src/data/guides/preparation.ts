@@ -13,7 +13,7 @@ export const preparation: Record<CoreServiceSlug, ServiceGuide["sections"][numbe
   },
   "google-ads": {
     title: "What to prepare before a Google Ads launch",
-    copy: "List the services you want to advertise, the areas you can cover, and the information your team needs before accepting a lead. Share landing pages and any previous campaign history you can provide. Also decide where enquiries will go and who will respond. A campaign can produce activity quickly, so the follow-up process should be clear before increasing spend.",
+    copy: "Bring your priority service, coverage area, landing pages and any existing campaign history. Tell us what makes an enquiry worth following up and who will handle the responses.",
     topics: [
       ["How to compare Google Ads proposals", "Read the scope for campaign setup, ongoing reviews, conversion tracking and landing-page work. Ask what you will pay the platform, what is included in the management fee, and who is responsible for making changes on the website. Look for an agreed definition of a useful enquiry and a clear explanation of what the first campaign is intended to learn. This makes it easier to compare proposals that offer different levels of support."],
       ["When a landing page needs work first", "Check that a visitor can recognise the offer from the ad and confirm whether it suits them without searching through multiple pages. Include the area served, relevant scope and a clear enquiry option. Test on a phone and send a sample enquiry to confirm it reaches the intended person. If the enquiry route fails or the offer is unclear, fixing those issues gives the campaign a better starting point and makes the data easier to interpret."],
@@ -22,11 +22,10 @@ export const preparation: Record<CoreServiceSlug, ServiceGuide["sections"][numbe
   },
   "meta-ads": {
     title: "What to prepare before a Meta Ads launch",
-    copy: "Bring the offer you want to promote, where you can deliver it, and approved photos or video that explain it. Include questions prospects commonly ask and any reason someone might misunderstand the service. Decide which team member will review form submissions or messages. That information helps define creative tests and choose a destination your team can support.",
+    copy: "Bring the offer, approved images or footage, and the questions prospects usually ask. Decide who will respond to the messages or forms the campaign generates.",
     topics: [
-      ["What belongs in a Meta Ads proposal", "Check who will provide or approve creative, who will set up tracking, and who will review the quality of leads. Confirm whether landing-page edits are included and how media spend is treated separately from management or production work. A clear proposal should define the first offer to test, the starting scope and the information needed for the first review. It should also say what happens when a campaign needs new assets or the offer changes."],
-      ["How to give feedback the campaign can use", "A useful review distinguishes between people who respond, people your team can reach, and people who are a fit for the offer. If you consistently record why a request cannot be served, you can see patterns such as wrong location, wrong service or timing. That information can guide the next creative brief or form question. It also helps the business evaluate whether a campaign is worth expanding even when the platform reports a low cost per form."],
-      ["Check the full path before turning on spend", "Preview the ad on a phone and take the same steps a prospect would take. Read the offer, submit a test enquiry where appropriate and check who receives it. If the mobile page omits details that the ad implies, clarify those details before launch. If a lead enters a shared inbox, agree who is responsible for the first response. One test can uncover a confusing experience that the campaign dashboard cannot show. Document the account access, approved assets and destination so a later campaign can reuse what works and easily distinguish new changes."],
+      ["Agree who makes the creative", "Confirm which assets you can supply and who signs off on new variations. List any production costs separately from the media budget."],
+      ["Record why leads are unsuitable", "A simple note such as wrong area, wrong service or no answer gives us something specific to investigate before changing the campaign."],
     ],
   },
   "social-media-marketing": {
@@ -40,12 +39,11 @@ export const preparation: Record<CoreServiceSlug, ServiceGuide["sections"][numbe
     ],
   },
   "website-development": {
-    title: "What to prepare for a website project",
-    copy: "List the services that need their own pages, the main action visitors should take, and how the business handles a request after someone submits it. Gather existing copy, approved images and any brand guidelines. Identify an owner for the domain, hosting and site access. If a redesign is planned, share the current website and flag pages used by campaigns, customers or partners.",
+    title: "What to bring to the first website review",
+    copy: "Share the current site, priority services and any pages that ads or partners link to. Identify who can approve content and manage domain and hosting access.",
     topics: [
-      ["What should a website proposal cover?", "Check the number of pages, who writes and approves content, how the form is handled and which external systems are involved. Ask how updates will work after handoff. If the existing site receives search traffic, make sure the scope includes a URL review and redirects where pages move. Agree on what should be tested before launch and what support is available afterwards. These details matter when comparing quotes for websites that look similar in a proposal."],
-      ["How to prepare for the first review", "Review the early page structure as if you were a customer unfamiliar with the business. Can you find the service you want, see what it covers and understand what to do next? Try it on a narrow screen before judging the final design. A focused review on content and navigation catches problems early, while later review can focus on visual details and form behaviour. Keep approvals with a named owner so feedback on the same page can be resolved together."],
-      ["What to check after the website goes live", "Open the site on the final public address using a phone as well as a desktop. Follow the main navigation, check the priority service pages and submit a real test enquiry. If the site replaces an existing version, open the old campaign and service URLs to confirm they still work or land on the right pages. Check that the sitemap and canonical links use the public domain, and review the enquiry destination with staff. Assign someone to handle future changes so updated hours, services or contact details stay consistent wherever they appear."],
+      ["Agree what you will receive", "The proposal should identify the pages, integrations, content responsibilities and launch checks. Confirm who makes updates after the project ends."],
+      ["Test the handover", "Ask a site owner to edit a page and retrieve a test enquiry. Record who has access to the live site and its supporting accounts."],
     ],
   },
   "branding-design": {

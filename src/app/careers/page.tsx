@@ -1,3 +1,4 @@
+import { Breadcrumbs } from "@/components/layout/inner-page";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { businessEmail } from "@/lib/business";
@@ -6,16 +7,17 @@ import "./careers.css";
 
 const path = "/careers/";
 const title = "Careers at Ortix Digital";
-const description = "Explore fresher openings at Ortix Digital in Bengaluru for SEO Specialist, Telecaller, and Graphic Designer. Apply by email.";
+const description = "Explore entry-level careers at Ortix Digital in Bangalore. View SEO Specialist, Telecaller and Graphic Designer openings and learn how to apply by email.";
 const openings = ["SEO Specialist", "Telecaller", "Graphic Designer"] as const;
 
-export const metadata = pageMetadata(`${title} | Bengaluru`, description, path);
+export const metadata = pageMetadata(`${title} | Bangalore`, description, path);
 
 export default function CareersPage() {
   return <>
     <section className="careers-hero" aria-labelledby="careers-title">
       <div className="shell careers-hero-grid">
         <div className="careers-hero-copy">
+          <Breadcrumbs current={{ label: "Careers", href: path }} />
           <h1 id="careers-title">{title}</h1>
           <p className="copy">Explore entry-level roles in SEO, client communication, and graphic design.</p>
           <a className="button" href="#current-openings">
@@ -28,7 +30,7 @@ export default function CareersPage() {
           alt="Illustrative scene of three colleagues reviewing design work in a studio"
           width={1320}
           height={880}
-          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 51vw, 660px"
+          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(50vw - 21px), 635px"
           preload
         />
       </div>

@@ -1,13 +1,16 @@
+import { JsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { ChartNoAxesCombined, ChevronDown, Compass, Eye, MessageSquareText, Target } from "lucide-react";
 import { InnerHero } from "@/components/layout/inner-page";
 import { servicesSection } from "@/data/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { serviceNames } from "@/lib/siteConfig";
 import "./about.css";
 
-const description = "Meet Ortix Digital, a Bengaluru digital marketing agency. See how we plan SEO, paid ads, social media and website projects around your business goals.";
-export const metadata = pageMetadata("About ORTIX DIGITAL | Bengaluru Marketing Agency", description, "/about/");
+const description = "Meet Ortix Digital, a Bangalore digital marketing agency. Learn how we plan projects around business goals, enquiries and the work your team can support.";
+export const metadata = pageMetadata("About ORTIX DIGITAL | Bangalore Marketing Agency", description, "/about/");
 
 const principles = [
   { title: "Agree on priorities", Icon: Compass, copy: "We discuss the services, customers and locations the work needs to support. The scope explains what we will create or change, where we need your input, and what we will review together." },
@@ -25,12 +28,13 @@ const questions = [
 
 export default function AboutPage() {
   return <div className="about-page">
+    <JsonLd data={faqSchema("/about/", questions)} />
     <InnerHero
       title="About ORTIX DIGITAL"
       eyebrow="Who We Are"
       description="We help businesses in Bengaluru get found online and turn interest into enquiries."
       current={{ label: "About Us", href: "/about/" }}
-      visual={<Image className="about-hero-art" src="/brand/about-studio-mockup.webp" alt="Illustrative creative studio with an Ortix Digital sign on the wall" width={1440} height={1080} sizes="(max-width: 767px) 90vw, (max-width: 1320px) 50vw, 680px" preload />}
+      visual={<Image className="about-hero-art" src="/brand/about-studio-mockup.webp" alt="Illustrative creative studio with an Ortix Digital sign on the wall" width={1440} height={1080} sizes="(max-width: 767px) min(calc(100vw - 40px), 480px), (max-width: 1320px) calc(54vw - 23px), 686px" preload />}
     >
       <div className="actions">
         <Link className="button" href={servicesSection}>Explore Our Services</Link>
@@ -39,7 +43,7 @@ export default function AboutPage() {
     <section className="section"><div className="shell split">
       <h2>Who We Are</h2>
       <div>
-        <p className="copy">ORTIX DIGITAL is a digital marketing agency serving Bengaluru and Karnataka. We bring together SEO, paid advertising, social media, website development and design to help customers find your business and take the next step.</p>
+        <p className="copy">ORTIX DIGITAL is a digital marketing agency serving Bengaluru and Karnataka. Our services are {serviceNames}.</p>
         <p className="copy">If prospects struggle to find you, we look at how they search. If they land on your website and leave with questions, we look at the pages they saw and the actions they could take. Those findings shape the work we recommend.</p>
         <Link className="text-link mt-3" href={servicesSection}>Explore Our Services</Link>
       </div>
@@ -55,7 +59,7 @@ export default function AboutPage() {
         <article className="about-purpose-card">
           <Target aria-hidden="true" />
           <h3>Our Mission</h3>
-          <p className="copy">To help businesses earn relevant enquiries through SEO, paid advertising, social media, and websites. We agree on clear priorities, explain our work, and use the available data to decide what to improve next.</p>
+          <p className="copy">To help businesses earn relevant enquiries and follow up with them effectively. We agree on clear priorities, explain our work, and use the available data to decide what to improve next.</p>
         </article>
       </div>
     </div></section>
@@ -78,7 +82,7 @@ export default function AboutPage() {
     </div></section>
     <section className="section cta dark about-cta"><div className="shell cta-row">
       <div><h2>Let&apos;s Talk About Your Business</h2><p className="copy">Tell us what you sell and how customers find you today. We can discuss where to start.</p></div>
-      <Link className="button" href="/contact/">Get Free Consultation</Link>
+      <Link className="button" data-cta="consultation" href="/contact/">Get Free Consultation</Link>
     </div></section>
   </div>;
 }

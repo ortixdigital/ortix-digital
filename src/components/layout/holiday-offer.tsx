@@ -1,10 +1,14 @@
-import { ArrowRight, Mail, Phone } from "lucide-react";
-import Link from "next/link";
+import { Mail, Phone } from "lucide-react";
 import { businessEmail, businessPhone, businessPhoneLabel } from "@/lib/business";
+import { siteConfig } from "@/lib/siteConfig";
 import { BusinessProfiles } from "./business-profiles";
+import { PromoMessage } from "./promo-message";
 import "./holiday-offer.css";
 
 export function HolidayOffer() {
+  const promo = siteConfig.promo;
+  const start = Date.parse(promo.startsAt);
+  const end = Date.parse(promo.endsAt);
   return <div className="holiday-offer">
     <div className="shell">
       <div className="holiday-offer-business">
@@ -20,15 +24,8 @@ export function HolidayOffer() {
           </a>
         </div>
       </div>
-      <p className="sr-only">Christmas &amp; New Year Offer. 20% off.</p>
-      <div className="holiday-offer-window" aria-hidden="true">
-        <span className="holiday-offer-message">
-          <span className="holiday-offer-full">Christmas &amp; New Year Offer</span>
-          <span className="holiday-offer-short">Holiday Offer</span>
-          <strong>20% Off</strong>
-        </span>
-      </div>
-      <Link className="holiday-offer-link" href="/#contact">Claim Offer <ArrowRight size={16} aria-hidden="true" /></Link>
+      {Number.isFinite(start) && Number.isFinite(end) && end > start &&
+        <PromoMessage promo={promo} start={start} end={end} />}
     </div>
   </div>;
 }

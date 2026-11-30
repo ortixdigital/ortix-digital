@@ -50,7 +50,11 @@ export function GoogleAdsSections() {
       <div className="service-heading"><h2>Budget and Lead Quality</h2><p className="copy">{budget.copy}</p></div>
       <div className="service-split">
         {budget.topics?.map(([title, copy]) => <article className="service-detail-card" key={title}><h3>{title}</h3><p className="copy">{copy}</p></article>)}
-        <article className="service-detail-card"><h3>Check the landing page first</h3><p className="copy">{preparation["google-ads"].topics?.[1][1]}</p></article>
+        <article className="service-detail-card">
+          <h3>Check the landing page first</h3>
+          <p className="copy">Read the ad and then open its page on a phone. The visitor should see the same offer, understand the service area and have a clear way to enquire. Send a test enquiry before spending on the campaign.</p>
+          <Link className="text-link mt-4" href="/blog/google-ads-budget-for-your-first-campaign/">Read the first campaign budget guide</Link>
+        </article>
       </div>
       <div className="service-example"><Target size={26} aria-hidden="true" /><div><h3>{example.title}</h3><p className="copy">{example.copy}</p></div></div>
     </div></section>
@@ -63,7 +67,7 @@ export function GoogleAdsSections() {
     </div></section>
     <section className="section cta dark service-consultation"><div className="shell cta-row">
       <div><h2>Discuss Your Google Ads Goals</h2><p className="copy">{preparation["google-ads"].copy}</p></div>
-      <Link className="button" href="/contact/">Get Free Consultation</Link>
+      <Link className="button" data-cta="consultation" href="/contact/">Get Free Consultation</Link>
     </div></section>
   </>;
 }

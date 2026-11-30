@@ -22,6 +22,10 @@
   color: #51454a;
 }
 
+.about-page .inner-hero :is(.button, .text-link):focus-visible {
+  outline-color: var(--burgundy);
+}
+
 .about-hero-art {
   width: 100%;
   height: auto;

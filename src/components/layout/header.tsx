@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigation, servicesSection } from "@/data/navigation";
 import { servicePath } from "@/data/route-slugs";
-import { serviceMenuGroups } from "@/data/services";
+import { serviceMenuGroups } from "@/lib/siteConfig";
 import { SignalServiceIcon } from "@/components/home/signal-service-icon";
 import { AuditDialog } from "./audit-dialog";
 import "./header.css";
@@ -125,11 +125,11 @@ export default function Header({ brand }: { brand: ReactNode }) {
                       <div className="service-menu-group" key={title}>
                         <h2>{title}</h2>
                         <ul>
-                          {entries.map(({ slug, title: name }) => {
-                            const path = servicePath(slug);
-                            return <li key={slug}>
+                          {entries.map(({ id, name }) => {
+                            const path = servicePath(id);
+                            return <li key={id}>
                               <Link href={path} aria-current={pathname === normalize(path) ? "page" : undefined} onClick={close}>
-                                <span className="service-menu-icon"><SignalServiceIcon service={slug} /></span>
+                                <span className="service-menu-icon"><SignalServiceIcon service={id} /></span>
                                 <span>{name}</span>
                                 <ArrowRight className="service-menu-arrow" size={16} aria-hidden="true" />
                               </Link>
@@ -141,7 +141,7 @@ export default function Header({ brand }: { brand: ReactNode }) {
                   </div>
                   <div className="service-menu-footer">
                     <Link href={servicesSection} onClick={close}>Explore all services <ArrowRight size={16} aria-hidden="true" /></Link>
-                    <Link className="button" href="/audit/" aria-haspopup="dialog" onNavigate={event => {
+                    <Link className="button" data-cta="audit" href="/audit/" aria-haspopup="dialog" onNavigate={event => {
                       openAudit(event, menu ? menuButton.current : servicesButton.current);
                     }}>Get a Free Growth Audit</Link>
                   </div>
@@ -149,9 +149,9 @@ export default function Header({ brand }: { brand: ReactNode }) {
               </div>
             ) : <div key={href}>{link}</div>;
           })}
-          <Link className="button mobile-cta" href="/audit/" aria-haspopup="dialog" onNavigate={event => openAudit(event, menuButton.current)}>Get a Free Marketing Audit</Link>
+          <Link className="button mobile-cta" data-cta="audit" href="/audit/" aria-haspopup="dialog" onNavigate={event => openAudit(event, menuButton.current)}>Get a Free Marketing Audit</Link>
         </nav>
-        <Link className="button desktop-cta" href="/audit/" aria-haspopup="dialog" onNavigate={event => openAudit(event)}>Get a Free Marketing Audit</Link>
+        <Link className="button desktop-cta" data-cta="audit" href="/audit/" aria-haspopup="dialog" onNavigate={event => openAudit(event)}>Get a Free Marketing Audit</Link>
       </div>
       <AuditDialog ref={auditDialog} onClose={() => {
         auditReturnFocus.current?.focus();

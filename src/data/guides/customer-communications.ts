@@ -2,7 +2,7 @@ import type { ServiceGuide } from "../service-guides";
 
 export const customerCommunicationGuides = {
   "email-marketing": {
-    description: "Build email campaigns and automated journeys that help subscribers learn about your offer, make a purchase and come back.",
+    description: "Email marketing in Bangalore for newsletters, automated subscriber journeys and follow-up campaigns. Plan what to send, who receives it and what to measure.",
     sections: [{
       title: "What Email Marketing Includes",
       copy: "We start with the audience, the reason they signed up and the action each email should support.",
@@ -22,7 +22,7 @@ export const customerCommunicationGuides = {
     related: ["whatsapp-marketing", "custom-crm", "website-development"],
   },
   "whatsapp-marketing": {
-    description: "Plan promotional WhatsApp campaigns for opted-in customers, with relevant offers, approved templates where required and a clear opt-out.",
+    description: "WhatsApp marketing in Bangalore for opted-in customers. Plan campaigns, write message templates, manage opt-outs and review which updates prompt replies.",
     sections: [{
       title: "What WhatsApp Marketing Includes",
       copy: "We plan campaigns around why people opted in and what they would find useful to receive.",
@@ -42,7 +42,7 @@ export const customerCommunicationGuides = {
     related: ["whatsapp-automation", "email-marketing", "meta-ads"],
   },
   "whatsapp-automation": {
-    description: "Set up WhatsApp workflows for incoming enquiries, routine questions and reminders, with handoff to your team when needed.",
+    description: "WhatsApp automation in Bangalore for incoming enquiries. Set up routine replies, reminders and team handoffs so customers can reach the right person promptly.",
     sections: [{
       title: "What WhatsApp Automation Includes",
       copy: "We map the conversations your team handles repeatedly and decide when a person should take over.",
@@ -62,7 +62,7 @@ export const customerCommunicationGuides = {
     related: ["whatsapp-marketing", "custom-crm", "website-development"],
   },
   "custom-crm": {
-    description: "Build a CRM around the way your team captures, qualifies and follows up with leads, with integrations and reporting scoped to your workflow.",
+    description: "Custom CRM development in Bangalore. Plan lead capture, sales pipelines, follow-up workflows, reporting and integrations for your team's enquiry process.",
     sections: [{
       title: "What Custom CRM Development Includes",
       copy: "We map how enquiries become customers and agree which records, handoffs and reports will make the biggest difference.",

@@ -118,6 +118,11 @@
   color: var(--footer-muted);
 }
 
+.footer-hours {
+  margin-top: 8px;
+  color: var(--footer-muted);
+}
+
 .site-footer .footer-contact svg {
   flex-shrink: 0;
   color: var(--burgundy);

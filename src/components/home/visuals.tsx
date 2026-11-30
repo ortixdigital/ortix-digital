@@ -22,7 +22,7 @@ export function ConceptGrid() {
             alt={alt}
             width={800}
             height={640}
-            sizes="(max-width: 1050px) 50vw, (max-width: 1320px) 25vw, 310px"
+            sizes="(max-width: 420px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 28px), (max-width: 1320px) calc(25vw - 22px), 308px"
           />
           <figcaption>{title}</figcaption>
         </figure>

@@ -1,0 +1,24 @@
+.tracking-consent {
+  position: fixed;
+  inset: auto auto 16px 16px;
+  z-index: 90;
+  width: min(440px, calc(100% - 32px));
+  padding: 16px;
+  border: 1px solid #e3d6da;
+  border-radius: 10px;
+  background: white;
+  color: #21191c;
+  box-shadow: 0 8px 28px #21191c26;
+}
+
+.tracking-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tracking-consent-actions .button {
+  min-height: 40px;
+  padding: 8px 16px;
+}

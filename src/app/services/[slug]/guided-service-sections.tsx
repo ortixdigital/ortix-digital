@@ -14,6 +14,7 @@ const content = {
       ["Refine with lead feedback", "Review who responded and which enquiries fit your service before changing creative or spend."],
     ],
     cta: "Discuss Your Meta Ads Goals",
+    resource: { href: "/blog/meta-ads-instant-forms-vs-landing-pages/", label: "Compare instant forms and landing pages" },
   },
   "social-media-marketing": {
     icons: [ScanSearch, ClipboardList, PencilLine],
@@ -36,6 +37,7 @@ const content = {
       ["Launch and hand over", "Verify the live URLs and form delivery, and agree who will own updates after launch."],
     ],
     cta: "Discuss Your Website Project",
+    resource: { href: "/blog/website-design-brief-for-service-businesses/", label: "Read the website project brief guide" },
   },
   "branding-design": {
     icons: [Palette, LayoutTemplate, PencilLine],
@@ -56,7 +58,8 @@ export function GuidedServiceSections({ slug, title }: { slug: GuidedService; ti
   const guide = serviceGuides[slug];
   const [fit, included, review, example] = guide.sections;
   const prep = preparation[slug];
-  const { icons, processTitle, steps, cta } = content[slug];
+  const design = content[slug];
+  const { icons, processTitle, steps, cta } = design;
 
   return <>
     <section className="section paper" id={`${slug}-deliverables`}>
@@ -100,6 +103,7 @@ export function GuidedServiceSections({ slug, title }: { slug: GuidedService; ti
       <div className="related-services-grid">{prep.topics?.map(([heading, copy]) => <article className="service-detail-card" key={heading}>
         <h3>{heading}</h3><p className="copy">{copy}</p>
       </article>)}</div>
+      {"resource" in design && <Link className="text-link mt-4" href={design.resource.href}>{design.resource.label}</Link>}
     </div></section>
     <section className="section paper" id={`${slug}-faq`}><div className="shell service-split">
       <div><h2>{title} FAQs</h2><p className="copy mt-5">Questions to ask as you plan the work.</p></div>
@@ -110,7 +114,7 @@ export function GuidedServiceSections({ slug, title }: { slug: GuidedService; ti
     </div></section>
     <section className="section cta dark service-consultation"><div className="shell cta-row">
       <div><h2>{cta}</h2><p className="copy">Share your goals, current materials and where you need help. We can talk through a practical starting point.</p></div>
-      <Link className="button" href="/contact/">Get Free Consultation</Link>
+      <Link className="button" data-cta="consultation" href="/contact/">Get Free Consultation</Link>
     </div></section>
   </>;
 }

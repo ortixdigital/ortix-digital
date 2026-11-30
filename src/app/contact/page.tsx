@@ -4,11 +4,11 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
 import { serviceArea, servicesSection } from "@/data/navigation";
-import { officeAddress, officeDirectionsUrl, officeMapDestination } from "@/lib/business";
+import { businessOpeningHours, officeAddress, officeDirectionsUrl, officeMapDestination } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 import "./contact.css";
 
-const description = "Request a free digital marketing consultation in Bengaluru. Share your goals and discuss where to start with SEO, paid ads, social media or your website.";
+const description = "Request a free digital marketing consultation in Bangalore. Share your business goals, ask about services, or find Ortix Digital’s contact details and hours.";
 export const metadata = pageMetadata("Contact ORTIX DIGITAL | Free Marketing Consultation", description, "/contact/");
 
 const nextSteps = [
@@ -21,7 +21,7 @@ export default function ContactPage() {
   return <div className="contact-page">
     <InnerHero
       title="Request a Free Digital Marketing Consultation"
-      description="Tell us what you want to improve. We can discuss whether search, ads, social media, or your website is the best place to start."
+      description="Tell us what you want to improve. We can discuss where customers find you today and which change would be most useful."
       eyebrow="Contact Us"
       current={{ label: "Contact", href: "/contact/" }}
       visual={<section className="contact-enquiry" aria-labelledby="enquiry-title">
@@ -59,6 +59,7 @@ export default function ContactPage() {
           <address className="contact-office-address">
             {officeAddress.map(line => <div key={line}>{line}</div>)}
           </address>
+          {businessOpeningHours && <p className="copy">Opening hours: {businessOpeningHours.label}</p>}
           <a className="button" href={officeDirectionsUrl}>Get Directions</a>
         </div>
         <iframe

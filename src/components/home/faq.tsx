@@ -1,10 +1,13 @@
+import { JsonLd } from "@/components/JsonLd";
+import { faqSchema } from "@/lib/schema";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { serviceNames } from "@/lib/siteConfig";
 
 const questions = [
   ["Should I start with SEO or Google Ads?", "SEO is useful when you want to improve organic visibility over time. Google Ads can reach people searching now if you have a clear offer, a suitable landing page, and a budget to test. The starting point depends on your timeline and what your website is ready to support."],
   ["How do you decide on an ad budget?", "Start with your service area, goals, and how much a qualified enquiry is worth to your business. Use the initial campaign data and your feedback on lead quality to decide whether to adjust the budget."],
-  ["What digital marketing services does ORTIX DIGITAL offer?", "We offer SEO, Google Ads, Meta Ads, social media marketing, website development, and branding and design."],
+  ["What digital marketing services does ORTIX DIGITAL offer?", `We offer ${serviceNames}.`],
   ["Does ORTIX DIGITAL serve businesses in Bengaluru?", "Yes. We work with businesses in Bengaluru and across Karnataka."],
   ["How long does SEO take to show results?", "Meaningful changes often take several months. Timing depends on the condition of your site, competition, and how quickly improvements can be implemented."],
   ["Can you develop an SEO-friendly website?", "Yes. We design responsive websites with clear navigation, crawlable pages, descriptive metadata, and performance in mind."],
@@ -23,9 +26,10 @@ export function FAQ() {
         {column.map(([question, answer, href]) => <details key={question} name="ortix-faq">
           <summary>{question}<ChevronDown size={19} aria-hidden="true" /></summary>
           <p className="copy">{answer}</p>
-          {href && <Link className="text-link mb-4" href={href}>Request a consultation</Link>}
+          {href && <Link className="text-link mb-4" data-cta="consultation" href={href}>Request a consultation</Link>}
         </details>)}
       </div>)}
     </div>
+    <JsonLd data={faqSchema("/", questions)} />
   </div></section>;
 }

@@ -45,9 +45,7 @@
   animation: enter .55s ease-out backwards;
 }
 
-.signal-hero h1 {
-  animation-delay: 70ms;
-}
+.signal-hero .hero-content h1 { animation: none; }
 
 .signal-hero .copy {
   animation-delay: 140ms;
@@ -67,7 +65,6 @@
   justify-self: center;
   isolation: isolate;
   position: relative;
-  animation: enter .65s ease-out 140ms backwards;
 }
 
 .signal-hero .kicker::before {

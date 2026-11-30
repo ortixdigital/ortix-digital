@@ -1,5 +1,6 @@
 import { Store } from "lucide-react";
 import { businessProfileLinks } from "@/lib/business";
+import { siteConfig } from "@/lib/siteConfig";
 
 const profileIcons = {
   "Google Business Profile": <Store size={19} aria-hidden="true" />,
@@ -25,7 +26,7 @@ const profileIcons = {
 export function BusinessProfiles({ className }: { className: string }) {
   if (!businessProfileLinks.length) return null;
 
-  return <nav aria-label="Ortix Digital profiles" className={className}>
+  return <nav aria-label={`${siteConfig.displayName} profiles`} className={className}>
     <ul>
       {businessProfileLinks.map(({ label, href }) => (
         <li key={label}>

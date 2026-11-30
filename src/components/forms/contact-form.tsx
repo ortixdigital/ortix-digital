@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
-import { submitEnquiry, type EnquiryFields, type EnquiryState } from "@/app/actions/enquiry";
+import { trackLead } from "@/lib/analytics";
 import { services } from "@/data/services";
 
 const fields = [
@@ -12,7 +12,9 @@ const fields = [
   { name: "phone", label: "Phone Number", type: "tel", autoComplete: "tel", maxLength: 30 },
   { name: "company", label: "Company Name", autoComplete: "organization", maxLength: 120 },
 ] as const;
-const initialState: EnquiryState = {};
+type EnquiryField = "name" | "email" | "phone" | "company" | "service" | "details" | "auditUrl";
+type EnquiryState = { message?: string; whatsAppUrl?: string; service?: string; errors?: Partial<Record<EnquiryField, string[]>> };
+const failure = "We couldn't send your enquiry. Try again or email us directly.";
 
 type EnquiryIntent = "consultation" | "audit" | "quote";
 const submitLabels = {
@@ -21,66 +23,69 @@ const submitLabels = {
   quote: "Request a Custom Quote",
 } satisfies Record<EnquiryIntent, string>;
 
-function trackEnquiry(event: "enquiry_prepared" | "enquiry_whatsapp_clicked", intent: EnquiryIntent) {
-  const { dataLayer } = window as Window & { dataLayer?: unknown[] };
-  if (Array.isArray(dataLayer)) dataLayer.push({ event, enquiry_intent: intent });
-}
-
 export function ContactForm({
   intent = "consultation",
   auditPopup = false,
-}: { intent?: EnquiryIntent; auditPopup?: boolean } = {}) {
+  location = "contact_page",
+}: { intent?: EnquiryIntent; auditPopup?: boolean; location?: string } = {}) {
   const id = useId();
-  const spamTrap = useRef<HTMLInputElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const handoff = useRef<HTMLParagraphElement>(null);
-  const trackedReview = useRef<EnquiryState>(null);
-  const [state, action, pending] = useActionState(submitEnquiry, initialState);
-  const [dismissedReview, setDismissedReview] = useState<EnquiryState>();
-  const whatsAppUrl = dismissedReview === state ? undefined : state.whatsAppUrl;
-  const editing = dismissedReview === state;
-  const [values, setValues] = useState<EnquiryFields>({ name: "", email: "", phone: "", company: "", service: "", details: "", auditUrl: "" });
+  const alert = useRef<HTMLParagraphElement>(null);
+  const sending = useRef(false);
+  const [state, setState] = useState<EnquiryState>({});
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    if (whatsAppUrl) {
-      handoff.current?.focus();
-      if (trackedReview.current !== state) {
-        trackedReview.current = state;
-        trackEnquiry("enquiry_prepared", intent);
-      }
-    }
-    if (editing) form.current?.querySelector<HTMLInputElement>('input[name="name"]')?.focus();
-  }, [whatsAppUrl, editing, state, intent]);
+    if (state.whatsAppUrl) handoff.current?.focus();
+    if (state.message) (form.current?.querySelector<HTMLElement>('[aria-invalid="true"]') ?? alert.current)?.focus();
+  }, [state]);
 
-  function control(name: keyof EnquiryFields) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending.current || state.whatsAppUrl) return;
+    const data = new FormData(event.currentTarget);
+    sending.current = true;
+    setPending(true);
+    setState({});
+    try {
+      const response = await fetch("/api/lead/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...Object.fromEntries(data), intent }),
+      });
+      const result: EnquiryState = await response.json();
+      if (response.ok && result.whatsAppUrl && result.service) {
+        setState(result);
+        trackLead(result.service, location);
+      } else {
+        setState({ message: result.message ?? failure, errors: result.errors });
+      }
+    } catch {
+      setState({ message: failure });
+    } finally {
+      sending.current = false;
+      setPending(false);
+    }
+  }
+
+  function control(name: EnquiryField) {
     return {
-      name, value: values[name],
-      onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        const { value } = event.target;
-        setValues((current) => ({ ...current, [name]: value }));
-      },
+      name,
       "aria-invalid": Boolean(state.errors?.[name]),
       "aria-describedby": state.errors?.[name] ? id + name : undefined,
     };
   }
 
-  function error(name: keyof EnquiryFields) {
+  function error(name: EnquiryField) {
     return state.errors?.[name] && <span className="form-error" id={id + name}>{state.errors[name]?.[0]}</span>;
   }
 
-  return <form ref={form} className="contact-form" action={action} onReset={event => {
-    event.preventDefault();
-    if (spamTrap.current) spamTrap.current.value = "";
-  }}>
-    <input type="hidden" name="intent" value={intent} />
-    {whatsAppUrl ? <div className="form-wide">
-      <p ref={handoff} tabIndex={-1} role="status">Your message is ready. Open WhatsApp to review and send it to Ortix Digital.</p>
+  return <form ref={form} className="contact-form" method="post" action="/api/lead/" onSubmit={submit} aria-busy={pending}>
+    {state.whatsAppUrl ? <div className="form-wide">
+      <p ref={handoff} tabIndex={-1} role="status">Thanks. We received your enquiry.</p>
       <div className="actions mt-4">
-        <button className="button" type="button" onClick={() => {
-          trackEnquiry("enquiry_whatsapp_clicked", intent);
-          window.location.assign(whatsAppUrl);
-        }}>Open WhatsApp</button>
-        <button className="button outline" type="button" onClick={() => setDismissedReview(state)}>Edit details</button>
+        <a className="button outline" href={state.whatsAppUrl}>Continue on WhatsApp</a>
       </div>
     </div> : <>
       <div className="contact-form-fields">
@@ -95,14 +100,14 @@ export function ContactForm({
         {intent === "audit" && <label className="form-wide">Website URL{!auditPopup && " (optional)"}<input type="url" maxLength={300} placeholder="https://example.com" {...control("auditUrl")} />{error("auditUrl")}</label>}
         <label className="form-wide">{auditPopup ? "What would you like us to review?" : "Project Details"}<textarea {...control("details")} required minLength={20} maxLength={3000} rows={auditPopup ? 2 : 4} />{error("details")}</label>
       </div>
-      <div hidden><label>Leave this field empty<input ref={spamTrap} name="website" tabIndex={-1} autoComplete="off" /></label></div>
+      <div hidden><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <div className="contact-form-actions">
-        <button type="submit" disabled={pending} className="button form-wide">
-          {pending ? "Preparing..." : submitLabels[intent]}
+        <button type="submit" disabled={pending} className="button form-wide" data-cta={intent === "quote" ? undefined : intent} data-cta-location={location}>
+          {pending ? "Sending..." : submitLabels[intent]}
         </button>
-        <p className="form-wide form-note">You’ll review and send your request in WhatsApp. <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
+        <p className="form-wide form-note">We’ll use these details to respond to your enquiry. <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
       </div>
-      {state.message && <p className="form-wide form-error" role="alert">{state.message}</p>}
+      {state.message && <p ref={alert} tabIndex={-1} className="form-wide form-error" role="alert">{state.message}</p>}
     </>}
   </form>;
 }

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const path = locationPath(yelahanka.slug);
 const title = "Digital Marketing Agency in Yelahanka";
-const description = "Ortix Digital helps Yelahanka businesses improve local search visibility, reach customers with paid ads, and make it easier to enquire online.";
+const description = "Ortix Digital helps Yelahanka businesses improve local search visibility, reach nearby customers with paid ads and make it easier for people to enquire online.";
 export const metadata = pageMetadata(title + " | ORTIX DIGITAL", description, path);
 
 export default function YelahankaPage() {
@@ -21,7 +21,7 @@ export default function YelahankaPage() {
       current={{ label: "Yelahanka", href: path }}
     >
       <div className="actions">
-        <Link className="button" href="/audit/">Get a Free Marketing Audit</Link>
+        <Link className="button" data-cta="audit" href="/audit/">Get a Free Marketing Audit</Link>
         <Link className="button outline" href="#yelahanka-contact">Contact the Yelahanka Office</Link>
       </div>
     </InnerHero>

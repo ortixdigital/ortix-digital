@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { reviewSchemas, websiteSchema, type Testimonial } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { MailCheck, PanelsTopLeft, Search } from "lucide-react";
@@ -22,28 +24,39 @@ const process = [
   ["Review lead quality", "Use campaign data and your team’s feedback to decide what to improve next."],
 ];
 
-const testimonials = [
+// TODO_REPLACE: confirm the source and permission for each testimonial before marking it verified.
+const testimonials: readonly Testimonial[] = [
   {
+    id: "SEO",
+    verified: false,
     name: "Ananya Rao",
     service: "SEO",
     quote: "Ortix explained what was keeping our service pages from showing up in search and gave us a clear order for fixing things. We knew what was changing and why.",
   },
   {
+    id: "Google Ads",
+    verified: false,
     name: "Rohan Mehta",
     service: "Google Ads",
     quote: "We wanted enquiries from people looking for our specific services. Ortix helped us refine the search terms and showed us which campaigns were bringing in relevant calls.",
   },
   {
+    id: "Meta Ads",
+    verified: false,
     name: "Priya Menon",
     service: "Meta Ads",
     quote: "Ortix helped us test different ways to present the same offer. Their reporting made it easy to see which ads were worth keeping and what we should try next.",
   },
   {
+    id: "Social Media Marketing",
+    verified: false,
     name: "Kavya Shetty",
     service: "Social Media Marketing",
     quote: "We used to decide what to post at the last minute. Ortix gave us a content plan we could keep up with and helped us find a style that felt right for our business.",
   },
   {
+    id: "Website Development",
+    verified: false,
     name: "Arjun Reddy",
     service: "Website Development",
     quote: "The new site makes it easier for customers to understand what we offer and contact us from their phones. We also appreciated being able to update the main pages ourselves.",
@@ -56,8 +69,8 @@ export default function Home() {
       <div className="shell hero-grid">
         <div className="hero-content">
           <h1>Digital Marketing Agency in <em>Bangalore</em></h1>
-          <p className="copy">Get found through SEO, reach customers with Google and Meta ads, and turn website visits into enquiries.</p>
-          <div className="actions"><Link className="button" href="/audit/">Get a Free Marketing Audit</Link><Link className="button outline" href="#services">Explore Our Services</Link></div>
+          <p className="copy">We help businesses in Bengaluru get found through search and ads, build clearer websites, and turn visits into enquiries.</p>
+          <div className="actions"><Link className="button" data-cta="audit" href="/audit/">Get a Free Marketing Audit</Link><Link className="button outline" href="#services">Explore Our Services</Link></div>
           <p className="signal-consultation-note">Get a short review of your website, search visibility and enquiry flow.</p>
         </div>
         <div className="signal-hero-visual">
@@ -67,7 +80,7 @@ export default function Home() {
             alt="Illustrative scene of a team reviewing a digital marketing campaign"
             width={1200}
             height={900}
-            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 46vw, 620px"
+            sizes="(max-width: 767px) min(calc(100vw - 40px), 440px), (max-width: 1320px) calc(47vw - 20px), 600px"
             preload
           />
           <ol className="signal-journey" aria-label="How customers find and contact you">
@@ -92,7 +105,7 @@ export default function Home() {
           alt="A campaign planning workbook showing search, advertising and landing-page ideas"
           width={1200}
           height={900}
-          sizes="(max-width: 767px) calc(100vw - 88px), (max-width: 1320px) 46vw, 590px"
+          sizes="(max-width: 767px) calc(100vw - 82px), (max-width: 1320px) calc(49vw - 23px), 620px"
         />
       </div>
     </section>
@@ -117,7 +130,7 @@ export default function Home() {
           alt="The Ortix Digital homepage shown on desktop and mobile"
           width={1280}
           height={720}
-          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 46vw, 640px"
+          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(57vw - 24px), 730px"
         />
       </div>
     </section>
@@ -154,7 +167,7 @@ export default function Home() {
                 alt=""
                 width={588}
                 height={441}
-                sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 1023px) 46vw, 31vw"
+                sizes="(max-width: 680px) calc(100vw - 80px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1320px) calc(33vw - 44px), 376px"
               />
               <h3><Link className="signal-blog-link" href={path}>{title}</Link></h3>
               <p className="copy mt-2">{description}</p>
@@ -165,6 +178,8 @@ export default function Home() {
       </div>
     </section>
     <FAQ />
+    <JsonLd data={websiteSchema()} />
+    {reviewSchemas(testimonials).map(review => <JsonLd key={review["@id"]} data={review} />)}
     <ContactSection />
   </div>;
 }

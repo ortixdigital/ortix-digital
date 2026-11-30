@@ -1,13 +1,17 @@
+import { articleSchema } from "@/lib/schema";
 import { servicePath } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
-import { ClipboardList } from "lucide-react";
 import { notFound } from "next/navigation";
-import { getBlogPost, guidePosts } from "@/data/blog";
+import { getBlogPost, routedBlogPosts } from "@/data/blog";
 import { services } from "@/data/services";
+import { ArticleByline } from "@/components/blog/article-byline";
+import { ArticleToc } from "@/components/blog/article-toc";
+import { RelatedPosts } from "@/components/blog/related-posts";
+import { RelatedServices } from "@/components/related-services";
 import { InnerHero } from "@/components/layout/inner-page";
-import { JsonLd } from "@/components/layout/json-ld";
-import { organizationId, pageMetadata, siteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import "../seo-audit-checklist-bangalore/article.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -16,7 +20,7 @@ const sectionId = (index: number) => `section-${index + 1}`;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return guidePosts.map(({ urlSlug }) => ({ slug: urlSlug }));
+  return routedBlogPosts.map(({ urlSlug }) => ({ slug: urlSlug }));
 }
 
 async function resolvePost(params: Props["params"]) {
@@ -25,56 +29,73 @@ async function resolvePost(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const post = await resolvePost(params);
-  const metadata = pageMetadata(`${post.title} | ORTIX DIGITAL`, post.description, post.path);
+  const brandedTitle = `${post.title} | ORTIX DIGITAL`;
+  const metadata = pageMetadata(brandedTitle.length <= 60 ? brandedTitle : post.title, post.description, post.path, post.draft);
+  if (post.draft) return metadata;
   const image = siteUrl(post.cover);
   return {
     ...metadata,
-    openGraph: { ...metadata.openGraph, type: "article" as const, ...(image && { images: [image] }) },
-    twitter: { ...metadata.twitter, ...(image && { images: [image] }) },
+    openGraph: { ...metadata.openGraph, type: "article" as const, modifiedTime: post.lastUpdated, images: [image] },
+    twitter: { ...metadata.twitter, images: [image] },
   };
 }
 
 export default async function BlogArticlePage({ params }: Props) {
   const post = await resolvePost(params);
   const service = services.find(({ slug }) => slug === post.service);
+  const sections = post.draft
+    ? post.outline.map((heading, index) => ({ id: sectionId(index), heading, copy: "" }))
+    : post.sections.map(({ heading, copy }, index) => ({ id: sectionId(index), heading, copy }));
+  const { authorId } = post;
 
   return <div className="blog-article">
     <InnerHero
       title={post.title}
       description={post.description}
-      eyebrow={service?.title}
+      eyebrow={post.draft ? "Draft outline" : service?.title}
       parents={[{ label: "Blog", href: "/blog/" }]}
       current={{ label: post.title, href: post.path }}
-      visual={<Image className="blog-article-cover" src={post.cover} alt="" width={588} height={441} sizes="(max-width: 767px) 90vw, (max-width: 1320px) 45vw, 560px" preload />}
+      visual={post.draft ? undefined : <Image className="blog-article-cover" src={post.cover} alt="" width={588} height={441} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(45vw - 19px), 578px" preload />}
     >
-      <p className="blog-article-byline">By ORTIX DIGITAL</p>
+      <ArticleByline authorId={authorId} lastUpdated={post.lastUpdated} />
     </InnerHero>
     <article className="section">
       <div className="shell blog-article-layout">
-        <nav className="blog-article-checklist" aria-label="In this guide">
-          <p><ClipboardList size={20} aria-hidden="true" /> In this guide</p>
-          <ol>{post.sections.map(({ heading }, index) => <li key={heading}><a href={`#${sectionId(index)}`}>{heading}</a></li>)}</ol>
-        </nav>
+        <ArticleToc sections={sections} />
         <div className="prose-site copy blog-article-body">
+          {post.draft && <dl className="blog-draft-details">
+            <dt>Target keyword</dt><dd>{post.targetKeyword}</dd>
+            <dt>Search intent</dt><dd>{post.searchIntent}</dd>
+          </dl>}
           <div className="blog-article-content">
-            {post.sections.map(({ heading, copy }, index) => <section key={heading} className={index ? "mt-9" : undefined}>
-              <h2 id={sectionId(index)}>{heading}</h2><p>{copy}</p>
+            {sections.map(({ id, heading, copy }, index) => <section key={id} className={index ? "mt-9" : undefined}>
+              <h2 id={id}>{heading}</h2>
+              {copy && copy.split("\n\n").map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             </section>)}
           </div>
-          {post.reference && <p className="mt-6"><a className="text-link" href={post.reference.href}>{post.reference.label}</a></p>}
+          {post.draft && <p className="mt-6">{post.body.startsWith("TODO_REPLACE:") ? "The article body is in preparation." : post.body}</p>}
+          {!post.draft && post.followUp && <div className="blog-article-follow-up">
+            <p>{post.followUp.intro}</p>
+            <ul>{post.followUp.links.map(({ service, label }) => <li key={service}>
+              <Link className="underline" href={servicePath(service)}>{label}</Link>
+            </li>)}</ul>
+          </div>}
+          {!post.draft && post.reference && <p className="mt-6"><a className="text-link" href={post.reference.href}>{post.reference.label}</a></p>}
           <Link className="text-link mt-5" href="/blog/">Back to the Blog</Link>
         </div>
       </div>
     </article>
-    <section className="section dark blog-article-cta">
+    {!post.draft && <section className="section dark blog-article-cta">
       <div className="shell cta-row">
         <div><h2>Talk Through Your Next Step</h2><p className="copy">Share what you want to improve and the work you have already done.</p></div>
         <div className="actions">
-          <Link className="button" href="/contact/">Request a Consultation</Link>
+          <Link className="button" data-cta="consultation" href="/contact/">Request a Consultation</Link>
           <Link className="button outline" href={servicePath(post.service)}>Explore {service?.title}</Link>
         </div>
       </div>
-    </section>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.description, url: siteUrl(post.path), image: siteUrl(post.cover), inLanguage: "en-IN", author: { "@type": "Organization", "@id": organizationId, name: "ORTIX DIGITAL" } }} />
+    </section>}
+    <RelatedPosts post={post} />
+    <RelatedServices serviceIds={post.relatedServices} />
+    {!post.draft && <JsonLd data={articleSchema(post)} />}
   </div>;
 }

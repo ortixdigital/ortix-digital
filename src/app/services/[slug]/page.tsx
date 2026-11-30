@@ -1,3 +1,4 @@
+import { faqSchema, serviceSchema } from "@/lib/schema";
 import { servicePath, serviceUrlSlugs } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,15 +6,16 @@ import { notFound } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { services, type CoreServiceSlug } from "@/data/services";
 import { serviceGuides, type ServiceSlug } from "@/data/service-guides";
-import { serviceRegions, servicesSection } from "@/data/navigation";
+import { servicesSection } from "@/data/navigation";
 import { InnerHero } from "@/components/layout/inner-page";
-import { JsonLd } from "@/components/layout/json-ld";
-import { SignalServiceIcon } from "@/components/home/signal-service-icon";
-import { organizationId, pageMetadata, siteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { RelatedServices } from "@/components/related-services";
+import { pageMetadata } from "@/lib/seo";
 import { SeoSections } from "./seo-sections";
 import { GoogleAdsSections } from "./google-ads-sections";
 import { GuidedServiceSections } from "./guided-service-sections";
 import { ServiceReport } from "./service-report";
+import { ResultsSnapshot } from "./results-snapshot";
 import "./service-design.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,7 +26,7 @@ const designs: Record<CoreServiceSlug, {
   cta: string;
 }> = {
   seo: {
-    description: "Help the right customers find your business through technical SEO, clearer service pages, and better local search visibility.",
+    description: "We help businesses in Bengaluru make priority pages easier to find through technical SEO, clearer service content, and local search improvements.",
     eyebrow: "Organic Search & Local Visibility",
     cta: "Discuss Your SEO Goals",
   },
@@ -95,13 +97,13 @@ export default async function ServicePage({ params }: Props) {
           alt=""
           width={588}
           height={441}
-          sizes="(max-width: 767px) 90vw, (max-width: 1320px) 42vw, 550px"
+          sizes="(max-width: 767px) min(calc(100vw - 40px), 550px), min(calc(47vw - 20px), 550px)"
           preload
         />
       }
     >
       <div className="actions">
-        <Link className="button" href="/contact/">{design?.cta ?? "Discuss Your Project"}</Link>
+        <Link className="button" data-cta="consultation" href="/contact/">{design?.cta ?? "Discuss Your Project"}</Link>
         <a className="button outline" href={`#${service.slug}-deliverables`}>See What’s Included</a>
       </div>
       <p className="service-consultation-note">During the free consultation, we’ll discuss your goals, what you’ve tried, and the next step that fits your budget.</p>
@@ -138,19 +140,9 @@ export default async function ServicePage({ params }: Props) {
         </section>
       </>
     )}
-    <section className="section paper" aria-labelledby="related-services-heading"><div className="shell">
-      <h2 className="section-title" id="related-services-heading">Explore Related Services</h2>
-      <ul className="related-services-grid">
-        {services.filter(({ slug }) => guide.related.includes(slug)).map(({ slug, title, description }) => <li key={slug}>
-          <Link className="related-service-card" href={servicePath(slug)}>
-            <div className="related-service-icon"><SignalServiceIcon service={slug} /></div>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <span className="button related-service-action" aria-hidden="true">Explore service</span>
-          </Link>
-        </li>)}
-      </ul>
-    </div></section>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: service.title, description: guide.description, url: siteUrl(servicePath(service.slug)), areaServed: serviceRegions, provider: { "@type": "Organization", "@id": organizationId, name: "ORTIX DIGITAL" } }} />
+    <ResultsSnapshot service={slug} />
+    <RelatedServices serviceIds={guide.related} />
+    <JsonLd data={serviceSchema(servicePath(slug), service.title, guide.description)} />
+    <JsonLd data={faqSchema(servicePath(slug), guide.faq)} />
   </div>;
 }

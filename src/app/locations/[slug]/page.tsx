@@ -29,7 +29,7 @@ export default async function LocationPage({ params }: Props) {
     <InnerHero title={"Digital Marketing in " + name} description={description} eyebrow="Bengaluru"
       parents={[{ label: "Locations", href: locationsPath }]} current={{ label: name, href: locationPath(slug) }}>
       <div className="actions">
-        <Link className="button" href="/audit/">Get a Free Marketing Audit</Link>
+        <Link className="button" data-cta="audit" href="/audit/">Get a Free Marketing Audit</Link>
         <Link className="button outline" href="#local-enquiry">Discuss Your Business</Link>
       </div>
     </InnerHero>

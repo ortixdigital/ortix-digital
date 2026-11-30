@@ -1,31 +1,39 @@
+import { articleSchema, faqSchema } from "@/lib/schema";
 import { servicePath } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
-import { ClipboardCheck } from "lucide-react";
 import { seoAuditPost } from "@/data/blog";
-import { seoAuditIntro, seoAuditSections } from "@/data/posts/seo-audit";
+import { seoAuditFaq, seoAuditIntro, seoAuditSections } from "@/data/posts/seo-audit";
+import { ArticleByline } from "@/components/blog/article-byline";
+import { ArticleToc } from "@/components/blog/article-toc";
+import { CopyChecklist } from "@/components/blog/copy-checklist";
+import { RelatedPosts } from "@/components/blog/related-posts";
+import { RelatedServices } from "@/components/related-services";
 import { InnerHero } from "@/components/layout/inner-page";
-import { JsonLd } from "@/components/layout/json-ld";
-import { organizationId, pageMetadata, siteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import "./article.css";
 
-const { path, title, description, cover } = seoAuditPost;
+const { path, title, description, cover, authorId, lastUpdated, relatedServices } = seoAuditPost;
 const page = pageMetadata(`${title} | ORTIX DIGITAL`, description, path);
 const coverUrl = siteUrl(cover);
 export const metadata = {
   ...page,
-  openGraph: { ...page.openGraph, type: "article" as const, ...(coverUrl && { images: [{ url: coverUrl, width: 1200, height: 800 }] }) },
-  twitter: { ...page.twitter, ...(coverUrl && { images: [coverUrl] }) },
+  openGraph: { ...page.openGraph, type: "article" as const, modifiedTime: lastUpdated, images: [{ url: coverUrl, width: 1200, height: 800, alt: seoAuditPost.coverAlt }] },
+  twitter: { ...page.twitter, images: [{ url: coverUrl, alt: seoAuditPost.coverAlt }] },
 };
 
-const checklist = [
-  { id: "priority-services", label: "Priority services" },
-  { id: "indexing", label: "Indexing checks" },
-  { id: "on-page-seo", label: "Titles, headings and links" },
-  { id: "local-business", label: "Local business details" },
-  { id: "mobile-enquiries", label: "Mobile enquiry flow" },
-  { id: "seo-baseline", label: "SEO baseline and priorities" },
+const toc = [
+  ...seoAuditSections,
+  { id: "copyable-checklist", heading: "Copyable audit checklist" },
+  { id: "audit-reference", heading: "Google reference guides" },
+  { id: "audit-faq", heading: "SEO audit FAQs" },
 ];
+const checklistHeaders = ["Audit step", "Pass criterion", "Status", "Owner and next action"];
+const checklistTsv = [
+  checklistHeaders,
+  ...seoAuditSections.map(({ heading, pass }) => [heading, pass, "To check", ""]),
+].map(row => row.join("\t")).join("\n");
 
 export default function SeoAuditArticle() {
   return <div className="blog-article">
@@ -35,26 +43,64 @@ export default function SeoAuditArticle() {
       eyebrow="SEO Guide"
       parents={[{ label: "Blog", href: "/blog/" }]}
       current={{ label: title, href: path }}
-      visual={<Image className="blog-article-cover" src={cover} alt="" width={1200} height={800} sizes="(max-width: 767px) 90vw, (max-width: 1320px) 45vw, 560px" preload />}
+      visual={<Image className="blog-article-cover" src={cover} alt={seoAuditPost.coverAlt} width={1200} height={800} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(45vw - 19px), 578px" preload />}
     >
-      <p className="blog-article-byline">By ORTIX DIGITAL</p>
+      <ArticleByline authorId={authorId} lastUpdated={lastUpdated} />
     </InnerHero>
     <article className="section">
       <div className="shell blog-article-layout">
-        <nav className="blog-article-checklist" aria-label="Audit checklist">
-          <p><ClipboardCheck size={20} aria-hidden="true" /> Audit checklist</p>
-          <ol>{checklist.map(({ id, label }) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ol>
-        </nav>
+        <ArticleToc sections={toc} />
         <div className="prose-site copy blog-article-body">
           <div className="blog-article-content">
             <p>{seoAuditIntro}</p>
-            {seoAuditSections.map(({ id, heading, copy }) => <section key={id} className="mt-9">
-              <h2 id={id}>{heading}</h2><p>{copy}</p>
+            {seoAuditSections.map(({ id, heading, check, steps, mistakes, pass, fail }) => <section key={id} className="mt-9">
+              <h2 id={id}>{heading}</h2>
+              <h3>What to check</h3>
+              <p>{check}</p>
+              <h3>How to check it</h3>
+              <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
+              <h3>Common mistakes</h3>
+              <p>{mistakes}</p>
+              <dl className="blog-audit-criteria">
+                <dt>Pass</dt><dd>{pass}</dd>
+                <dt>Fail</dt><dd>{fail}</dd>
+              </dl>
             </section>)}
-          </div>
-          <div className="actions">
-            <a className="text-link" href="https://support.google.com/webmasters/answer/9012289">Google URL Inspection guide</a>
-            <a className="text-link" href="https://support.google.com/webmasters/answer/7576553">Search Performance report guide</a>
+            <section>
+              <h2 id="copyable-checklist">Copyable audit checklist</h2>
+              <p>Copy the table into a spreadsheet. Use the status column to record Pass, Fail or Needs evidence, and assign each follow-up to an owner.</p>
+              <div className="blog-checklist-table" role="region" aria-labelledby="copyable-checklist" tabIndex={0}>
+                <table aria-labelledby="copyable-checklist">
+                  <thead><tr>{checklistHeaders.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead>
+                  <tbody>
+                    {seoAuditSections.map(({ id, heading, pass }) => <tr key={id}>
+                      <th scope="row"><a className="underline" href={`#${id}`}>{heading}</a></th>
+                      <td>{pass}</td><td>To check</td><td></td>
+                    </tr>)}
+                  </tbody>
+                </table>
+              </div>
+              <CopyChecklist text={checklistTsv} />
+            </section>
+            <section aria-labelledby="audit-reference">
+              <h2 id="audit-reference">Google reference guides</h2>
+              <ul>
+                <li><a className="underline" href="https://support.google.com/webmasters/answer/9012289">URL Inspection in Search Console</a></li>
+                <li><a className="underline" href="https://support.google.com/webmasters/answer/7576553">Search Console Performance report</a></li>
+                <li><a className="underline" href="https://support.google.com/webmasters/answer/7440203">Search Console Page indexing report</a></li>
+                <li><a className="underline" href="https://support.google.com/webmasters/answer/9205520">Search Console Core Web Vitals report</a></li>
+                <li><a className="underline" href="https://support.google.com/business/answer/3039617">Edit your Google Business Profile</a></li>
+              </ul>
+            </section>
+            <section>
+              <h2 id="audit-faq">SEO audit FAQs</h2>
+              <div className="faq-list">
+                {seoAuditFaq.map(([question, answer]) => <details key={question} name="seo-audit-faq">
+                  <summary>{question}</summary>
+                  <p className="copy">{answer}</p>
+                </details>)}
+              </div>
+            </section>
           </div>
           <Link className="text-link mt-5" href="/blog/">Back to the Blog</Link>
         </div>
@@ -64,11 +110,14 @@ export default function SeoAuditArticle() {
       <div className="shell cta-row">
         <div><h2>Need help deciding what to fix?</h2><p className="copy">Bring your website, priority services and the areas you cover to a consultation. We can discuss what to review first and which fixes need a content owner or developer.</p></div>
         <div className="actions">
-          <Link className="button" href="/contact/">Request a Consultation</Link>
+          <Link className="button" data-cta="consultation" href="/contact/">Request a Consultation</Link>
           <Link className="button outline" href={servicePath("seo")}>Explore SEO Services</Link>
         </div>
       </div>
     </section>
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description, url: siteUrl(path), image: coverUrl, inLanguage: "en-IN", author: { "@type": "Organization", "@id": organizationId, name: "ORTIX DIGITAL" } }} />
+    <RelatedPosts post={seoAuditPost} />
+    <RelatedServices serviceIds={relatedServices} />
+    <JsonLd data={articleSchema(seoAuditPost)} />
+    <JsonLd data={faqSchema(path, seoAuditFaq)} />
   </div>;
 }

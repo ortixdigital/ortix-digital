@@ -21,3 +21,5 @@ export const growthPackages = [
     includes: ["Integrated digital marketing", "SEO and paid advertising", "Social media management", "Creative and branding support", "Advanced reporting and optimization"],
   },
 ] as const;
+
+export const [starterGrowthStartingPrice] = growthPackages[0].monthlyPrice.split("–");

@@ -1,23 +1,16 @@
-﻿export const serviceUrlSlugs = {
-  seo: "seo-services-bangalore",
-  "google-ads": "google-ads-management-bangalore",
-  "meta-ads": "meta-ads-management-bangalore",
-  "social-media-marketing": "social-media-marketing-bangalore",
-  "website-development": "website-development-bangalore",
-  "branding-design": "branding-design-services-bangalore",
-  "email-marketing": "email-marketing-bangalore",
-  "whatsapp-marketing": "whatsapp-marketing-bangalore",
-  "whatsapp-automation": "whatsapp-automation-bangalore",
-  "custom-crm": "custom-crm-development-bangalore",
-} as const;
+import { siteConfig, type ServiceId } from "../lib/siteConfig";
 
-export function servicePath(slug: keyof typeof serviceUrlSlugs) {
+export const serviceUrlSlugs = Object.fromEntries(
+  siteConfig.services.map(({ id, slug }) => [id, slug]),
+) as Record<ServiceId, string>;
+
+export function servicePath(slug: ServiceId) {
   return `/services/${serviceUrlSlugs[slug]}/`;
 }
 
-export const guideUrlSlugs: Readonly<Record<string, string>> = {
+export const guideUrlSlugs = {
   "google-ads-budget-first-test": "google-ads-budget-for-your-first-campaign",
   "meta-instant-forms-vs-landing-pages": "meta-ads-instant-forms-vs-landing-pages",
   "social-media-content-calendar": "social-media-content-calendar-for-businesses",
   "website-brief-for-service-business": "website-design-brief-for-service-businesses",
-};
+} as const;

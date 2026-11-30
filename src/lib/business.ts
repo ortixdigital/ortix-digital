@@ -1,22 +1,37 @@
+import { siteConfig } from "./siteConfig";
+
 const configuredEmail = process.env.BUSINESS_EMAIL?.trim();
 const configuredPhone = process.env.BUSINESS_PHONE?.trim();
 const configuredWhatsAppPhone = process.env.BUSINESS_WHATSAPP_PHONE?.trim();
 const internationalPhone = /^\+[1-9]\d{7,14}$/;
 
-export const legalContactEmail = "info@ortixdigital.com";
+export const legalContactEmail = siteConfig.email;
 
 export const businessEmail = configuredEmail && /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(configuredEmail) ? configuredEmail : legalContactEmail;
-export const businessPhone = configuredPhone && internationalPhone.test(configuredPhone) ? configuredPhone : "+917892182255";
+export const businessPhone = configuredPhone && internationalPhone.test(configuredPhone) ? configuredPhone : siteConfig.phone;
 export const businessPhoneLabel = businessPhone.replace(/^\+91(\d{10})$/, "+91 $1");
 
-const whatsappPhone = configuredWhatsAppPhone && internationalPhone.test(configuredWhatsAppPhone) ? configuredWhatsAppPhone : "+917892182255";
+const whatsappPhone = configuredWhatsAppPhone && internationalPhone.test(configuredWhatsAppPhone) ? configuredWhatsAppPhone : siteConfig.whatsAppPhone;
 export const businessWhatsAppUrl = `https://wa.me/${whatsappPhone.slice(1)}`;
 
+function fullGoogleProfile(value: string) {
+  const href = value.trim();
+  if (!URL.canParse(href)) return undefined;
+  const url = new URL(href);
+  const googleHost = /^(?:(?:www|maps)\.)?google\.(?:com|co\.in)$/.test(url.hostname);
+  const listing = url.pathname.startsWith("/maps/place/") ||
+    ["cid", "ludocid", "kgmid", "query_place_id"].some(key => url.searchParams.has(key));
+  return googleHost && listing && url.protocol === "https:" && !url.username && !url.password ? url.href : undefined;
+}
+
+export const googleBusinessProfile = fullGoogleProfile(process.env.BUSINESS_GOOGLE_PROFILE_URL ?? "") ??
+  fullGoogleProfile(siteConfig.social.googleBusinessProfile);
+
 const profileSettings = [
-  ["Google Business Profile", process.env.BUSINESS_GOOGLE_PROFILE_URL ?? "https://share.google/w9BEU7HAIn3olrOks"],
-  ["Instagram", process.env.BUSINESS_INSTAGRAM_URL ?? "https://www.instagram.com/ortixdigital/"],
-  ["Facebook", process.env.BUSINESS_FACEBOOK_URL ?? "https://www.facebook.com/ortixdigital"],
-  ["LinkedIn", process.env.BUSINESS_LINKEDIN_URL],
+  ["Google Business Profile", googleBusinessProfile],
+  ["Instagram", process.env.BUSINESS_INSTAGRAM_URL ?? siteConfig.social.instagram],
+  ["Facebook", process.env.BUSINESS_FACEBOOK_URL ?? siteConfig.social.facebook],
+  ["LinkedIn", process.env.BUSINESS_LINKEDIN_URL ?? siteConfig.social.linkedin],
 ] as const;
 
 export const businessProfileLinks = profileSettings.flatMap(([label, value]) => {
@@ -28,11 +43,21 @@ export const businessProfileLinks = profileSettings.flatMap(([label, value]) => 
     : [];
 });
 
-export const officeAddress = [
-  "#2065, 3rd Stage, 16th B Cross",
-  "Mother Dairy Cross, Yelahanka New Town",
-  "Bengaluru, Karnataka 560064",
-];
+const { streetAddress, locality, region, postalCode, country } = siteConfig.address;
+export const officeAddress = [...streetAddress.split("\n"), `${locality}, ${region} ${postalCode}`];
 
-export const officeMapDestination = encodeURIComponent("Teammates HR Solutions, " + officeAddress.join(", ") + ", India");
+export const officeMapDestination = encodeURIComponent([siteConfig.mapListingName, ...officeAddress, country].join(", "));
 export const officeDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${officeMapDestination}`;
+
+const dayNames = { Mo: "Monday", Tu: "Tuesday", We: "Wednesday", Th: "Thursday", Fr: "Friday", Sa: "Saturday", Su: "Sunday" };
+const clock = new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", hour: "numeric", minute: "2-digit", hour12: true });
+
+function openingHours(hours: { days: string; opens: string; closes: string } | string) {
+  if (typeof hours === "string" || Object.values(hours).some(value => !value || value.includes("TODO_REPLACE"))) return undefined;
+  const [first, last] = hours.days.split("-") as (keyof typeof dayNames)[];
+  const days = last ? `${dayNames[first]}–${dayNames[last]}` : dayNames[first];
+  const format = (time: string) => clock.format(new Date(`2000-01-01T${time}:00Z`)).toUpperCase();
+  return { schema: `${hours.days} ${hours.opens}-${hours.closes}`, label: `${days}, ${format(hours.opens)}–${format(hours.closes)} IST` };
+}
+
+export const businessOpeningHours = openingHours(siteConfig.openingHours);
