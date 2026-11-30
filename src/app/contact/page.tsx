@@ -4,14 +4,12 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
 import { serviceArea, servicesSection } from "@/data/navigation";
-import { officeAddress } from "@/lib/business";
+import { officeAddress, officeDirectionsUrl, officeMapDestination } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 import "./contact.css";
 
 const description = "Request a free digital marketing consultation in Bengaluru. Share your goals and discuss where to start with SEO, paid ads, social media or your website.";
 export const metadata = pageMetadata("Contact ORTIX DIGITAL | Free Marketing Consultation", description, "/contact/");
-
-const mapDestination = encodeURIComponent("Teammates HR Solutions, " + officeAddress.join(", ") + ", India");
 
 const nextSteps = [
   { title: "We review your enquiry", copy: "We look at what you sell, your priority service, and where you want to reach more customers.", Icon: ClipboardList },
@@ -62,11 +60,11 @@ export default function ContactPage() {
           <address className="contact-office-address">
             {officeAddress.map(line => <div key={line}>{line}</div>)}
           </address>
-          <a className="button" href={`https://www.google.com/maps/dir/?api=1&destination=${mapDestination}`}>Get Directions</a>
+          <a className="button" href={officeDirectionsUrl}>Get Directions</a>
         </div>
         <iframe
           title="Map of the ORTIX DIGITAL office at the Teammates HR Solutions address"
-          src={`https://maps.google.com/maps?q=${mapDestination}&z=16&output=embed`}
+          src={`https://maps.google.com/maps?q=${officeMapDestination}&z=16&output=embed`}
           style={{ display: "block", width: "100%", height: "clamp(340px, 32vw, 420px)", border: 0 }}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"

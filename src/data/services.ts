@@ -1,4 +1,4 @@
-export const services = [
+const coreServices = [
   {
     slug: "seo",
     title: "SEO Services",
@@ -36,3 +36,52 @@ export const services = [
     description: "Develop a visual identity and reusable design assets for your website, social channels, and advertising campaigns.",
   },
 ] as const;
+
+export type CoreServiceSlug = (typeof coreServices)[number]["slug"];
+
+export const services = [
+  ...coreServices,
+  {
+    slug: "email-marketing",
+    title: "Email Marketing",
+    headline: "Email Marketing Services in Bengaluru",
+    description: "Plan newsletters and email journeys for subscribers, from welcome sequences to repeat-purchase campaigns.",
+  },
+  {
+    slug: "whatsapp-marketing",
+    title: "WhatsApp Marketing",
+    headline: "WhatsApp Marketing Services in Bengaluru",
+    description: "Plan offers, launches and customer updates for people who have opted in to hear from you on WhatsApp.",
+  },
+  {
+    slug: "whatsapp-automation",
+    title: "WhatsApp Automation",
+    headline: "WhatsApp Automation Services in Bengaluru",
+    description: "Automate common replies, qualify enquiries and route conversations to the right person on your team.",
+  },
+  {
+    slug: "custom-crm",
+    title: "Custom CRM Development",
+    headline: "Custom CRM Development in Bengaluru",
+    description: "Build a CRM around your sales process so your team can capture leads, assign owners and manage follow-ups.",
+  },
+] as const;
+
+const developmentServices = new Set(["website-development", "branding-design", "whatsapp-automation", "custom-crm"]);
+const searchAndAdvertising = new Set(["seo", "google-ads", "meta-ads"]);
+const marketingEntries = services.filter(({ slug }) => !developmentServices.has(slug));
+const developmentGroup = {
+  title: "Design & Development",
+  entries: services.filter(({ slug }) => developmentServices.has(slug)),
+};
+
+export const serviceGroups = [
+  { title: "Marketing", entries: marketingEntries },
+  developmentGroup,
+];
+
+export const serviceMenuGroups = [
+  { title: "Search & Advertising", entries: marketingEntries.filter(({ slug }) => searchAndAdvertising.has(slug)) },
+  { title: "Content & Messaging", entries: marketingEntries.filter(({ slug }) => !searchAndAdvertising.has(slug)) },
+  developmentGroup,
+];

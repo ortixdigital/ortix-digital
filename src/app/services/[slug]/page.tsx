@@ -2,7 +2,8 @@ import { servicePath, serviceUrlSlugs } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { services } from "@/data/services";
+import { ChevronDown } from "lucide-react";
+import { services, type CoreServiceSlug } from "@/data/services";
 import { serviceGuides, type ServiceSlug } from "@/data/service-guides";
 import { serviceRegions, servicesSection } from "@/data/navigation";
 import { InnerHero } from "@/components/layout/inner-page";
@@ -17,7 +18,7 @@ import "./service-design.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const designs: Record<ServiceSlug, {
+const designs: Record<CoreServiceSlug, {
   description: string;
   eyebrow: string;
   cta: string;
@@ -54,6 +55,10 @@ const designs: Record<ServiceSlug, {
   },
 };
 
+function hasCoreDesign(slug: ServiceSlug): slug is CoreServiceSlug {
+  return Object.hasOwn(designs, slug);
+}
+
 function findService(slug: string) {
   return services.find((service) => serviceUrlSlugs[service.slug] === slug) ?? notFound();
 }
@@ -71,27 +76,67 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ServicePage({ params }: Props) {
   const service = findService((await params).slug);
-  const guide = serviceGuides[service.slug];
-  const design = designs[service.slug];
+  const { slug } = service;
+  const guide = serviceGuides[slug];
+  const core = hasCoreDesign(slug);
+  const design = core ? designs[slug] : undefined;
 
   return <div className="service-landing">
     <InnerHero
       title={service.headline}
-      description={design.description}
+      description={design?.description ?? guide.description}
       parents={[{ label: "Services", href: servicesSection }]}
       current={{ label: service.title, href: servicePath(service.slug) }}
-      eyebrow={design.eyebrow}
-      visual={<Image className="service-hero-art" src={`/brand/signal/${service.slug}.webp`} alt="" width={588} height={441} sizes="(max-width: 767px) 90vw, (max-width: 1320px) 42vw, 550px" preload />}
+      eyebrow={design?.eyebrow}
+      visual={
+        <Image
+          className="service-hero-art"
+          src={`/brand/signal/${slug}.webp`}
+          alt=""
+          width={588}
+          height={441}
+          sizes="(max-width: 767px) 90vw, (max-width: 1320px) 42vw, 550px"
+          preload
+        />
+      }
     >
       <div className="actions">
-        <Link className="button" href="/contact/">{design.cta}</Link>
+        <Link className="button" href="/contact/">{design?.cta ?? "Discuss Your Project"}</Link>
         <a className="button outline" href={`#${service.slug}-deliverables`}>See What’s Included</a>
       </div>
       <p className="service-consultation-note">During the free consultation, we’ll discuss your goals, what you’ve tried, and the next step that fits your budget.</p>
     </InnerHero>
-    <ServiceReport slug={service.slug} serviceName={service.slug === "seo" ? "SEO" : service.title} />
-    {service.slug === "seo" ? <SeoSections /> : service.slug === "google-ads" ? <GoogleAdsSections /> : (
-      <GuidedServiceSections slug={service.slug} title={service.title} />
+    {core ? <>
+      <ServiceReport slug={slug} serviceName={slug === "seo" ? "SEO" : service.title} />
+      {slug === "seo" ? <SeoSections /> : slug === "google-ads" ? <GoogleAdsSections /> : (
+        <GuidedServiceSections slug={slug} title={service.title} />
+      )}
+    </> : (
+      <>
+        <section className="section paper" id={`${slug}-deliverables`}>
+          <div className="shell">
+            {guide.sections.map(({ title, copy, topics }) => <div key={title}>
+              <div className="service-heading"><h2>{title}</h2><p className="copy">{copy}</p></div>
+              <div className="service-card-grid">
+                {topics?.map(([heading, detail]) => <article className="service-detail-card" key={heading}>
+                  <h3>{heading}</h3><p className="copy">{detail}</p>
+                </article>)}
+              </div>
+            </div>)}
+          </div>
+        </section>
+        <section className="section">
+          <div className="shell service-split">
+            <h2>{service.title} FAQs</h2>
+            <div className="faq-list">
+              {guide.faq.map(([question, answer]) => <details key={question}>
+                <summary><h3>{question}<ChevronDown size={18} aria-hidden="true" /></h3></summary>
+                <p className="copy">{answer}</p>
+              </details>)}
+            </div>
+          </div>
+        </section>
+      </>
     )}
     <section className="section paper" aria-labelledby="related-services-heading"><div className="shell">
       <h2 className="section-title" id="related-services-heading">Explore Related Services</h2>

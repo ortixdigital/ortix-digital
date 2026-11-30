@@ -9,18 +9,23 @@ const questions = [
   ["How long does SEO take to show results?", "Meaningful changes often take several months. Timing depends on the condition of your site, competition, and how quickly improvements can be implemented."],
   ["Can you develop an SEO-friendly website?", "Yes. We design responsive websites with clear navigation, crawlable pages, descriptive metadata, and performance in mind."],
   ["Do you manage Google and Meta advertising campaigns?", "Yes. We plan, launch, measure, and optimize campaigns on Google, Facebook, and Instagram based on business goals and budget."],
-] as const;
+  ["What happens in the free consultation?", "We discuss your goals, current marketing, and where you need help. Share your website or active channels if you have them so we can talk through what to prioritize.", "#contact"],
+] satisfies readonly [question: string, answer: string, href?: string][];
+
+const midpoint = Math.ceil(questions.length / 2);
+const columns = [questions.slice(0, midpoint), questions.slice(midpoint)];
 
 export function FAQ() {
-  return <section className="section"><div className="shell split">
-    <div><p className="kicker">FAQ</p><h2>Frequently Asked Questions</h2></div>
-    <div className="faq-list">
-      {questions.map(([question, answer]) => <details key={question} name="ortix-faq"><summary>{question}<ChevronDown size={19} aria-hidden="true" /></summary><p className="copy">{answer}</p></details>)}
-      <details name="ortix-faq">
-        <summary>What happens in the free consultation?<ChevronDown size={19} aria-hidden="true" /></summary>
-        <p className="copy">We discuss your goals, current marketing, and where you need help. Share your website or active channels if you have them so we can talk through what to prioritize.</p>
-        <Link className="text-link mb-4" href="#contact">Request a consultation</Link>
-      </details>
+  return <section className="section" aria-labelledby="home-faq-title"><div className="shell">
+    <h2 className="section-title" id="home-faq-title">Frequently Asked Questions</h2>
+    <div className="home-faq-columns">
+      {columns.map((column) => <div className="faq-list" key={column[0][0]}>
+        {column.map(([question, answer, href]) => <details key={question} name="ortix-faq">
+          <summary>{question}<ChevronDown size={19} aria-hidden="true" /></summary>
+          <p className="copy">{answer}</p>
+          {href && <Link className="text-link mb-4" href={href}>Request a consultation</Link>}
+        </details>)}
+      </div>)}
     </div>
   </div></section>;
 }

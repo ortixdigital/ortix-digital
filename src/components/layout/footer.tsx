@@ -1,34 +1,69 @@
+﻿import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
 import { servicePath } from "@/data/route-slugs";
-import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { serviceGroups } from "@/data/services";
+import { officeDirectionsUrl } from "@/lib/business";
 import { Brand } from "./brand";
 import { BusinessLinks } from "./business-links";
-import { locationsPath } from "@/data/locations";
-import { navigation } from "@/data/navigation";
-import { services } from "@/data/services";
-import { officeAddress } from "@/lib/business";
+import { BusinessProfiles } from "./business-profiles";
 import "./footer.css";
+
+const explore = [
+  ["About", "/about/"],
+  ["Portfolio", "/portfolio/"],
+  ["Blog Insights", "/blog/"],
+  ["Pricing", "/pricing/"],
+  ["Contact", "/contact/"],
+] as const;
 
 export default function Footer() {
   return (
     <footer className="site-footer">
+      <div className="shell footer-audit">
+        <h2>Find out what’s holding back your enquiries</h2>
+        <Link className="button" href="/audit/">
+          Get a Free Audit <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </div>
       <div className="shell footer-grid">
-        <div><Brand /><p>Creative strategy, performance marketing and digital experiences for businesses across Karnataka.</p><strong>Creative ideas. Powerful digital growth.</strong></div>
-        <div><h2>Quick Links</h2><ul>{navigation.map(({ href, label }) => <li key={href}><Link href={href}>{label}</Link></li>)}<li><Link href={locationsPath}>Locations</Link></li></ul></div>
-        <div><h2>Services</h2><ul>{services.map(({ slug, title }) => <li key={slug}><Link href={servicePath(slug)}>{title}</Link></li>)}</ul></div>
+        <div className="footer-brand">
+          <Brand />
+          <p>Digital marketing, websites and automation for Bengaluru businesses.</p>
+          <BusinessProfiles className="footer-profiles" />
+        </div>
+
+        <nav aria-label="Explore Ortix Digital">
+          <h2>Explore</h2>
+          <ul>{explore.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+        </nav>
+
+        <nav aria-label="Ortix Digital services" className="footer-services">
+          <h2>Services</h2>
+          <div className="footer-service-groups">
+            {serviceGroups.map(({ title, entries }) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <ul>{entries.map(({ slug, title: name }) => <li key={slug}><Link href={servicePath(slug)}>{name}</Link></li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </nav>
+
         <div className="footer-contact">
-          <h2>Get in Touch</h2>
-          <address className="location not-italic">
-            <MapPin className="shrink-0" size={19} aria-hidden="true" />
-            <span>{officeAddress.join(", ")}</span>
-          </address>
+          <h2>Contact</h2>
           <BusinessLinks />
-          <Link className="button outline" href="/contact/">Start Your Project</Link>
+          <a className="footer-location" href={officeDirectionsUrl}>
+            <MapPin size={18} aria-hidden="true" />
+            <span>Yelahanka, Bengaluru</span>
+          </a>
         </div>
       </div>
       <div className="shell footer-bottom">
         <p>© {new Date().getFullYear()} ORTIX DIGITAL</p>
-        <Link href="/privacy-policy/">Privacy Policy</Link><Link href="/terms-and-conditions/">Terms &amp; Conditions</Link><a href="#top">Back to Top</a>
+        <nav aria-label="Legal">
+          <Link href="/privacy-policy/">Privacy Policy</Link>
+          <Link href="/terms-and-conditions/">Terms &amp; Conditions</Link>
+        </nav>
       </div>
     </footer>
   );

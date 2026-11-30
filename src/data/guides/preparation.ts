@@ -1,6 +1,7 @@
-import type { ServiceGuide, ServiceSlug } from "../service-guides";
+import type { ServiceGuide } from "../service-guides";
+import type { CoreServiceSlug } from "../services";
 
-export const preparation: Record<ServiceSlug, ServiceGuide["sections"][number]> = {
+export const preparation: Record<CoreServiceSlug, ServiceGuide["sections"][number]> = {
   seo: {
     title: "What to prepare before an SEO review",
     copy: "Make a short list of the offers you want to promote, the places you serve, and the pages you believe are most important. Note any recent redesign, domain change or change in enquiry volume. This context helps separate a new search opportunity from a possible technical regression. If you have a website administrator, ask who can make changes to pages, templates and redirects once priorities have been agreed.",

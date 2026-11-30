@@ -50,7 +50,7 @@
 
 .service-dashboard-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .service-dashboard-metrics div { padding: clamp(8px, 2vw, 16px); border: 1px solid #eadbe0; border-radius: 10px; }
-.service-dashboard-metrics dt { color: #51454a; font-size: .8rem; }
+.service-dashboard-metrics dt { color: #51454a; font-size: .8rem; overflow-wrap: anywhere; }
 .service-dashboard-metrics dd { color: var(--burgundy); margin: .25rem 0 0; font-size: clamp(1rem, 3vw, 1.65rem); overflow-wrap: anywhere; font-weight: 750; }
 
 .service-dashboard-chart { padding: 14px; border: 1px solid #eadbe0; border-radius: 10px; }

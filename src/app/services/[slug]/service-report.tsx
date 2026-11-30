@@ -1,5 +1,5 @@
 ﻿import { ChartNoAxesCombined, Gauge, Search } from "lucide-react";
-import type { ServiceSlug } from "@/data/service-guides";
+import type { CoreServiceSlug } from "@/data/services";
 import "./service-report.css";
 
 const analytics = ["Google Analytics 4", "Review traffic sources and configured enquiry events."] as const;
@@ -14,7 +14,7 @@ type Report = {
   action: string;
 };
 
-const reports: Record<ServiceSlug, Report> = {
+const reports: Record<CoreServiceSlug, Report> = {
   seo: {
     title: "Organic Search Overview",
     period: "Four-week reporting period",
@@ -89,7 +89,7 @@ const reports: Record<ServiceSlug, Report> = {
   },
 };
 
-export function ServiceReport({ slug, serviceName }: { slug: ServiceSlug; serviceName: string }) {
+export function ServiceReport({ slug, serviceName }: { slug: CoreServiceSlug; serviceName: string }) {
   const { title, period, tools, metrics, chart, action } = reports[slug];
   const sectionId = slug + "-report";
   const titleId = sectionId + "-title";

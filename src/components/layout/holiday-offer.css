@@ -1,0 +1,124 @@
+.holiday-offer {
+  background: var(--burgundy);
+  color: white;
+  font-size: .875rem;
+}
+
+.holiday-offer .shell {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  padding-block: 4px;
+}
+
+.holiday-offer-business,
+.holiday-offer-profiles ul,
+.holiday-offer-contact {
+  display: flex;
+  align-items: center;
+}
+
+.holiday-offer-business { flex: none; gap: 12px; }
+
+.holiday-offer-profiles + .holiday-offer-contact {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #ffffff50;
+}
+
+.holiday-offer-profiles a,
+.holiday-offer-contact a {
+  display: inline-flex;
+  min-width: 30px;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.holiday-offer-contact { gap: 10px; }
+.holiday-offer-contact a { padding-inline: 3px; }
+.holiday-offer a:hover { background: #ffffff1c; }
+.holiday-offer a:focus-visible { outline-offset: 2px; }
+
+.holiday-offer-window {
+  flex: 1;
+  min-width: 0;
+  max-width: 440px;
+  margin-inline-start: auto;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.holiday-offer-message {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.holiday-offer-short { display: none; }
+
+.holiday-offer strong {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #fbe8ee;
+  color: var(--burgundy);
+}
+
+.holiday-offer-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 32px;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-offer-message { animation: holiday-offer-scroll 18s linear -6s infinite; }
+  .holiday-offer:focus-within .holiday-offer-message { animation-play-state: paused; }
+}
+
+@media (hover: hover) {
+  .holiday-offer-window:hover .holiday-offer-message { animation-play-state: paused; }
+}
+
+@media (max-width: 680px) {
+  .holiday-offer { font-size: .8125rem; }
+  .holiday-offer .shell { width: calc(100% - 20px); gap: 6px; }
+  .holiday-offer-business { gap: 4px; }
+  .holiday-offer-profiles + .holiday-offer-contact { padding-inline-start: 4px; }
+  .holiday-offer-contact { gap: 0; }
+  .holiday-offer-profiles a, .holiday-offer-contact a { min-width: 24px; padding-inline: 0; }
+  .holiday-offer-profiles svg, .holiday-offer-link svg { width: 14px; height: 14px; }
+  .holiday-offer-message { animation-duration: 12s; animation-delay: -4s; }
+}
+
+@media (max-width: 850px) {
+  .holiday-offer-contact span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-offer-message { margin-inline-start: auto; }
+}
+
+@media (max-width: 680px) and (prefers-reduced-motion: reduce) {
+  .holiday-offer-full { display: none; }
+  .holiday-offer-short { display: inline; }
+}
+
+@media (max-width: 480px) and (prefers-reduced-motion: reduce) {
+  .holiday-offer-short { display: none; }
+}
+
+@keyframes holiday-offer-scroll {
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(-100%); }
+}

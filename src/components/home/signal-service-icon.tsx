@@ -33,6 +33,20 @@ const artwork: Record<ServiceSlug, ReactNode> = {
     <path d="m19 16 6-3a2 2 0 0 1 2.7.9l1.4 2.7a2 2 0 0 1-.9 2.7L19 24M14 9l7 4" />
     <rect x="4" y="22" width="24" height="6" rx="3" /><path d="M8 25h.1M13 22v6m6-6v6" />
   </>,
+  "email-marketing": <>
+    <rect x="3" y="7" width="26" height="18" rx="3" /><path d="m4 9 12 9L28 9" />
+  </>,
+  "whatsapp-marketing": <>
+    <path d="M27 15a11 11 0 0 1-11 11c-2 0-3.6-.4-5-1.2L5 27l1.8-5.4A11 11 0 1 1 27 15Z" />
+    <path d="M11 15h10m-10 4h6" />
+  </>,
+  "whatsapp-automation": <>
+    <rect x="12" y="3" width="8" height="8" rx="2" /><rect x="3" y="21" width="8" height="8" rx="2" /><rect x="21" y="21" width="8" height="8" rx="2" />
+    <path d="M16 11v5m-9 5v-5h18v5" />
+  </>,
+  "custom-crm": <>
+    <ellipse cx="16" cy="7" rx="11" ry="4" /><path d="M5 7v17c0 2 5 4 11 4s11-2 11-4V7M5 15c0 2 5 4 11 4s11-2 11-4" />
+  </>,
 };
 
 export function SignalServiceIcon({ service }: { service: ServiceSlug }) {

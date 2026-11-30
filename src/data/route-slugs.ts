@@ -5,6 +5,10 @@
   "social-media-marketing": "social-media-marketing-bangalore",
   "website-development": "website-development-bangalore",
   "branding-design": "branding-design-services-bangalore",
+  "email-marketing": "email-marketing-bangalore",
+  "whatsapp-marketing": "whatsapp-marketing-bangalore",
+  "whatsapp-automation": "whatsapp-automation-bangalore",
+  "custom-crm": "custom-crm-development-bangalore",
 } as const;
 
 export function servicePath(slug: keyof typeof serviceUrlSlugs) {

@@ -1,5 +1,4 @@
 import { guideUrlSlugs } from "./route-slugs";
-import type { ServiceSlug } from "./service-guides";
 import { posts as seoPosts } from "./posts/seo";
 import { posts as googleAdsPosts } from "./posts/google-ads";
 import { posts as metaAdsPosts } from "./posts/meta-ads";
@@ -32,7 +31,7 @@ const references: Partial<Record<string, Reference>> = {
   "seo-friendly-website-launch": { href: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide", label: "Google SEO Starter Guide" },
 };
 
-export const guidePosts = (Object.keys(byService) as ServiceSlug[]).flatMap(service => (
+export const guidePosts = (Object.keys(byService) as (keyof typeof byService)[]).flatMap(service => (
   byService[service].filter(({ slug }) => Object.hasOwn(guideUrlSlugs, slug)).map(post => ({
     ...post,
     service,

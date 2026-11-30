@@ -2,6 +2,7 @@ import type { services } from "./services";
 import { searchGuides } from "./guides/search";
 import { socialGuides } from "./guides/social";
 import { designGuides } from "./guides/design";
+import { customerCommunicationGuides } from "./guides/customer-communications";
 
 export type ServiceSlug = (typeof services)[number]["slug"];
 export type ServiceGuide = {
@@ -19,4 +20,5 @@ export const serviceGuides: Record<ServiceSlug, ServiceGuide> = {
   ...searchGuides,
   ...socialGuides,
   ...designGuides,
+  ...customerCommunicationGuides,
 };

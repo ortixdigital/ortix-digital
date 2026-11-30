@@ -1,0 +1,88 @@
+.careers-hero {
+  padding-block: clamp(36px, 5.5vw, 76px);
+  border-bottom: 1px solid #efdee4;
+  background: linear-gradient(120deg, #fffdfc 20%, #faedf1);
+}
+
+.careers-hero-grid {
+  display: grid;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+
+.careers-hero h1 {
+  max-width: 14ch;
+  color: var(--burgundy);
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+
+.careers-hero-copy .copy {
+  max-width: 36ch;
+  margin-block: 16px 22px;
+}
+
+.careers-hero .button { gap: 10px; border-radius: 8px; }
+.careers-hero .button:hover { background: #530015; }
+
+.careers-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ead6de;
+  border-radius: 18px;
+}
+
+@media (min-width: 768px) {
+  .careers-hero-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+}
+
+.careers-listing { background: #fffdfc; }
+
+.careers-listing h2 {
+  margin-bottom: 12px;
+  color: var(--burgundy);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.careers-listing table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.careers-listing th,
+.careers-listing td {
+  padding: clamp(12px, 2vw, 24px) 12px;
+  border-bottom: 1px solid #e5d9dd;
+}
+
+.careers-listing th:first-child { padding-inline-start: 0; }
+.careers-listing :is(th, td):last-child { padding-inline-end: 0; text-align: right; }
+
+.careers-listing thead th {
+  color: #62565a;
+  font-size: .75rem;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+
+.careers-listing tbody th { font-size: clamp(.95rem, 2vw, 1.35rem); }
+
+.careers-listing .button.outline {
+  gap: 8px;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border-radius: 8px;
+  color: var(--burgundy);
+  white-space: nowrap;
+}
+
+.careers-listing .button.outline:hover { background: #fae9ef; }
+.careers-listing .button svg { flex: none; color: inherit; }
+
+@media (max-width: 520px) {
+  .careers-listing th, .careers-listing td { padding-inline: 5px; }
+  .careers-listing tbody td { font-size: .875rem; }
+  .careers-listing .button.outline { gap: 4px; padding-inline: .4rem; font-size: .8rem; }
+  .careers-listing .button svg { width: 12px; }
+}

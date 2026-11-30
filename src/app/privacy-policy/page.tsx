@@ -19,6 +19,9 @@ export default function PrivacyPage() {
         <h2>How WhatsApp enquiries are shared</h2>
         <p>The website uses the form details to prepare a WhatsApp message. When you open the message, WhatsApp receives those details. Ortix Digital receives your enquiry once you send it in WhatsApp. Please keep passwords, payment details, and other sensitive information out of your enquiry.</p>
 
+        <h2>Website measurement and maps</h2>
+        <p>When website tracking is enabled, we use Google Tag Manager and Meta Pixel to measure site activity. Our enquiry events record the type of request and whether you prepared a message or clicked to open WhatsApp. These events contain no form answers or message text. The contact page also embeds a Google Map. Google can receive browser and device information when the map loads.</p>
+
         <h2>Privacy requests</h2>
         <p>To ask about information you shared with us or request access, a correction, or deletion, email <a className="underline" href={`mailto:${legalContactEmail}`}>{legalContactEmail}</a>.</p>
       </div>

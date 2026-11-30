@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Header from "@/components/layout/header";
+import { HolidayOffer } from "@/components/layout/holiday-offer";
 import Footer from "@/components/layout/footer";
 import { WhatsAppLink } from "@/components/layout/whatsapp-link";
 import { Brand, logoAvailable } from "@/components/layout/brand";
@@ -11,6 +12,9 @@ import { businessEmail, businessPhone } from "@/lib/business";
 import "./globals.css";
 
 const tagManagerId = "GTM-T9BR5QXH";
+const trackingEnabled = process.env.SITE_TRACKING_ENABLED === undefined
+  ? indexingEnabled
+  : process.env.SITE_TRACKING_ENABLED === "true";
 const tagManagerBootstrap = `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -47,19 +51,20 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IN" className={inter.variable}>
       <head>
-        {indexingEnabled && <>
+        {trackingEnabled && <>
           <script id="gtm-bootstrap" dangerouslySetInnerHTML={{ __html: tagManagerBootstrap }} />
           <script async src={`https://www.googletagmanager.com/gtm.js?id=${tagManagerId}`} />
         </>}
-        {indexingEnabled && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: metaPixelCode }} />}
+        {trackingEnabled && <script id="meta-pixel" dangerouslySetInnerHTML={{ __html: metaPixelCode }} />}
       </head>
       <body id="top">
-        {indexingEnabled && <noscript>
+        {trackingEnabled && <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element -- Meta's 1px pixel must load without JavaScript. */}
           <img height="1" width="1" alt="" style={{ display: "none" }}
             src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`} />
         </noscript>}
         <a className="skip-link" href="#main-content">Skip to content</a>
+        <HolidayOffer />
         <Header brand={<Brand preload />} />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
