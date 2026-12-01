@@ -3,7 +3,7 @@
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Script from "next/script";
-import { startTracking, trackLinkClick } from "@/lib/analytics";
+import { googleTagIds, startTracking, trackLinkClick } from "@/lib/analytics";
 import "./tracking-consent.css";
 
 const key = "ortix-tracking-consent";
@@ -50,6 +50,7 @@ export function TrackingConsent() {
   }, [choice]);
 
   if (choice === "accept") return <>
+    {googleTagIds[0] && <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagIds[0]}`} strategy="afterInteractive" />}
     <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-T9BR5QXH" strategy="afterInteractive" />
     <Script src="https://connect.facebook.net/en_US/fbevents.js" strategy="afterInteractive" />
   </>;

@@ -19,7 +19,7 @@ const failure = "We couldn't send your enquiry. Try again or email us directly."
 type EnquiryIntent = "consultation" | "audit" | "quote";
 const submitLabels = {
   consultation: "Request a Free Consultation",
-  audit: "Request My Free Audit",
+  audit: "Request My Free Marketing Audit",
   quote: "Request a Custom Quote",
 } satisfies Record<EnquiryIntent, string>;
 
@@ -83,7 +83,7 @@ export function ContactForm({
 
   return <form ref={form} className="contact-form" method="post" action="/api/lead/" onSubmit={submit} aria-busy={pending}>
     {state.whatsAppUrl ? <div className="form-wide">
-      <p ref={handoff} tabIndex={-1} role="status">Thanks. We received your enquiry.</p>
+      <p ref={handoff} tabIndex={-1} role="status" data-conversion="lead-submitted">Thanks. We received your enquiry.</p>
       <div className="actions mt-4">
         <a className="button outline" href={state.whatsAppUrl}>Continue on WhatsApp</a>
       </div>

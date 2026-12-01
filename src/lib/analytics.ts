@@ -9,12 +9,17 @@ type Pixel = ((...args: unknown[]) => void) & {
 
 type TrackingWindow = Window & {
   dataLayer?: unknown[];
-  gtag?: (command: "event", name: string, params: Parameters) => void;
+  gtag?: (...args: unknown[]) => void;
   fbq?: Pixel;
   _fbq?: Pixel;
 };
 
 let started = false;
+
+export const googleTagIds = [
+  process.env.NEXT_PUBLIC_GA_ID?.trim(),
+  process.env.NEXT_PUBLIC_GADS_ID?.trim(),
+].filter((id): id is string => Boolean(id && /^(G-[A-Z0-9]+|AW-\d+)$/.test(id)));
 
 export function startTracking() {
   if (started) return;
@@ -22,6 +27,13 @@ export function startTracking() {
   const tracking = window as TrackingWindow;
   const dataLayer = tracking.dataLayer ??= [];
   dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  if (googleTagIds.length) {
+    // Keep the arguments object used by the Google tag queue.
+    // eslint-disable-next-line prefer-rest-params
+    tracking.gtag ??= function () { dataLayer.push(arguments); };
+    tracking.gtag("js", new Date());
+    for (const id of new Set(googleTagIds)) tracking.gtag("config", id);
+  }
 
   if (!tracking.fbq) {
     const pixel: Pixel = Object.assign(
@@ -42,7 +54,7 @@ function track(event: string, params: Parameters) {
   if (!started) return;
   const { gtag, dataLayer } = window as TrackingWindow;
   try {
-    if (gtag && event === "generate_lead") gtag("event", event, params);
+    if (gtag) gtag("event", event, params);
     else dataLayer?.push({ event, ...params });
   } catch {
     // Tracking failures must not affect navigation or form submissions.
@@ -51,7 +63,9 @@ function track(event: string, params: Parameters) {
 
 export function trackLead(service: string, formLocation: string) {
   if (!started) return;
-  track("generate_lead", { service, form_location: formLocation });
+  const params = { service, form_location: formLocation, location: formLocation, page_path: window.location.pathname };
+  track("generate_lead", params);
+  track("form_submit", params);
   try {
     (window as TrackingWindow).fbq?.("track", "Lead");
   } catch {
@@ -65,14 +79,16 @@ export function trackLinkClick(event: MouseEvent) {
   const target = event.target.closest<HTMLElement>("a[href], button[data-cta]");
   if (!target) return;
   const page_path = window.location.pathname;
+  const location = target.dataset.ctaLocation ?? target.closest("header, footer, main")?.tagName.toLowerCase() ?? "page";
+  const params = { page_path, location };
   if (target instanceof HTMLAnchorElement) {
     const url = new URL(target.href);
-    if (url.protocol === "tel:") track("phone_click", { page_path });
-    if (url.protocol === "mailto:") track("email_click", { page_path });
+    if (url.protocol === "tel:") track("phone_click", params);
+    if (url.protocol === "mailto:") track("email_click", params);
     if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com" || url.protocol === "whatsapp:") {
-      track("whatsapp_click", { page_path });
+      track("whatsapp_click", params);
     }
   }
   const cta = target.dataset.cta;
-  if (cta) track("cta_click", { page_path, cta, ...(target.dataset.ctaLocation && { cta_location: target.dataset.ctaLocation }) });
+  if (cta) track("cta_click", { ...params, cta, cta_location: location });
 }
