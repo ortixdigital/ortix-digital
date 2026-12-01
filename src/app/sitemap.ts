@@ -7,7 +7,7 @@ import { blogPosts } from "@/data/blog";
 import { indexingEnabled, siteUrl } from "@/lib/seo";
 
 // Update this date when the non-article pages are audited and revised together.
-const sitePageLastModified = "2026-11-30";
+const sitePageLastModified = "2026-12-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexingEnabled) return [];

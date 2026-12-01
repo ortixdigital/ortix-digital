@@ -24,7 +24,7 @@ export function HolidayOffer() {
           </a>
         </div>
       </div>
-      {Number.isFinite(start) && Number.isFinite(end) && end > start &&
+      {promo.enabled && Number.isFinite(start) && Number.isFinite(end) && end > start &&
         <PromoMessage promo={promo} start={start} end={end} />}
     </div>
   </div>;
