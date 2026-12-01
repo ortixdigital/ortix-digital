@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { InnerHero } from "@/components/layout/inner-page";
+import { ArticleDates } from "@/components/blog/article-byline";
 import { SignalServiceIcon } from "@/components/home/signal-service-icon";
 import { guidePosts, seoAuditPost } from "@/data/blog";
 import { services } from "@/data/services";
@@ -26,6 +27,7 @@ export default function BlogPage() {
           <div className="blog-feature-copy">
             <p className="kicker">Featured SEO Guide</p>
             <h2><Link href={seoAuditPost.path}>{seoAuditPost.title}</Link></h2>
+            <p className="mt-3 flex flex-wrap gap-x-4 text-sm"><ArticleDates {...seoAuditPost} /></p>
             <p className="copy">Work through six checks on search visibility, service pages, local business information, and enquiry tracking before deciding what to fix first.</p>
             <span className="button" aria-hidden="true">Read the checklist</span>
           </div>
@@ -33,12 +35,13 @@ export default function BlogPage() {
         <section aria-labelledby="more-guides">
           <h2 className="section-title" id="more-guides">More Guides</h2>
           <div className="blog-note-grid">
-            {guidePosts.map(({ service, title, description, path }) => <article className="blog-note" key={path}>
+            {guidePosts.map(({ service, title, description, path, datePublished, lastUpdated }) => <article className="blog-note" key={path}>
               <div className="blog-note-category">
                 <span className="blog-note-icon"><SignalServiceIcon service={service} /></span>
                 <span>{services.find(({ slug }) => slug === service)?.title}</span>
               </div>
               <h3><Link href={path}>{title}</Link></h3>
+              <p className="mt-2 flex flex-wrap gap-x-4 text-sm"><ArticleDates datePublished={datePublished} lastUpdated={lastUpdated} /></p>
               <p className="copy">{description}</p>
               <span className="blog-card-action" aria-hidden="true">Read the guide</span>
             </article>)}

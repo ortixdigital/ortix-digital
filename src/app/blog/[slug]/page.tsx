@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getBlogPost, routedBlogPosts } from "@/data/blog";
 import { services } from "@/data/services";
 import { ArticleByline } from "@/components/blog/article-byline";
+import { ArticleServiceNotes } from "@/components/blog/article-service-notes";
 import { ArticleToc } from "@/components/blog/article-toc";
 import { RelatedPosts } from "@/components/blog/related-posts";
 import { RelatedServices } from "@/components/related-services";
@@ -29,7 +30,9 @@ async function resolvePost(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const post = await resolvePost(params);
-  const brandedTitle = `${post.title} | ORTIX DIGITAL`;
+  const brandedTitle = post.urlSlug === "seo-cost-in-bangalore"
+    ? "SEO Cost in Bangalore: Pricing Guide | ORTIX DIGITAL"
+    : `${post.title} | ORTIX DIGITAL`;
   const metadata = pageMetadata(brandedTitle.length <= 60 ? brandedTitle : post.title, post.description, post.path, post.draft);
   if (post.draft) return metadata;
   const image = siteUrl(post.cover);
@@ -55,9 +58,9 @@ export default async function BlogArticlePage({ params }: Props) {
       eyebrow={post.draft ? "Draft outline" : service?.title}
       parents={[{ label: "Blog", href: "/blog/" }]}
       current={{ label: post.title, href: post.path }}
-      visual={post.draft ? undefined : <Image className="blog-article-cover" src={post.cover} alt="" width={588} height={441} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(45vw - 19px), 578px" preload />}
+      visual={post.draft ? undefined : <Image className="blog-article-cover" src={post.cover} alt={post.coverAlt} width={post.coverWidth} height={post.coverHeight} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(45vw - 19px), 578px" preload />}
     >
-      <ArticleByline authorId={authorId} lastUpdated={post.lastUpdated} />
+      <ArticleByline authorId={authorId} lastUpdated={post.lastUpdated} datePublished={post.draft ? undefined : post.datePublished} />
     </InnerHero>
     <article className="section">
       <div className="shell blog-article-layout">
@@ -81,6 +84,7 @@ export default async function BlogArticlePage({ params }: Props) {
             </li>)}</ul>
           </div>}
           {!post.draft && post.reference && <p className="mt-6"><a className="text-link" href={post.reference.href}>{post.reference.label}</a></p>}
+          {!post.draft && <ArticleServiceNotes topic={post.service} />}
           <Link className="text-link mt-5" href="/blog/">Back to the Blog</Link>
         </div>
       </div>

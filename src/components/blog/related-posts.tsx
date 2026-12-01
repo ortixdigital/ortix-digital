@@ -17,7 +17,7 @@ export function RelatedPosts({ post }: { post: PostTopic }) {
 
   return <section className="section" aria-labelledby="related-posts-heading">
     <div className="shell">
-      <h2 className="section-title" id="related-posts-heading">Related Posts</h2>
+      <h2 className="section-title" id="related-posts-heading">Related Articles</h2>
       <ul className="cards">
         {related.map(({ path, title, description }) => <li className="service-card" key={path}>
           <h3><Link className="underline" href={path}>{title}</Link></h3>

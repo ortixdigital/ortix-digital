@@ -5,6 +5,7 @@ import Link from "next/link";
 import { seoAuditPost } from "@/data/blog";
 import { seoAuditFaq, seoAuditIntro, seoAuditSections } from "@/data/posts/seo-audit";
 import { ArticleByline } from "@/components/blog/article-byline";
+import { ArticleServiceNotes } from "@/components/blog/article-service-notes";
 import { ArticleToc } from "@/components/blog/article-toc";
 import { CopyChecklist } from "@/components/blog/copy-checklist";
 import { RelatedPosts } from "@/components/blog/related-posts";
@@ -28,8 +29,10 @@ const toc = [
   { id: "copyable-checklist", heading: "Copyable audit checklist" },
   { id: "audit-reference", heading: "Google reference guides" },
   { id: "audit-faq", heading: "SEO audit FAQs" },
+  { id: "audit-summary", heading: "What to fix first" },
 ];
 const checklistHeaders = ["Audit step", "Pass criterion", "Status", "Owner and next action"];
+// TODO_REPLACE: permission and supporting evidence for a real client audit example.
 const checklistTsv = [
   checklistHeaders,
   ...seoAuditSections.map(({ heading, pass }) => [heading, pass, "To check", ""]),
@@ -45,7 +48,7 @@ export default function SeoAuditArticle() {
       current={{ label: title, href: path }}
       visual={<Image className="blog-article-cover" src={cover} alt={seoAuditPost.coverAlt} width={1200} height={800} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(45vw - 19px), 578px" preload />}
     >
-      <ArticleByline authorId={authorId} lastUpdated={lastUpdated} />
+      <ArticleByline authorId={authorId} datePublished={seoAuditPost.datePublished} lastUpdated={lastUpdated} />
     </InnerHero>
     <article className="section">
       <div className="shell blog-article-layout">
@@ -102,6 +105,10 @@ export default function SeoAuditArticle() {
               </div>
             </section>
           </div>
+          <h2 id="audit-summary">What to fix first</h2>
+          <p>Choose the issue that prevents a customer from finding a priority page or completing an enquiry. Record the URL, the evidence, who owns the fix, and when you will repeat the same check.</p>
+          <p>For example, if an appointment page appears in Search Console but the booking link fails on mobile, reproduce the error and repair the link first. Revisit the page on a phone and confirm that your team receives a test booking.</p>
+          <ArticleServiceNotes topic="seo" />
           <Link className="text-link mt-5" href="/blog/">Back to the Blog</Link>
         </div>
       </div>

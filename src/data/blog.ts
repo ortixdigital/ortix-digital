@@ -1,4 +1,5 @@
 import { guideUrlSlugs } from "./route-slugs";
+import { serviceArt } from "./service-art";
 import { posts as seoPosts } from "./posts/seo";
 import { posts as googleAdsPosts } from "./posts/google-ads";
 import { posts as metaAdsPosts } from "./posts/meta-ads";
@@ -25,10 +26,12 @@ export const seoAuditPost = {
   title: "SEO Audit Checklist for Bangalore Businesses",
   cover: "/brand/blog-seo-audit.webp",
   coverAlt: "A magnifying glass over a printed search audit checklist",
+  coverWidth: 1200,
+  coverHeight: 800,
   description: "Run a practical SEO audit for your Bangalore business. Check search visibility, service pages, local listings and enquiry tracking before deciding what to fix.",
   service: "seo",
   authorId: blogAuthorId,
-  lastUpdated: "2026-11-30",
+  lastUpdated: "2026-12-01",
   datePublished: publicationDate,
   relatedServices: ["seo", "website-development", "custom-crm", "whatsapp-automation"],
 } as const;
@@ -47,12 +50,12 @@ type LiveGuideSlug = keyof typeof guideUrlSlugs;
 const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
   "google-ads-budget-first-test": {
     datePublished: publicationDate,
-    lastUpdated: "2026-11-30",
+    lastUpdated: "2026-12-01",
     relatedServices: ["google-ads", "website-development", "seo"],
   },
   "meta-instant-forms-vs-landing-pages": {
     datePublished: publicationDate,
-    lastUpdated: "2026-11-30",
+    lastUpdated: "2026-12-01",
     relatedServices: ["meta-ads", "custom-crm", "whatsapp-automation"],
     followUp: {
       intro: "Once leads arrive, agree who owns the response and which details the team should record. These services address two common handoff gaps.",
@@ -64,7 +67,7 @@ const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
   },
   "social-media-content-calendar": {
     datePublished: publicationDate,
-    lastUpdated: "2026-11-30",
+    lastUpdated: "2026-12-01",
     relatedServices: ["social-media-marketing", "email-marketing", "whatsapp-marketing"],
     followUp: {
       intro: "If people want more than a feed update, plan a separate opt-in for the channel they choose. Use the calendar to space updates across channels and avoid repeating every post.",
@@ -76,7 +79,7 @@ const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
   },
   "website-brief-for-service-business": {
     datePublished: publicationDate,
-    lastUpdated: "2026-11-30",
+    lastUpdated: "2026-12-01",
     relatedServices: ["website-development", "seo", "custom-crm"],
   },
 };
@@ -105,6 +108,9 @@ export const guidePosts = (Object.keys(byService) as (keyof typeof byService)[])
     urlSlug: guideUrlSlugs[post.slug],
     path: `/blog/${guideUrlSlugs[post.slug]}/`,
     cover: `/brand/signal/${service}.webp`,
+    coverAlt: serviceArt[service].alt,
+    coverWidth: serviceArt[service].width,
+    coverHeight: serviceArt[service].height,
     reference: references[post.slug],
   }))
 ));
