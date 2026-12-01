@@ -3,7 +3,7 @@ import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 
 const description = "Read Ortix Digital’s terms for using this website and submitting project enquiries. Learn how agreements, project scope and marketing outcomes are handled.";
-export const metadata = pageMetadata("Terms & Conditions | ORTIX DIGITAL", description, "/terms-and-conditions/");
+export const metadata = pageMetadata("Website and Project Terms & Conditions | ORTIX DIGITAL", description, "/terms-and-conditions/");
 
 export default function TermsPage() {
   return <>

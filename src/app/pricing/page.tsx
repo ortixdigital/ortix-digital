@@ -5,7 +5,7 @@ import { growthPackages } from "@/data/packages";
 import "./pricing.css";
 
 const description = "Compare indicative monthly digital marketing packages from Ortix Digital. See how scopes differ and share your priorities to request a custom project quote.";
-export const metadata = pageMetadata("Digital Marketing Packages | ORTIX DIGITAL", description, "/pricing/");
+export const metadata = pageMetadata("Digital Marketing Packages in Bangalore | ORTIX DIGITAL", description, "/pricing/");
 
 export default function PricingPage() {
   return <>

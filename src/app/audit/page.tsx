@@ -5,7 +5,7 @@ import { BusinessLinks } from "@/components/layout/business-links";
 
 const title = "Request a Free Marketing Audit";
 const description = "Get a free marketing audit in Bangalore. We review your website, search visibility and enquiry flow, then suggest practical steps to improve what matters.";
-export const metadata = pageMetadata(title + " | ORTIX DIGITAL", description, "/audit/");
+export const metadata = pageMetadata("Free Marketing Audit for Bangalore | ORTIX DIGITAL", description, "/audit/");
 
 export default function AuditPage() {
   return <>

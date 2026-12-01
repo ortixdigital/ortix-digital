@@ -30,6 +30,8 @@ function checkUnique(page, kind, elements, readValue, seen) {
   if (!value) report(page, `missing ${kind}`);
   if (elements.length > 1) report(page, `multiple ${kind} tags`);
   if (!value) return;
+  const [min, max] = kind === "title" ? [50, 60] : [140, 160];
+  if (value.length < min || value.length > max) report(page, `${kind} is ${value.length} characters (expected ${min}–${max})`);
   const normalized = value.toLowerCase();
   if (seen.has(normalized)) report(page, `duplicate ${kind} shared with ${seen.get(normalized)}: ${value}`);
   else seen.set(normalized, page);

@@ -10,7 +10,7 @@ const title = "Careers at Ortix Digital";
 const description = "Explore entry-level careers at Ortix Digital in Bangalore. View SEO Specialist, Telecaller and Graphic Designer openings and learn how to apply by email.";
 const openings = ["SEO Specialist", "Telecaller", "Graphic Designer"] as const;
 
-export const metadata = pageMetadata(`${title} | Bangalore`, description, path);
+export const metadata = pageMetadata("Digital Marketing Careers in Bangalore | ORTIX DIGITAL", description, path);
 
 export default function CareersPage() {
   return <>

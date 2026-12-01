@@ -3,7 +3,7 @@ import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 
 const description = "Learn how Ortix Digital handles enquiry data, Google Tag Manager and Meta Pixel consent, and how to request access, correction or deletion of your information.";
-export const metadata = pageMetadata("Privacy Policy | ORTIX DIGITAL", description, "/privacy-policy/");
+export const metadata = pageMetadata("Privacy Policy and Website Data Use | ORTIX DIGITAL", description, "/privacy-policy/");
 
 export default function PrivacyPage() {
   // TODO_REPLACE: legal review
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
         <h2>Website measurement and maps</h2>
         <p>When tracking is enabled, we ask for your permission before loading Google Tag Manager and Meta Pixel. We use them to measure visits, contact and call-to-action clicks, and completed enquiries. A completed enquiry event can include the selected service and where the form appeared. We keep names, contact details and message text out of these event parameters. Google and Meta may use cookies and receive browser or device information when their tags load.</p>
-        <p>We save your Accept or Reject choice in your browser. Clear the browser storage for this site to choose again. The contact page also embeds a Google Map. Google can receive browser and device information when the map loads.</p>
+        <p>We save your Accept or Reject choice in your browser. Clear the browser storage for this site to choose again. If you open our Google Maps link, Google may receive browser and device information.</p>
 
         <h2>Privacy requests</h2>
         <p>To ask about information you shared with us or request access, a correction, or deletion, email <a className="underline" href={`mailto:${legalContactEmail}`}>{legalContactEmail}</a>.</p>
