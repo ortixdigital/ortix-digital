@@ -1,4 +1,5 @@
 import { servicePath } from "@/data/route-slugs";
+import { locationPath, locations } from "@/data/locations";
 import Link from "next/link";
 import { ChartNoAxesCombined, ChevronDown, ClipboardCheck, FileSearch, MapPin, MousePointer2, Search, SlidersHorizontal, Target } from "lucide-react";
 import { searchGuides } from "@/data/guides/search";
@@ -84,6 +85,9 @@ export function SeoSections() {
           <p className="copy">We work with businesses in Bengaluru neighbourhoods including Yelahanka, Hebbal, Whitefield, Indiranagar, HSR Layout, Koramangala and Electronic City, as well as businesses elsewhere in Karnataka. Tell us where customers can visit you, where your team travels, and which services can be delivered remotely.</p>
           <p className="copy">Coverage matters more than the number of place names on a page. A home service business might need to explain which jobs it takes in Whitefield and where travel fees apply. A consultant serving clients remotely across Karnataka may need a clear statewide description and an explanation of how appointments work.</p>
           <p className="copy">We use those details to decide whether an existing service page needs clearer coverage information or whether a separate area page would answer a distinct customer question. Each published page should give people enough information to decide if they can use your service and how to contact you.</p>
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+            {locations.map(({ slug, name }) => <li key={slug}><Link className="underline" href={locationPath(slug)} prefetch={false}>{name}</Link></li>)}
+          </ul>
           <Link className="text-link mt-4" href="/locations/">Explore the areas we serve</Link>
         </div>
       </div>

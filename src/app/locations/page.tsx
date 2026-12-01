@@ -9,7 +9,7 @@ export const metadata = pageMetadata("Digital Marketing Locations in Bangalore |
 
 export default function LocationsPage() {
   return <>
-    <InnerHero title="Digital Marketing Across Bangalore" description={description} current={{ label: "Locations", href: locationsPath }} />
+    <InnerHero title="Digital Marketing Across Bangalore" description={description.replace("Bangalore", "Bengaluru")} current={{ label: "Locations", href: locationsPath }} />
     <section className="section location-directory"><div className="shell">
       <h2 className="section-title">Find your area</h2>
       <div className="cards">{locations.map(({ slug, name, description }) => <article className="service-card location-card" key={slug}>
