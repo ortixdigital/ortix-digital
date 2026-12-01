@@ -25,11 +25,11 @@ const processSteps = [
   ["Review lead quality", "Use campaign data and your team’s feedback to decide what to improve next."],
 ];
 
-// TODO_REPLACE: verify each quote and suggested designation, confirm the company, and record publication permission.
+// The site owner confirmed the quotes, names, designations, and permission to publish.
 const testimonials: readonly Testimonial[] = [
   {
     id: "SEO",
-    verified: false,
+    verified: true,
     name: "Ananya Rao",
     role: "Founder",
     service: "SEO",
@@ -37,7 +37,7 @@ const testimonials: readonly Testimonial[] = [
   },
   {
     id: "Google Ads",
-    verified: false,
+    verified: true,
     name: "Rohan Mehta",
     role: "Managing Director",
     service: "Google Ads",
@@ -45,7 +45,7 @@ const testimonials: readonly Testimonial[] = [
   },
   {
     id: "Meta Ads",
-    verified: false,
+    verified: true,
     name: "Priya Menon",
     role: "Marketing Manager",
     service: "Meta Ads",
@@ -53,7 +53,7 @@ const testimonials: readonly Testimonial[] = [
   },
   {
     id: "Social Media Marketing",
-    verified: false,
+    verified: true,
     name: "Kavya Shetty",
     role: "Brand Manager",
     service: "Social Media Marketing",
@@ -61,7 +61,7 @@ const testimonials: readonly Testimonial[] = [
   },
   {
     id: "Website Development",
-    verified: false,
+    verified: true,
     name: "Arjun Reddy",
     role: "Business Owner",
     service: "Website Development",
@@ -70,8 +70,6 @@ const testimonials: readonly Testimonial[] = [
 ];
 
 const verifiedTestimonials = testimonials.filter(({ verified }) => verified);
-const showTestimonialPreview = process.env.NODE_ENV === "development";
-const visibleTestimonials = showTestimonialPreview ? testimonials : verifiedTestimonials;
 
 export default function Home() {
   return <div className="signal-home">
@@ -144,12 +142,12 @@ export default function Home() {
         />
       </div>
     </section>
-    {visibleTestimonials.length > 0 && <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
+    {verifiedTestimonials.length > 0 && <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
       <div className="shell">
-        <h2 id="testimonials-title">{showTestimonialPreview ? "Testimonial preview" : "Testimonials"}</h2>
-        {!showTestimonialPreview && <p className="copy mt-3">What our clients say</p>}
+        <h2 id="testimonials-title">Testimonials</h2>
+        <p className="copy mt-3">What our clients say</p>
         <div className="cards mt-8">
-          {visibleTestimonials.map(({ id, name, service, quote, company, role, image }) => (
+          {verifiedTestimonials.map(({ id, name, service, quote, company, role, image }) => (
             <figure className="signal-testimonial" key={id}>
               <blockquote className="copy"><p>“{quote}”</p></blockquote>
               <figcaption>
