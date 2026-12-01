@@ -1,6 +1,6 @@
 import { getAuthor } from "@/data/authors";
 import { serviceRegions } from "@/data/navigation";
-import { businessEmail, businessOpeningHours, businessPhone, googleBusinessProfile } from "./business";
+import { businessEmail, businessOpeningHours, businessPhone, businessProfileLinks, officeAddress } from "./business";
 import { siteConfig } from "./siteConfig";
 
 const context = "https://schema.org";
@@ -27,17 +27,9 @@ function profileLinks(values: readonly string[] = []) {
 }
 
 export function organizationSchema(logoAvailable: boolean) {
-  const { streetAddress, locality, region, postalCode, country } = siteConfig.address;
-  const address = {
-    streetAddress: confirmed(streetAddress),
-    addressLocality: confirmed(locality),
-    addressRegion: confirmed(region),
-    postalCode: confirmed(postalCode),
-    addressCountry: confirmed(country),
-  };
   return {
     "@context": context,
-    "@type": ["Organization", "ProfessionalService"],
+    "@type": "Organization",
     ...organization,
     name: confirmed(siteConfig.siteName),
     legalName: confirmed(siteConfig.legalName),
@@ -45,10 +37,51 @@ export function organizationSchema(logoAvailable: boolean) {
     logo: logoAvailable ? absolute(siteConfig.logoPath) : undefined,
     telephone: confirmed(businessPhone),
     email: confirmed(businessEmail),
-    address: Object.values(address).some(Boolean) ? { "@type": "PostalAddress", ...address } : undefined,
     areaServed,
-    openingHours: businessOpeningHours?.schema,
-    sameAs: profileLinks([siteConfig.social.instagram, siteConfig.social.facebook, googleBusinessProfile ?? ""]),
+    sameAs: profileLinks(businessProfileLinks.map(({ href }) => href)),
+  };
+}
+
+const weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const schemaDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+export function localBusinessSchema() {
+  const { streetAddress, locality, region, postalCode, country } = siteConfig.address;
+  const address = officeAddress ? {
+    "@type": "PostalAddress",
+    streetAddress: confirmed(streetAddress),
+    addressLocality: confirmed(locality),
+    addressRegion: confirmed(region),
+    postalCode: confirmed(postalCode),
+    addressCountry: confirmed(country),
+  } : undefined;
+  const hours = businessOpeningHours;
+  const [first, last] = hours?.days.split("-") ?? [];
+  const days = first && weekdays.includes(first) && (!last || weekdays.includes(last))
+    ? schemaDays.slice(weekdays.indexOf(first), weekdays.indexOf(last ?? first) + 1)
+    : [];
+  return {
+    "@context": context,
+    "@type": "ProfessionalService",
+    "@id": absolute("/#local-business"),
+    parentOrganization: organization,
+    name: confirmed(siteConfig.siteName),
+    legalName: confirmed(siteConfig.legalName),
+    url: absolute("/"),
+    logo: absolute(siteConfig.logoPath),
+    image: absolute("/brand/social-card.jpg"),
+    geo: { "@type": "GeoCoordinates", ...siteConfig.geo },
+    telephone: confirmed(businessPhone),
+    email: confirmed(businessEmail),
+    address,
+    areaServed,
+    openingHoursSpecification: hours && days.length ? {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: days.map(day => `https://schema.org/${day}`),
+      opens: hours.opens,
+      closes: hours.closes,
+    } : undefined,
+    sameAs: profileLinks(businessProfileLinks.map(({ href }) => href)),
   };
 }
 
@@ -59,6 +92,7 @@ export function websiteSchema() {
     "@id": absolute("/#website"),
     url: absolute("/"),
     name: siteConfig.siteName,
+    image: absolute(siteConfig.logoPath),
     inLanguage: "en-IN",
     publisher: organization,
   };
@@ -140,7 +174,10 @@ export function articleSchema(post: Article) {
   };
 }
 
-export type Testimonial = { id: string; name: string; service: string; quote: string; verified: boolean };
+export type Testimonial = {
+  id: string; name: string; service: string; quote: string; verified: boolean;
+  company?: string; role?: string; image?: string;
+};
 
 export function reviewSchemas(testimonials: readonly Testimonial[]) {
   return testimonials.flatMap(({ id, name, quote, verified }) =>

@@ -4,8 +4,10 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
 import { serviceArea, servicesSection } from "@/data/navigation";
-import { businessOpeningHours, officeAddress, officeDirectionsUrl, officeMapDestination } from "@/lib/business";
+import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { localBusinessSchema } from "@/lib/schema";
 import "./contact.css";
 
 const description = "Request a free digital marketing consultation in Bangalore. Share your business goals, ask about services, or find Ortix Digital’s contact details and hours.";
@@ -19,6 +21,7 @@ const nextSteps = [
 
 export default function ContactPage() {
   return <div className="contact-page">
+    <JsonLd data={localBusinessSchema()} />
     <InnerHero
       title="Request a Free Digital Marketing Consultation"
       description="Tell us what you want to improve. We can discuss where customers find you today and which change would be most useful."
@@ -56,20 +59,11 @@ export default function ContactPage() {
         <div className="contact-office-heading">
           <p className="kicker">Yelahanka New Town</p>
           <h2 id="office-heading">Office Location</h2>
-          <address className="contact-office-address">
-            {officeAddress.map(line => <div key={line}>{line}</div>)}
-          </address>
+          {officeAddress && <address className="contact-office-address">{officeAddress}</address>}
           {businessOpeningHours && <p className="copy">Opening hours: {businessOpeningHours.label}</p>}
-          <a className="button" href={officeDirectionsUrl}>Get Directions</a>
+          <BusinessLinks />
+          {officeDirectionsUrl && <a className="button" href={officeDirectionsUrl}>View Ortix Digital on Google Maps</a>}
         </div>
-        <iframe
-          title="Map of the ORTIX DIGITAL office at the Teammates HR Solutions address"
-          src={`https://maps.google.com/maps?q=${officeMapDestination}&z=16&output=embed`}
-          style={{ display: "block", width: "100%", height: "clamp(340px, 32vw, 420px)", border: 0 }}
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
       </div>
     </section>
   </div>;

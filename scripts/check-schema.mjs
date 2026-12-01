@@ -49,15 +49,11 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   };
 
   const company = one("Organization");
-  assert.ok(company && one("ProfessionalService") === company, file);
+  assert.ok(company, file);
   assert.equal(company["@id"], organizationId);
   assert.equal(company.url, origin + "/");
-  assert.ok(company.name && company.telephone && company.email && company.openingHours, file);
+  assert.ok(company.name && company.telephone && company.email, file);
   assert.equal(new URL(company.logo).origin, origin);
-  assert.equal(company.address["@type"], "PostalAddress");
-  for (const field of ["streetAddress", "addressLocality", "addressRegion", "postalCode", "addressCountry"]) {
-    assert.ok(company.address[field], field);
-  }
   for (const host of ["instagram.com", "facebook.com"]) {
     assert.ok(company.sameAs.some(link => new URL(link).hostname.replace(/^www\./, "") === host), host);
   }
@@ -66,7 +62,21 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   const isHome = path === "/";
   const breadcrumb = one("BreadcrumbList");
   const website = one("WebSite");
-  assert.equal(Boolean(website), isHome, file);
+  assert.ok(website, file);
+  const local = one("ProfessionalService");
+  assert.equal(Boolean(local), isHome || path === "contact/", file);
+  if (local) {
+    assert.equal(local["@id"], origin + "/#local-business");
+    assert.equal(local.parentOrganization["@id"], organizationId);
+    assert.ok(local.name && local.url && local.logo && local.image, file);
+    area(local);
+    assert.equal(local.openingHoursSpecification["@type"], "OpeningHoursSpecification");
+    assert.ok(local.openingHoursSpecification.dayOfWeek.length > 0);
+    if (local.address) {
+      assert.equal(local.address["@type"], "PostalAddress");
+      for (const field of ["streetAddress", "addressLocality", "addressRegion", "postalCode", "addressCountry"]) assert.ok(local.address[field], field);
+    }
+  }
   assert.equal(Boolean(breadcrumb), !isHome, file);
   if (website) {
     assert.equal(website["@id"], origin + "/#website");
