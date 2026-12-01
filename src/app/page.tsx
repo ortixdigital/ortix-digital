@@ -18,19 +18,20 @@ export const metadata = {
   },
 };
 
-const process = [
+const processSteps = [
   ["Review your current setup", "Look at how customers find you, which pages they visit, and how they get in touch."],
   ["Agree on a starting point", "Choose a channel and scope that fit your budget, and define what a useful enquiry looks like."],
   ["Launch and measure", "Set up the agreed campaigns or website improvements and measure the actions the site can observe."],
   ["Review lead quality", "Use campaign data and your team’s feedback to decide what to improve next."],
 ];
 
-// TODO_REPLACE: verify each quote and attribution, record publication permission, and add the client company, role and optional photo or logo.
+// TODO_REPLACE: verify each quote and suggested designation, confirm the company, and record publication permission.
 const testimonials: readonly Testimonial[] = [
   {
     id: "SEO",
     verified: false,
     name: "Ananya Rao",
+    role: "Founder",
     service: "SEO",
     quote: "Ortix explained what was keeping our service pages from showing up in search and gave us a clear order for fixing things. We knew what was changing and why.",
   },
@@ -38,6 +39,7 @@ const testimonials: readonly Testimonial[] = [
     id: "Google Ads",
     verified: false,
     name: "Rohan Mehta",
+    role: "Managing Director",
     service: "Google Ads",
     quote: "We wanted enquiries from people looking for our specific services. Ortix helped us refine the search terms and showed us which campaigns were bringing in relevant calls.",
   },
@@ -45,6 +47,7 @@ const testimonials: readonly Testimonial[] = [
     id: "Meta Ads",
     verified: false,
     name: "Priya Menon",
+    role: "Marketing Manager",
     service: "Meta Ads",
     quote: "Ortix helped us test different ways to present the same offer. Their reporting made it easy to see which ads were worth keeping and what we should try next.",
   },
@@ -52,6 +55,7 @@ const testimonials: readonly Testimonial[] = [
     id: "Social Media Marketing",
     verified: false,
     name: "Kavya Shetty",
+    role: "Brand Manager",
     service: "Social Media Marketing",
     quote: "We used to decide what to post at the last minute. Ortix gave us a content plan we could keep up with and helped us find a style that felt right for our business.",
   },
@@ -59,12 +63,15 @@ const testimonials: readonly Testimonial[] = [
     id: "Website Development",
     verified: false,
     name: "Arjun Reddy",
+    role: "Business Owner",
     service: "Website Development",
     quote: "The new site makes it easier for customers to understand what we offer and contact us from their phones. We also appreciated being able to update the main pages ourselves.",
   },
 ];
 
 const verifiedTestimonials = testimonials.filter(({ verified }) => verified);
+const showTestimonialPreview = process.env.NODE_ENV === "development";
+const visibleTestimonials = showTestimonialPreview ? testimonials : verifiedTestimonials;
 
 export default function Home() {
   return <div className="signal-home">
@@ -137,12 +144,12 @@ export default function Home() {
         />
       </div>
     </section>
-    {verifiedTestimonials.length > 0 && <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
+    {visibleTestimonials.length > 0 && <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
       <div className="shell">
-        <h2 id="testimonials-title">Testimonials</h2>
-        <p className="copy mt-3 mb-8">What our clients say</p>
-        <div className="cards">
-          {verifiedTestimonials.map(({ id, name, service, quote, company, role, image }) => (
+        <h2 id="testimonials-title">{showTestimonialPreview ? "Testimonial preview" : "Testimonials"}</h2>
+        {!showTestimonialPreview && <p className="copy mt-3">What our clients say</p>}
+        <div className="cards mt-8">
+          {visibleTestimonials.map(({ id, name, service, quote, company, role, image }) => (
             <figure className="signal-testimonial" key={id}>
               <blockquote className="copy"><p>“{quote}”</p></blockquote>
               <figcaption>
@@ -158,7 +165,7 @@ export default function Home() {
     </section>}
     <section className="section paper signal-process" id="process"><div className="shell">
       <h2 className="section-title">How We Work</h2>
-      <ol className="timeline">{process.map(([title, description], index) => <li key={title}><span aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p className="copy">{description}</p></li>)}</ol>
+      <ol className="timeline">{processSteps.map(([title, description], index) => <li key={title}><span aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p className="copy">{description}</p></li>)}</ol>
     </div></section>
     <section className="section" aria-labelledby="home-blog-title">
       <div className="shell">

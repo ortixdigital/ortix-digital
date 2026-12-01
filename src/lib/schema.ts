@@ -168,6 +168,7 @@ export function articleSchema(post: Article) {
       "@type": "Person",
       "@id": absolute("/#author-" + encodeURIComponent(post.authorId ?? "")),
       name: author.name,
+      description: confirmed(author.bio),
       sameAs: profileLinks(author.sameAs),
     } : organization,
     publisher: organization,

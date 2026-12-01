@@ -57,11 +57,11 @@ export const siteConfig = {
     termsHref: "/offer-terms/",
   },
   address: {
-    streetAddress: "TODO_REPLACE: Ortix Digital street address",
+    streetAddress: "#2065, 3rd Stage, 16th B Cross, Mother Dairy Cross, Yelahanka New Town",
     neighborhood: "Yelahanka",
     locality: "Bengaluru",
     region: "Karnataka",
-    postalCode: "TODO_REPLACE: Ortix Digital postal code",
+    postalCode: "560064",
     country: "India",
   },
   openingHours: { days: "Mo-Su", opens: "09:00", closes: "19:00" },
