@@ -57,7 +57,7 @@ export const siteConfig = {
     termsHref: "/offer-terms/",
   },
   address: {
-    streetAddress: "#2065, 3rd Stage, 16th B Cross, Mother Dairy Cross, Yelahanka New Town",
+    streetAddress: "16th B Cross Rd, LIG 3rd Stage, MIG Sector B, Udaya Layout, Yelahanka New Town",
     neighborhood: "Yelahanka",
     locality: "Bengaluru",
     region: "Karnataka",

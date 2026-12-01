@@ -78,7 +78,7 @@ export default function Home() {
         <div className="hero-content">
           <h1>Digital Marketing Agency in <em>Bangalore</em></h1>
           <p className="copy">We help businesses in Bengaluru get found through search and ads, build clearer websites, and turn visits into enquiries.</p>
-          <div className="actions"><Link className="button" data-cta="audit" href="/audit/">Get a Free Marketing Audit</Link><Link className="button outline" href="#services">Explore Our Services</Link></div>
+          <div className="actions"><Link className="button" data-cta="audit" href="/contact/">Get a Free Marketing Audit</Link><Link className="button outline" href="#services">Explore Our Services</Link></div>
           <p className="signal-consultation-note">Get a short review of your website, search visibility and enquiry flow.</p>
         </div>
         <div className="signal-hero-visual">
