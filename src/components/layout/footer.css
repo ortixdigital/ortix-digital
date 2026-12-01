@@ -115,7 +115,17 @@
 }
 
 .footer-contact .footer-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   color: var(--footer-muted);
+  font-size: .9375rem;
+  font-style: normal;
+  line-height: 1.35;
+}
+
+.footer-contact .footer-location a:not(.button) {
+  min-height: 0;
 }
 
 .footer-hours {

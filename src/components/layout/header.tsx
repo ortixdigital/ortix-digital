@@ -12,26 +12,6 @@ import { AuditDialog } from "./audit-dialog";
 import "./header.css";
 
 const normalize = (path: string) => path.replace(/\/$/, "") || "/";
-const auditPromptKey = "ortix-audit-prompt-shown";
-
-function auditPromptWasShown() {
-  try {
-    return sessionStorage.getItem(auditPromptKey) === "yes";
-  } catch {
-    return false;
-  }
-}
-
-function showAuditDialog(dialog: HTMLDialogElement | null) {
-  if (!dialog || typeof dialog.showModal !== "function") return false;
-  if (!dialog.open) dialog.showModal();
-  try {
-    sessionStorage.setItem(auditPromptKey, "yes");
-  } catch {
-    // The header also tracks the prompt while this page is mounted.
-  }
-  return true;
-}
 
 export default function Header({ brand }: { brand: ReactNode }) {
   const pathname = normalize(usePathname());
@@ -40,19 +20,11 @@ export default function Header({ brand }: { brand: ReactNode }) {
   const menuButton = useRef<HTMLButtonElement>(null);
   const servicesButton = useRef<HTMLButtonElement>(null);
   const auditDialog = useRef<HTMLDialogElement>(null);
-  const auditPromptSeen = useRef(false);
   const auditReturnFocus = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     const dialog = auditDialog.current;
-    const timer = pathname !== "/audit" && !auditPromptSeen.current && !auditPromptWasShown()
-      ? window.setTimeout(() => {
-        if (!auditPromptSeen.current && showAuditDialog(dialog)) auditPromptSeen.current = true;
-      }, 600)
-      : undefined;
-
     return () => {
-      window.clearTimeout(timer);
       if (dialog?.open) dialog.close();
     };
   }, [pathname]);
@@ -63,9 +35,10 @@ export default function Header({ brand }: { brand: ReactNode }) {
   }
 
   function openAudit(event: { preventDefault: () => void }, returnFocus: HTMLButtonElement | null = null) {
-    if (!showAuditDialog(auditDialog.current)) return;
+    const dialog = auditDialog.current;
+    if (!dialog || typeof dialog.showModal !== "function") return;
     event.preventDefault();
-    auditPromptSeen.current = true;
+    if (!dialog.open) dialog.showModal();
     auditReturnFocus.current = returnFocus;
     close();
   }

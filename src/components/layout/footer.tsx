@@ -62,11 +62,10 @@ export default function Footer() {
         <div className="footer-contact">
           <h2>Contact</h2>
           <BusinessLinks />
-          {officeAddress && <address className="not-italic">{officeAddress}</address>}
-          {officeDirectionsUrl && <a className="footer-location" href={officeDirectionsUrl}>
+          {officeAddress && <address className="footer-location">
             <MapPin size={18} aria-hidden="true" />
-            <span>{siteConfig.address.neighborhood}, {siteConfig.address.locality}</span>
-          </a>}
+            {officeDirectionsUrl ? <a href={officeDirectionsUrl}>{officeAddress}</a> : <span>{officeAddress}</span>}
+          </address>}
           {businessOpeningHours && <p className="footer-hours">Opening hours: {businessOpeningHours.label}</p>}
         </div>
       </div>
