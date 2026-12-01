@@ -8,6 +8,13 @@ import { pageMetadata } from "@/lib/seo";
 const description = "See how Ortix Digital built its responsive website, then browse illustrative projects covering brand identity, web design, social media and Meta Ads creative.";
 export const metadata = pageMetadata("Digital Marketing Portfolio & Case Study | ORTIX DIGITAL", description, "/portfolio/");
 
+const clientWork = [{
+  title: "TODO_REPLACE: approved project title",
+  industry: "TODO_REPLACE: client industry",
+  scope: "TODO_REPLACE: work completed for the client",
+  result: "TODO_REPLACE: approved measured result, baseline and reporting period",
+}].filter(project => Object.values(project).every(value => value.trim() && !value.includes("TODO_REPLACE")));
+
 export default function PortfolioPage() {
   return <>
     <InnerHero title="Digital Marketing and Design Portfolio" description={description} current={{ label: "Portfolio", href: "/portfolio/" }} />
@@ -33,6 +40,19 @@ export default function PortfolioPage() {
         <Link className="text-link mt-4" href={servicePath("website-development")}>Explore Website Development</Link>
       </article>
     </section>
+    {clientWork.length > 0 && <section className="section" aria-labelledby="client-work-title">
+      <div className="shell">
+        <h2 id="client-work-title">Client Work</h2>
+        <div className="cards mt-6">
+          {clientWork.map(project => <article className="service-card" key={project.title}>
+            <h3>{project.title}</h3>
+            <p className="copy mt-2">{project.industry}</p>
+            <p className="copy mt-2">{project.scope}</p>
+            <p className="copy mt-2">{project.result}</p>
+          </article>)}
+        </div>
+      </div>
+    </section>}
     <section className="section paper" id="concept-showcase">
       <div className="shell">
         <h2>Concept Showcase</h2>

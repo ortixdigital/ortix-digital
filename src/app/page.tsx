@@ -1,12 +1,13 @@
 import { JsonLd } from "@/components/JsonLd";
-import { reviewSchemas, websiteSchema, type Testimonial } from "@/lib/schema";
+import { localBusinessSchema, reviewSchemas, type Testimonial } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
-import { MailCheck, PanelsTopLeft, Search } from "lucide-react";
+import { ArrowRight, MailCheck, PanelsTopLeft, Search } from "lucide-react";
 import { ServiceCards } from "@/components/home/service-cards";
 import { FAQ } from "@/components/home/faq";
 import { ContactSection } from "@/components/forms/contact-section";
 import { blogPosts } from "@/data/blog";
+import { locationPath, locations } from "@/data/locations";
 import { homeDescription, homeTitle, pageMetadata } from "@/lib/seo";
 import "./signal.css";
 
@@ -24,7 +25,7 @@ const process = [
   ["Review lead quality", "Use campaign data and your team’s feedback to decide what to improve next."],
 ];
 
-// TODO_REPLACE: confirm the source and permission for each testimonial before marking it verified.
+// TODO_REPLACE: verify each quote and attribution, record publication permission, and add the client company, role and optional photo or logo.
 const testimonials: readonly Testimonial[] = [
   {
     id: "SEO",
@@ -62,6 +63,8 @@ const testimonials: readonly Testimonial[] = [
     quote: "The new site makes it easier for customers to understand what we offer and contact us from their phones. We also appreciated being able to update the main pages ourselves.",
   },
 ];
+
+const verifiedTestimonials = testimonials.filter(({ verified }) => verified);
 
 export default function Home() {
   return <div className="signal-home">
@@ -134,23 +137,25 @@ export default function Home() {
         />
       </div>
     </section>
-    <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
+    {verifiedTestimonials.length > 0 && <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
       <div className="shell">
         <h2 id="testimonials-title">Testimonials</h2>
         <p className="copy mt-3 mb-8">What our clients say</p>
         <div className="cards">
-          {testimonials.map(({ name, service, quote }) => (
-            <figure className="signal-testimonial" key={name}>
+          {verifiedTestimonials.map(({ id, name, service, quote, company, role, image }) => (
+            <figure className="signal-testimonial" key={id}>
               <blockquote className="copy"><p>“{quote}”</p></blockquote>
               <figcaption>
+                {image?.startsWith("/") && <Image src={image} alt={company ?? name} width={48} height={48} sizes="48px" />}
                 <strong>{name}</strong>
+                {(role || company) && <span>{[role, company].filter(value => value && !value.includes("TODO_REPLACE")).join(", ")}</span>}
                 <span>{service}</span>
               </figcaption>
             </figure>
           ))}
         </div>
       </div>
-    </section>
+    </section>}
     <section className="section paper signal-process" id="process"><div className="shell">
       <h2 className="section-title">How We Work</h2>
       <ol className="timeline">{process.map(([title, description], index) => <li key={title}><span aria-hidden="true">0{index + 1}</span><h3>{title}</h3><p className="copy">{description}</p></li>)}</ol>
@@ -159,14 +164,14 @@ export default function Home() {
       <div className="shell">
         <h2 id="home-blog-title" className="section-title">Blog Insights</h2>
         <div className="cards">
-          {blogPosts.slice(0, 3).map(({ path, title, cover, description }) => (
+          {blogPosts.slice(0, 3).map(({ path, title, cover, coverAlt, coverWidth, coverHeight, description }) => (
             <article className="service-card signal-blog-card" key={path}>
               <Image
                 className="signal-blog-image"
                 src={cover}
-                alt=""
-                width={588}
-                height={441}
+                alt={coverAlt}
+                width={coverWidth}
+                height={coverHeight}
                 sizes="(max-width: 680px) calc(100vw - 80px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1320px) calc(33vw - 44px), 376px"
               />
               <h3><Link className="signal-blog-link" href={path}>{title}</Link></h3>
@@ -177,9 +182,25 @@ export default function Home() {
         <Link className="text-link mt-6" href="/blog/">View all insights</Link>
       </div>
     </section>
+    <section className="section home-service-areas" aria-labelledby="home-service-areas-title">
+      <div className="shell">
+        <h2 id="home-service-areas-title">Areas We Serve Across Bengaluru</h2>
+        <p className="copy">Explore digital marketing guidance for your area.</p>
+        <ul className="home-service-areas-grid">
+          {locations.map(({ slug, name }) => (
+            <li key={slug}>
+              <Link href={locationPath(slug)} prefetch={false}>
+                {name}
+                <ArrowRight size={19} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
     <FAQ />
-    <JsonLd data={websiteSchema()} />
-    {reviewSchemas(testimonials).map(review => <JsonLd key={review["@id"]} data={review} />)}
+    <JsonLd data={localBusinessSchema()} />
+    {reviewSchemas(verifiedTestimonials).map(review => <JsonLd key={review["@id"]} data={review} />)}
     <ContactSection />
   </div>;
 }

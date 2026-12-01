@@ -120,7 +120,7 @@ export function ServiceReport({ slug, serviceName }: { slug: CoreServiceSlug; se
         <figure className="service-dashboard">
           <figcaption className="service-dashboard-title">
             <div><h3>{title}</h3>{sample && <p>{sample.period}</p>}</div>
-            {sample && <span>Sample data</span>}
+            {sample && <span>Illustrative sample data</span>}
           </figcaption>
           {sample && <>
             <dl className="service-dashboard-metrics">
