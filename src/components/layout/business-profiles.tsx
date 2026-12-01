@@ -1,8 +1,9 @@
-import { Store } from "lucide-react";
+import { SquarePlay, Store } from "lucide-react";
 import { businessProfileLinks } from "@/lib/business";
 import { siteConfig } from "@/lib/siteConfig";
 
 const profileIcons = {
+  YouTube: <SquarePlay size={19} aria-hidden="true" />,
   "Google Business Profile": <Store size={19} aria-hidden="true" />,
   Instagram: (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">

@@ -48,6 +48,7 @@ export const siteConfig = {
   whatsAppPhone: "+917892182255",
   email: "info@ortixdigital.com",
   promo: {
+    enabled: false,
     text: "Christmas & New Year Offer. 20% off.",
     ctaLabel: "Claim Offer",
     ctaHref: "/#contact",
@@ -56,20 +57,22 @@ export const siteConfig = {
     termsHref: "/offer-terms/",
   },
   address: {
-    streetAddress: "#2065, 3rd Stage, 16th B Cross\nMother Dairy Cross, Yelahanka New Town",
+    streetAddress: "TODO_REPLACE: Ortix Digital street address",
     neighborhood: "Yelahanka",
     locality: "Bengaluru",
     region: "Karnataka",
-    postalCode: "560064",
+    postalCode: "TODO_REPLACE: Ortix Digital postal code",
     country: "India",
   },
   openingHours: { days: "Mo-Su", opens: "09:00", closes: "19:00" },
-  mapListingName: "Teammates HR Solutions",
+  // Pin coordinates from the supplied Ortix Digital Google Maps listing.
+  geo: { latitude: 13.0974886, longitude: 77.5778846 },
   social: {
     instagram: "https://www.instagram.com/ortixdigital/",
     facebook: "https://www.facebook.com/ortixdigital",
     googleBusinessProfile: "https://www.google.com/maps/place/Ortix+Digital/@13.0974886,77.5753097,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae197a5d9d3e7d:0x595185c614187983!8m2!3d13.0974886!4d77.5778846!16s%2Fg%2F11p3305vjw",
-    linkedin: "",
+    linkedin: "TODO_REPLACE: official LinkedIn profile URL",
+    youtube: "TODO_REPLACE: official YouTube channel URL",
   },
   services: [
     ...coreServices,
@@ -107,7 +110,6 @@ export const serviceNames = new Intl.ListFormat("en-IN", { style: "long", type: 
   .format(siteConfig.services.map(({ name }) => name));
 
 const developmentServices = new Set<ServiceId>(["website-development", "branding-design", "whatsapp-automation", "custom-crm"]);
-const searchAndAdvertising = new Set<ServiceId>(["seo", "google-ads", "meta-ads"]);
 const marketingEntries = siteConfig.services.filter(({ id }) => !developmentServices.has(id));
 const developmentGroup = {
   title: "Design & Development",
@@ -116,11 +118,5 @@ const developmentGroup = {
 
 export const serviceGroups = [
   { title: "Marketing", entries: marketingEntries },
-  developmentGroup,
-];
-
-export const serviceMenuGroups = [
-  { title: "Search & Advertising", entries: marketingEntries.filter(({ id }) => searchAndAdvertising.has(id)) },
-  { title: "Content & Messaging", entries: marketingEntries.filter(({ id }) => !searchAndAdvertising.has(id)) },
   developmentGroup,
 ];

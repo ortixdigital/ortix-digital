@@ -78,7 +78,6 @@
 
 .contact-office {
   display: grid;
-  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
   overflow: hidden;
   border: 1px solid #ded4d6;
   border-radius: 22px;
@@ -99,8 +98,7 @@
 
 @media (max-width: 767px) {
   .contact-page .inner-hero-split,
-  .contact-steps,
-  .contact-office {
+  .contact-steps {
     grid-template-columns: minmax(0, 1fr);
   }
 }

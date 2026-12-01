@@ -32,6 +32,7 @@ const profileSettings = [
   ["Instagram", process.env.BUSINESS_INSTAGRAM_URL ?? siteConfig.social.instagram],
   ["Facebook", process.env.BUSINESS_FACEBOOK_URL ?? siteConfig.social.facebook],
   ["LinkedIn", process.env.BUSINESS_LINKEDIN_URL ?? siteConfig.social.linkedin],
+  ["YouTube", process.env.BUSINESS_YOUTUBE_URL ?? siteConfig.social.youtube],
 ] as const;
 
 export const businessProfileLinks = profileSettings.flatMap(([label, value]) => {
@@ -44,10 +45,12 @@ export const businessProfileLinks = profileSettings.flatMap(([label, value]) => 
 });
 
 const { streetAddress, locality, region, postalCode, country } = siteConfig.address;
-export const officeAddress = [...streetAddress.split("\n"), `${locality}, ${region} ${postalCode}`];
+const addressFields = [streetAddress, locality, region, postalCode, country];
+export const officeAddress = addressFields.every(value => value.trim() && !value.includes("TODO_REPLACE"))
+  ? [streetAddress.replace(/\s*\n\s*/g, ", "), locality, `${region} ${postalCode}`, country].join(", ")
+  : undefined;
 
-export const officeMapDestination = encodeURIComponent([siteConfig.mapListingName, ...officeAddress, country].join(", "));
-export const officeDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${officeMapDestination}`;
+export const officeDirectionsUrl = googleBusinessProfile;
 
 const dayNames = { Mo: "Monday", Tu: "Tuesday", We: "Wednesday", Th: "Thursday", Fr: "Friday", Sa: "Saturday", Su: "Sunday" };
 const clock = new Intl.DateTimeFormat("en-IN", { timeZone: "UTC", hour: "numeric", minute: "2-digit", hour12: true });
@@ -57,7 +60,7 @@ function openingHours(hours: { days: string; opens: string; closes: string } | s
   const [first, last] = hours.days.split("-") as (keyof typeof dayNames)[];
   const days = last ? `${dayNames[first]}–${dayNames[last]}` : dayNames[first];
   const format = (time: string) => clock.format(new Date(`2000-01-01T${time}:00Z`)).toUpperCase();
-  return { schema: `${hours.days} ${hours.opens}-${hours.closes}`, label: `${days}, ${format(hours.opens)}–${format(hours.closes)} IST` };
+  return { ...hours, label: `${days}, ${format(hours.opens)}–${format(hours.closes)} IST` };
 }
 
 export const businessOpeningHours = openingHours(siteConfig.openingHours);
