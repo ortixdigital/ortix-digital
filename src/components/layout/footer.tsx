@@ -1,8 +1,9 @@
 ﻿import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { servicePath } from "@/data/route-slugs";
+import { locationPath, locations, locationsPath } from "@/data/locations";
 import { serviceGroups, siteConfig } from "@/lib/siteConfig";
-import { businessOpeningHours, officeDirectionsUrl } from "@/lib/business";
+import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { Brand } from "./brand";
 import { BusinessLinks } from "./business-links";
 import { BusinessProfiles } from "./business-profiles";
@@ -22,7 +23,7 @@ export default function Footer() {
       <div className="shell footer-audit">
         <h2>Find out what’s holding back your enquiries</h2>
         <Link className="button" data-cta="audit" href="/audit/">
-          Get a Free Audit <ArrowRight size={18} aria-hidden="true" />
+          Get a Free Marketing Audit <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
       <div className="shell footer-grid">
@@ -34,7 +35,16 @@ export default function Footer() {
 
         <nav aria-label={`Explore ${siteConfig.displayName}`}>
           <h2>Explore</h2>
-          <ul>{explore.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul>
+          <ul>
+            {explore.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
+            <li><details>
+              <summary>Areas we serve</summary>
+              <ul className="mt-2 pl-3">
+                <li><Link href={locationsPath}>Bangalore locations</Link></li>
+                {locations.map(({ slug, name }) => <li key={slug}><Link href={locationPath(slug)} prefetch={false}>{name}</Link></li>)}
+              </ul>
+            </details></li>
+          </ul>
         </nav>
 
         <nav aria-label={`${siteConfig.displayName} services`} className="footer-services">
@@ -52,10 +62,11 @@ export default function Footer() {
         <div className="footer-contact">
           <h2>Contact</h2>
           <BusinessLinks />
-          <a className="footer-location" href={officeDirectionsUrl}>
+          {officeAddress && <address className="not-italic">{officeAddress}</address>}
+          {officeDirectionsUrl && <a className="footer-location" href={officeDirectionsUrl}>
             <MapPin size={18} aria-hidden="true" />
             <span>{siteConfig.address.neighborhood}, {siteConfig.address.locality}</span>
-          </a>
+          </a>}
           {businessOpeningHours && <p className="footer-hours">Opening hours: {businessOpeningHours.label}</p>}
         </div>
       </div>

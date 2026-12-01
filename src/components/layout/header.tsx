@@ -6,7 +6,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { navigation, servicesSection } from "@/data/navigation";
 import { servicePath } from "@/data/route-slugs";
-import { serviceMenuGroups } from "@/lib/siteConfig";
+import { serviceGroups } from "@/lib/siteConfig";
 import { SignalServiceIcon } from "@/components/home/signal-service-icon";
 import { AuditDialog } from "./audit-dialog";
 import "./header.css";
@@ -121,7 +121,7 @@ export default function Header({ brand }: { brand: ReactNode }) {
                 </div>
                 <div className="service-menu" id="service-navigation" hidden={!servicesOpen}>
                   <div className="service-menu-groups">
-                    {serviceMenuGroups.map(({ title, entries }) => (
+                    {serviceGroups.map(({ title, entries }) => (
                       <div className="service-menu-group" key={title}>
                         <h2>{title}</h2>
                         <ul>
@@ -143,7 +143,7 @@ export default function Header({ brand }: { brand: ReactNode }) {
                     <Link href={servicesSection} onClick={close}>Explore all services <ArrowRight size={16} aria-hidden="true" /></Link>
                     <Link className="button" data-cta="audit" href="/audit/" aria-haspopup="dialog" onNavigate={event => {
                       openAudit(event, menu ? menuButton.current : servicesButton.current);
-                    }}>Get a Free Growth Audit</Link>
+                    }}>Get a Free Marketing Audit</Link>
                   </div>
                 </div>
               </div>

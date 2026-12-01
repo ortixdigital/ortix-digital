@@ -1,4 +1,6 @@
 import { faqSchema, serviceSchema } from "@/lib/schema";
+import { blogPosts, seoAuditPost } from "@/data/blog";
+import { serviceArt } from "@/data/service-art";
 import { servicePath, serviceUrlSlugs } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
@@ -73,20 +75,27 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const service = findService((await params).slug);
-  return pageMetadata(`${service.headline} | ORTIX DIGITAL`, serviceGuides[service.slug].description, servicePath(service.slug));
+  const titles: Partial<Record<typeof service.slug, string>> = {
+    seo: "SEO Services for Bangalore Businesses | ORTIX DIGITAL",
+    "meta-ads": "Meta Ads Campaign Management in Bangalore | ORTIX DIGITAL",
+    "website-development": "Website Development for Bangalore Firms | ORTIX DIGITAL",
+  };
+  return pageMetadata(titles[service.slug] ?? `${service.headline} | ORTIX DIGITAL`, serviceGuides[service.slug].description, servicePath(service.slug));
 }
 
 export default async function ServicePage({ params }: Props) {
   const service = findService((await params).slug);
   const { slug } = service;
   const guide = serviceGuides[slug];
+  const matchingArticles = blogPosts.filter(post => post.service === slug || post.relatedServices.some(id => id === slug));
+  const articles = matchingArticles.length ? matchingArticles : [seoAuditPost];
   const core = hasCoreDesign(slug);
   const design = core ? designs[slug] : undefined;
 
   return <div className="service-landing">
     <InnerHero
       title={service.headline}
-      description={design?.description ?? guide.description}
+      description={design?.description ?? guide.description.replace(/\bBangalore\b/g, "Bengaluru")}
       parents={[{ label: "Services", href: servicesSection }]}
       current={{ label: service.title, href: servicePath(service.slug) }}
       eyebrow={design?.eyebrow}
@@ -94,9 +103,9 @@ export default async function ServicePage({ params }: Props) {
         <Image
           className="service-hero-art"
           src={`/brand/signal/${slug}.webp`}
-          alt=""
-          width={588}
-          height={441}
+          alt={serviceArt[slug].alt}
+          width={serviceArt[slug].width}
+          height={serviceArt[slug].height}
           sizes="(max-width: 767px) min(calc(100vw - 40px), 550px), min(calc(47vw - 20px), 550px)"
           preload
         />
@@ -142,6 +151,14 @@ export default async function ServicePage({ params }: Props) {
     )}
     <ResultsSnapshot service={slug} />
     <RelatedServices serviceIds={guide.related} />
+    <section className="section" aria-labelledby="service-guides-title">
+      <div className="shell">
+        <h2 id="service-guides-title">Related guides</h2>
+        <ul className="mt-4 space-y-3">
+          {articles.map(({ path, title }) => <li key={path}><Link className="underline" href={path}>{title}</Link></li>)}
+        </ul>
+      </div>
+    </section>
     <JsonLd data={serviceSchema(servicePath(slug), service.title, guide.description)} />
     <JsonLd data={faqSchema(servicePath(slug), guide.faq)} />
   </div>;
