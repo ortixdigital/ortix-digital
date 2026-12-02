@@ -1,4 +1,4 @@
-import { organizationSchema, websiteSchema } from "@/lib/schema";
+import { localBusinessSchema, websiteSchema } from "@/lib/schema";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Header from "@/components/layout/header";
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
         <WhatsAppLink className="floating-whatsapp" floating />
-        <JsonLd data={organizationSchema(logoAvailable)} />
+        <JsonLd data={localBusinessSchema(logoAvailable)} />
         <JsonLd data={websiteSchema()} />
       </body>
     </html>

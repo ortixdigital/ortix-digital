@@ -63,6 +63,7 @@ export const siteConfig = {
     region: "Karnataka",
     postalCode: "560064",
     country: "India",
+    countryCode: "IN",
   },
   openingHours: { days: "Mo-Su", opens: "09:00", closes: "19:00" },
   // Pin coordinates from the supplied Ortix Digital Google Maps listing.

@@ -1,6 +1,6 @@
 import { getAuthor } from "@/data/authors";
 import { serviceRegions } from "@/data/navigation";
-import { businessEmail, businessOpeningHours, businessPhone, businessProfileLinks, officeAddress } from "./business";
+import { businessEmail, businessOpeningHours, businessPhone, businessProfileLinks, googleBusinessProfile, officeAddress } from "./business";
 import { siteConfig } from "./siteConfig";
 
 const context = "https://schema.org";
@@ -26,34 +26,18 @@ function profileLinks(values: readonly string[] = []) {
   return urls.length ? [...new Set(urls)] : undefined;
 }
 
-export function organizationSchema(logoAvailable: boolean) {
-  return {
-    "@context": context,
-    "@type": "Organization",
-    ...organization,
-    name: confirmed(siteConfig.siteName),
-    legalName: confirmed(siteConfig.legalName),
-    url: absolute("/"),
-    logo: logoAvailable ? absolute(siteConfig.logoPath) : undefined,
-    telephone: confirmed(businessPhone),
-    email: confirmed(businessEmail),
-    areaServed,
-    sameAs: profileLinks(businessProfileLinks.map(({ href }) => href)),
-  };
-}
-
 const weekdays = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 const schemaDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-export function localBusinessSchema() {
-  const { streetAddress, locality, region, postalCode, country } = siteConfig.address;
+export function localBusinessSchema(logoAvailable: boolean) {
+  const { streetAddress, locality, region, postalCode, countryCode } = siteConfig.address;
   const address = officeAddress ? {
     "@type": "PostalAddress",
     streetAddress: confirmed(streetAddress),
     addressLocality: confirmed(locality),
     addressRegion: confirmed(region),
     postalCode: confirmed(postalCode),
-    addressCountry: confirmed(country),
+    addressCountry: confirmed(countryCode),
   } : undefined;
   const hours = businessOpeningHours;
   const [first, last] = hours?.days.split("-") ?? [];
@@ -63,14 +47,14 @@ export function localBusinessSchema() {
   return {
     "@context": context,
     "@type": "ProfessionalService",
-    "@id": absolute("/#local-business"),
-    parentOrganization: organization,
+    ...organization,
     name: confirmed(siteConfig.siteName),
     legalName: confirmed(siteConfig.legalName),
     url: absolute("/"),
-    logo: absolute(siteConfig.logoPath),
+    logo: logoAvailable ? absolute(siteConfig.logoPath) : undefined,
     image: absolute("/brand/social-card.jpg"),
     geo: { "@type": "GeoCoordinates", ...siteConfig.geo },
+    hasMap: googleBusinessProfile,
     telephone: confirmed(businessPhone),
     email: confirmed(businessEmail),
     address,

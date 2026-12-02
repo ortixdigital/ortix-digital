@@ -6,8 +6,6 @@ import { InnerHero } from "@/components/layout/inner-page";
 import { serviceArea, servicesSection } from "@/data/navigation";
 import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
-import { JsonLd } from "@/components/JsonLd";
-import { localBusinessSchema } from "@/lib/schema";
 import "./contact.css";
 
 const description = "Request a free digital marketing consultation in Bangalore. Share your business goals, ask about services, or find Ortix Digital’s contact details and hours.";
@@ -21,7 +19,6 @@ const nextSteps = [
 
 export default function ContactPage() {
   return <div className="contact-page">
-    <JsonLd data={localBusinessSchema()} />
     <InnerHero
       title="Request a Free Digital Marketing Consultation"
       description="Tell us what you want to improve. We can discuss where customers find you today and which change would be most useful."

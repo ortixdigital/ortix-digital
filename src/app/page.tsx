@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
-import { localBusinessSchema, reviewSchemas, type Testimonial } from "@/lib/schema";
+import { reviewSchemas, type Testimonial } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MailCheck, PanelsTopLeft, Search } from "lucide-react";
@@ -204,7 +204,6 @@ export default function Home() {
       </div>
     </section>
     <FAQ />
-    <JsonLd data={localBusinessSchema()} />
     {reviewSchemas(verifiedTestimonials).map(review => <JsonLd key={review["@id"]} data={review} />)}
     <ContactSection />
   </div>;

@@ -48,8 +48,10 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
     return matches[0];
   };
 
-  const company = one("Organization");
+  const company = one("ProfessionalService");
   assert.ok(company, file);
+  assert.ok(!one("Organization"), file);
+  assert.ok(!nodes.some(node => node["@id"] === origin + "/#local-business"), file);
   assert.equal(company["@id"], organizationId);
   assert.equal(company.url, origin + "/");
   assert.ok(company.name && company.telephone && company.email, file);
@@ -58,6 +60,13 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
     assert.ok(company.sameAs.some(link => new URL(link).hostname.replace(/^www\./, "") === host), host);
   }
   area(company);
+  assert.ok(company.image && company.hasMap && company.sameAs.includes(company.hasMap), file);
+  assert.equal(company.address["@type"], "PostalAddress");
+  for (const field of ["streetAddress", "addressLocality", "addressRegion", "postalCode"]) assert.ok(company.address[field], field);
+  assert.equal(company.address.addressCountry, "IN", file);
+  assert.equal(company.openingHoursSpecification["@type"], "OpeningHoursSpecification");
+  assert.ok(company.openingHoursSpecification.dayOfWeek.length > 0);
+  assert.ok(!company.parentOrganization && !Object.hasOwn(company, "priceRange"), file);
 
   const isHome = path === "/";
   const reviews = nodes.filter(node => node["@type"] === "Review");
@@ -72,20 +81,6 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   const breadcrumb = one("BreadcrumbList");
   const website = one("WebSite");
   assert.ok(website, file);
-  const local = one("ProfessionalService");
-  assert.equal(Boolean(local), isHome || path === "contact/", file);
-  if (local) {
-    assert.equal(local["@id"], origin + "/#local-business");
-    assert.equal(local.parentOrganization["@id"], organizationId);
-    assert.ok(local.name && local.url && local.logo && local.image, file);
-    area(local);
-    assert.equal(local.openingHoursSpecification["@type"], "OpeningHoursSpecification");
-    assert.ok(local.openingHoursSpecification.dayOfWeek.length > 0);
-    if (local.address) {
-      assert.equal(local.address["@type"], "PostalAddress");
-      for (const field of ["streetAddress", "addressLocality", "addressRegion", "postalCode", "addressCountry"]) assert.ok(local.address[field], field);
-    }
-  }
   assert.equal(Boolean(breadcrumb), !isHome, file);
   if (website) {
     assert.equal(website["@id"], origin + "/#website");
