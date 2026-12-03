@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...navigation.map(({ href }) => href).filter((href) => href !== servicesSection),
     ...services.map(({ slug }) => servicePath(slug)),
-    "/audit/",
     locationsPath,
     ...locations.map(({ slug }) => locationPath(slug)),
     "/privacy-policy/",

@@ -4,7 +4,7 @@ import { InnerHero } from "@/components/layout/inner-page";
 import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppLink } from "@/components/layout/whatsapp-link";
 import { locationPath, locationsPath, type AreaChecklist, type AreaIndustry, type AreaService } from "@/data/locations";
-import { servicePath } from "@/data/route-slugs";
+import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { locationFaqs } from "@/data/location-faqs";
 import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { siteConfig } from "@/lib/siteConfig";
@@ -48,7 +48,7 @@ export function LocationDetail({ area, title, description, heading, checklist, f
       </div>}
     >
       <div className="actions">
-        <Link className="button outline" data-cta="audit" href="/audit/">Get a Free Marketing Audit</Link>
+        <Link className="button outline" data-cta="audit" href={auditContactPath}>Get a Free Marketing Audit</Link>
         <WhatsAppLink className="button outline gap-2" message={message} />
       </div>
       <p className="copy mt-4">We’ll review your website, Google visibility and enquiry flow, then suggest where to start.</p>
@@ -145,7 +145,7 @@ export function LocationDetail({ area, title, description, heading, checklist, f
         {officeAddress && <address className="copy not-italic">{officeAddress}</address>}
         {businessOpeningHours && <p className="copy">{businessOpeningHours.label}</p>}
         <div className="actions">
-          <Link className="button outline" data-cta="audit" href="/audit/">Get a Free Marketing Audit</Link>
+          <Link className="button outline" data-cta="audit" href={auditContactPath}>Get a Free Marketing Audit</Link>
           <WhatsAppLink className="button location-detail-contact-link gap-2" message={message} />
           {office && officeDirectionsUrl && <a className="underline" href={officeDirectionsUrl}>Get Directions</a>}
         </div>

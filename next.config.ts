@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-import { guideUrlSlugs, serviceUrlSlugs } from "./src/data/route-slugs";
+import { auditContactPath, guideUrlSlugs, serviceUrlSlugs } from "./src/data/route-slugs";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/audit/", destination: auditContactPath, statusCode: 301 },
       ...Object.entries(serviceUrlSlugs).map(([oldSlug, newSlug]) => ({
         source: "/services/" + oldSlug + "/",
         destination: "/services/" + newSlug + "/",

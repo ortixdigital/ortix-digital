@@ -1,6 +1,8 @@
 import { ClipboardList, Compass, MapPin, MessagesSquare } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/contact-form";
+import { ContactEnquiryForm } from "./contact-enquiry-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
 import { serviceArea, servicesSection } from "@/data/navigation";
@@ -29,7 +31,9 @@ export default function ContactPage() {
           <h2 id="enquiry-title">Tell us about your project</h2>
           <p>Share a little about your business and what you would like to achieve.</p>
         </div>
-        <ContactForm />
+        <Suspense fallback={<ContactForm />}>
+          <ContactEnquiryForm />
+        </Suspense>
       </section>}
     >
       <div className="contact-page-location">

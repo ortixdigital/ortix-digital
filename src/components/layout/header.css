@@ -1,5 +1,9 @@
 ﻿.site-header .site-nav a:not(.button) { font-weight: 700; }
 
+.site-header:has(.menu-toggle[aria-expanded="true"], .nav-service-toggle[aria-expanded="true"]) {
+  z-index: 100;
+}
+
 .site-header .nav-service-toggle {
   display: flex;
   align-items: center;

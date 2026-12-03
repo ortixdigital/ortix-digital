@@ -1,5 +1,7 @@
 import { siteConfig, type ServiceId } from "../lib/siteConfig";
 
+export const auditContactPath = "/contact/?intent=audit#enquiry-title";
+
 export const serviceUrlSlugs = Object.fromEntries(
   siteConfig.services.map(({ id, slug }) => [id, slug]),
 ) as Record<ServiceId, string>;

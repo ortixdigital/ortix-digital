@@ -1,6 +1,6 @@
 ﻿import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { servicePath } from "@/data/route-slugs";
+import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { locationPath, locations, locationsPath } from "@/data/locations";
 import { serviceGroups, siteConfig } from "@/lib/siteConfig";
 import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
@@ -22,7 +22,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="shell footer-audit">
         <h2>Find out what’s holding back your enquiries</h2>
-        <Link className="button" data-cta="audit" href="/audit/">
+        <Link className="button" data-cta="audit" href={auditContactPath}>
           Get a Free Marketing Audit <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
