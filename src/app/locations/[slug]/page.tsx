@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { locationPath, serviceAreas } from "@/data/locations";
+import { hebbalContent, locationPath, serviceAreas } from "@/data/locations";
+import { locationContent } from "@/data/location-content";
 import { pageMetadata } from "@/lib/seo";
 import { LocationDetail } from "../location-detail";
 
@@ -18,11 +19,13 @@ async function findArea(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const area = await findArea(params);
-  const title = `Digital Marketing in ${area.name}, Bangalore | ORTIX DIGITAL`;
-  return pageMetadata(title.length <= 60 ? title : `Digital Marketing in ${area.name} | ORTIX DIGITAL`, area.description, locationPath(area.slug));
+  const content = area.slug === "hebbal" ? hebbalContent : locationContent[area.slug];
+  const brandedTitle = `${content.title} | Ortix`;
+  return pageMetadata(brandedTitle.length <= 60 ? brandedTitle : content.title, area.description, locationPath(area.slug));
 }
 
 export default async function LocationPage({ params }: Props) {
   const area = await findArea(params);
-  return <LocationDetail area={area} title={"Digital Marketing in " + area.name} description={area.description} heading={area.heading} checklist={area.checklist} featured={area.featured} />;
+  const content = area.slug === "hebbal" ? hebbalContent : locationContent[area.slug];
+  return <LocationDetail area={area} title={content.title} description={area.description} heading={area.heading} checklist={area.checklist} featured={area.featured} content={content} />;
 }
