@@ -4,7 +4,7 @@ export const posts = [
   {
     "slug": "social-media-content-calendar",
     "title": "How to Build a Social Media Content Calendar",
-    "description": "Build a social media content calendar around customer questions. Choose formats, assign owners and take posts from planning to publication and review.",
+    "description": "Learn how to create a social media content calendar for your business. Pick topics, choose formats, assign owners and review which posts earn replies.",
     "sections": [
       {
         "heading": "Start with the information customers need",

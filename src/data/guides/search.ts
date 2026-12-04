@@ -15,7 +15,7 @@ export const seoScope = {
 
 export const searchGuides = {
   seo: {
-    description: "SEO services in Bangalore from Ortix Digital. Get a technical audit, keyword map, on-page updates, local SEO and reporting tied to your priority pages.",
+    description: "Get SEO services in Bangalore for technical audits, keyword mapping, on-page updates and local SEO. See what Ortix Digital checks and what to fix first.",
     sections: [
       { title: "When SEO makes sense", copy: "SEO can help when customers search for the services you offer, but the pages they need are hard to find or give them too little information. An established business might have a strong homepage and still lack a useful page on the service people search for most. A new site may need a clearer structure before regular content publishing makes sense. We start by identifying what limits visibility for your priority services and what needs to change on the site." },
       { title: "What our SEO services include", copy: "The scope below describes the work we can plan together. The audit sets the order of work, and the proposal records who implements each change, which pages are included, and how we will check the result.", topics: [
@@ -41,7 +41,7 @@ export const searchGuides = {
     related: ["website-development", "google-ads"],
   },
   "google-ads": {
-    description: "Google Ads management in Bangalore. Plan Search campaigns, review what people searched for, track enquiries and use those findings to adjust ad spend.",
+    description: "Get Google Ads management in Bangalore for Search campaigns. Plan keywords, check search terms and track enquiries before deciding where to spend more.",
     sections: [
       { title: "When Google Search Ads make sense", copy: "Use Search campaigns when people already look for what you sell and you can respond to enquiries. Start with an offer you can fulfil and a landing page that clearly explains the service, coverage and next step. If the website keeps losing form submissions or missed calls go unanswered, address those gaps before paying for more traffic." },
       { title: "What Google Ads management includes", copy: "The first plan identifies the service, location, budget, landing page and conversion action the campaign will use. That gives you a clear brief to approve before spend begins.", topics: [

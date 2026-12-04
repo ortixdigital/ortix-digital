@@ -6,7 +6,7 @@ import { LocationDetail } from "../location-detail";
 const path = locationPath(yelahanka.slug);
 const content = locationContent.yelahanka;
 const title = content.title;
-const description = "Ortix Digital helps Yelahanka businesses get found through local SEO and paid ads, then make it easier for customers to enquire from their phones.";
+const description = "Looking for a digital marketing agency in Yelahanka? Get help with local SEO, Google Ads and website enquiries, or meet us at our New Town office.";
 export const metadata = pageMetadata(title + " | Ortix", description, path);
 
 const checklist = [

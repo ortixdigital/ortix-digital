@@ -4,7 +4,7 @@ import { InnerHero } from "@/components/layout/inner-page";
 import { locationPath, locations, locationsPath } from "@/data/locations";
 import { pageMetadata } from "@/lib/seo";
 
-const description = "Explore digital marketing across Bangalore neighbourhoods. See how Ortix Digital approaches local SEO, advertising and enquiries in each area.";
+const description = "Explore digital marketing services across Bangalore. Find local SEO, paid ads and website advice for Yelahanka, Hebbal, Whitefield and other areas.";
 export const metadata = pageMetadata("Digital Marketing Locations in Bangalore | ORTIX DIGITAL", description, locationsPath);
 
 const areaSummaries = {

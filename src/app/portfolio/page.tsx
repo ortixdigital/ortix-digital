@@ -5,7 +5,7 @@ import { ConceptGrid } from "@/components/home/visuals";
 import { InnerHero } from "@/components/layout/inner-page";
 import { pageMetadata } from "@/lib/seo";
 
-const description = "See how Ortix Digital built its responsive website. Browse illustrative projects in branding, web design, social media and Meta Ads creative.";
+const description = "Explore the Ortix Digital portfolio for website development, brand identity, social media design and Meta Ads creative. View illustrative project work.";
 export const metadata = pageMetadata("Digital Marketing Portfolio & Case Study | ORTIX DIGITAL", description, "/portfolio/");
 
 const clientWork = [{

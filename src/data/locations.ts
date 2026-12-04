@@ -12,7 +12,7 @@ export const yelahanka = {
 
 export const hebbalContent = {
   title: "Digital Marketing Agency in Hebbal, Bangalore",
-  description: "Ortix Digital helps Hebbal businesses turn local SEO, Google Ads and mobile websites into calls, appointments and site-visit enquiries. Get a free audit.",
+  description: "Get digital marketing in Hebbal with local SEO, Google Ads and mobile website improvements that help turn enquiries into bookings and site visits.",
   painPoints: [
     ["Customers can’t find you on Google Maps", "If your clinic, shop or service rarely appears when nearby customers search, start with local SEO. We’ll check your Google Business Profile and whether your website clearly explains what you offer and where you operate."],
     ["Your ads get clicks, but few enquiries turn into bookings", "If calls come from outside your service area or leads never confirm a visit, review your Google Ads targeting, search terms and enquiry form. Use confirmed appointments and site visits to judge which ads to keep running."],
@@ -51,7 +51,7 @@ export const serviceAreas = [
   },
   {
     slug: "whitefield", name: "Whitefield",
-    description: "Ortix Digital helps Whitefield businesses use Google Ads, landing pages and CRM follow-up to qualify commercial and residential enquiries before quoting.",
+    description: "Get digital marketing in Whitefield for office and home services. Use Google Ads, landing pages and a CRM to route enquiries to the right team.",
     heading: "Separate commercial and residential enquiries",
     checklist: [
       ["Separate workplace and home requests","Explain what you can do at each type of property. If approval or a site survey is needed, tell customers before they request a quote."],
@@ -66,7 +66,7 @@ export const serviceAreas = [
   },
   {
     slug: "indiranagar", name: "Indiranagar",
-    description: "Ortix Digital helps Indiranagar businesses use social promotions, local SEO and mobile websites to bring in reservations, appointments and visits.",
+    description: "Get digital marketing in Indiranagar that helps people find, book and visit your business. Plan social media ads, local SEO and mobile booking pages.",
     heading: "Make visits and bookings straightforward",
     checklist: [
       ["Check what customers see in Maps","Compare your public hours, phone number and directions with your website. If you take bookings, show where visitors can reserve a time."],
@@ -81,7 +81,7 @@ export const serviceAreas = [
   },
   {
     slug: "hsr-layout", name: "HSR Layout",
-    description: "Ortix Digital helps HSR Layout businesses match ads to the sectors they serve and use WhatsApp to check coverage before confirming an appointment.",
+    description: "Get digital marketing in HSR Layout. Match Meta Ads to the sectors you serve and use landing pages and WhatsApp to check coverage before booking.",
     heading: "Capture the location information your team needs",
     checklist: [
       ["Explain coverage by sector","If visits depend on the sector or pin code, put the coverage information near the service and quote request. Say how you confirm borderline requests."],
@@ -96,7 +96,7 @@ export const serviceAreas = [
   },
   {
     slug: "electronic-city", name: "Electronic City",
-    description: "Ortix Digital helps Electronic City businesses match Google Ads to the phases they serve and show customers where they can book or request a quote.",
+    description: "Get digital marketing in Electronic City. Match Google Ads and landing pages to Phase 1 or Phase 2 coverage so customers know where they can book.",
     heading: "Explain availability by phase when it matters",
     checklist: [
       ["Describe availability by phase","If your team covers one phase differently from another, explain the difference near the service description. Include any known limits on appointment times."],
@@ -111,7 +111,7 @@ export const serviceAreas = [
   },
   {
     slug: "koramangala", name: "Koramangala",
-    description: "Ortix Digital helps Koramangala businesses use local SEO, ads and WhatsApp to send bookings, pickup orders and stock questions to the right branch.",
+    description: "Get digital marketing in Koramangala for businesses with multiple outlets. Use local SEO, Meta Ads and WhatsApp to route bookings to the right branch.",
     heading: "Route enquiries to the right place",
     checklist: [
       ["Give each branch clear information","If you operate more than one branch, identify which ones handle appointments, pickups or walk-ins. Keep the branch hours and phone numbers visible."],
@@ -126,7 +126,7 @@ export const serviceAreas = [
   },
   {
     slug: "manyata-tech-park", name: "Manyata Tech Park",
-    description: "Explain service coverage near Manyata Tech Park. Help workplace customers include company, building and access details when they request a visit or quote.",
+    description: "Get digital marketing near Manyata Tech Park. Use B2B landing pages, Google Ads and CRM follow-up to qualify workplace quotes and arrange site visits.",
     heading: "Ask for the information needed for a campus visit",
     checklist: [
       ["Name the details needed for a visit","Ask for the company, building and service required. Explain whether the requester should include an on-site contact for arranging access."],

@@ -4,7 +4,7 @@ export const posts = [
   {
     "slug": "website-brief-for-service-business",
     "title": "How to Write a Website Brief for a Service Business",
-    "description": "Write a website design brief for a service business. Define your priority pages, enquiry goals, content roles and launch checks before requesting a quote.",
+    "description": "Learn how to write a website design brief for a service business. Set page priorities, assign content tasks and plan enquiry forms before launch.",
     "sections": [
       {
         "heading": "Describe what visitors need to do",

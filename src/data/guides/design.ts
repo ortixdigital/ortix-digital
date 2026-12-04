@@ -2,7 +2,7 @@ import type { ServiceGuide } from "../service-guides";
 
 export const designGuides = {
   "website-development": {
-    description: "Website development in Bangalore for service businesses. Build a mobile-ready site with clear navigation, search-friendly pages and tested forms.",
+    description: "Get website development in Bangalore for service businesses. Build a mobile-friendly site with clear service pages and forms that make enquiries easy.",
     sections: [
       { title: "When to improve your website or rebuild it", copy: "Start with the task customers struggle to complete. A confusing enquiry form may need a focused update. A site that cannot support separate service pages or works poorly on phones may need more substantial changes. We check existing pages and URLs before deciding what belongs in the new scope." },
       { title: "What website development includes", copy: "Agree the main pages, content owner and enquiry route before design. The scope identifies which layouts we will build and what the team will be able to maintain after handover.", topics: [
@@ -24,7 +24,7 @@ export const designGuides = {
     related: ["seo", "branding-design", "google-ads"],
   },
   "branding-design": {
-    description: "Branding and design services in Bangalore. Develop a visual identity, brand guidelines and reusable artwork for your website, social media and ads.",
+    description: "Explore branding and design services in Bangalore. Build a visual identity with brand guidelines and reusable artwork for websites, social media and ads.",
     sections: [
       { title: "When branding and design support can help", copy: "People should recognise the same business when they move from an ad to a website or look up your social profile. A design project can help when those experiences feel disconnected, when a new offer needs a clearer visual direction, or when staff spend too much time starting routine graphics from scratch. We begin with how customers encounter the business today and which assets already do their job." },
       { title: "What branding and design services include", copy: "The scope follows the channels and materials the business needs. A new identity may need more foundational work. An established business may benefit from making its current elements easier to use consistently.", topics: [

@@ -2,7 +2,7 @@ import { InnerHero } from "@/components/layout/inner-page";
 import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 
-const description = "Read Ortix Digital’s terms for using this website and submitting project enquiries. Learn how agreements, project scope and marketing outcomes are handled.";
+const description = "Read Ortix Digital?s terms and conditions for website use, digital marketing enquiries and project agreements, including scope, fees and timelines.";
 export const metadata = pageMetadata("Website and Project Terms & Conditions | ORTIX DIGITAL", description, "/terms-and-conditions/");
 
 export default function TermsPage() {

@@ -8,7 +8,7 @@ import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 import "./blog-index.css";
 
-const description = "Read practical digital marketing guides for Bangalore businesses. Plan an SEO audit, set a Google Ads budget, compare Meta lead forms and brief a website.";
+const description = "Find digital marketing guides for Bangalore businesses. Learn how to audit SEO, budget for Google Ads, qualify Meta leads and plan a new website.";
 export const metadata = pageMetadata("Digital Marketing Blog: SEO, Ads & Web | ORTIX DIGITAL", description, "/blog/");
 
 export default function BlogPage() {

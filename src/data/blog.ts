@@ -28,7 +28,7 @@ export const seoAuditPost = {
   coverAlt: "A magnifying glass over a printed search audit checklist",
   coverWidth: 1200,
   coverHeight: 800,
-  description: "Run an SEO audit for your Bangalore business. Review search visibility, service pages, local listings and enquiry tracking, then decide what to fix.",
+  description: "Use this SEO audit checklist for Bangalore businesses. Check indexing in Search Console, review local listings and test how your website captures leads.",
   service: "seo",
   authorId: blogAuthorId,
   lastUpdated: "2026-12-01",

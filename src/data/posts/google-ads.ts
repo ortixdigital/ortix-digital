@@ -4,7 +4,7 @@ export const posts = [
   {
     "slug": "google-ads-budget-first-test",
     "title": "How to Set a Budget for Your First Google Ads Test",
-    "description": "Plan the budget for your first Google Ads Search campaign. Estimate clicks, track qualified enquiries and decide when you have enough data to adjust.",
+    "description": "Learn how to set a Google Ads budget for your first Search campaign. Estimate click costs, track qualified leads and decide when to adjust ad spend.",
     "sections": [
       {
         "heading": "Pick one decision the campaign can answer",

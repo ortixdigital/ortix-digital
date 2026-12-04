@@ -4,7 +4,7 @@ export const posts = [
   {
     "slug": "meta-instant-forms-vs-landing-pages",
     "title": "Meta Instant Forms or Landing Pages: Which to Use?",
-    "description": "Compare Meta Ads instant forms and landing pages. Learn when to use each, what information to collect and how to judge the quality of incoming leads.",
+    "description": "Compare Meta Ads instant forms and landing pages for lead generation. See when to use each, which questions to ask and how to check enquiry quality.",
     "sections": [
       {
         "heading": "Match the destination to the buying decision",
