@@ -1,64 +1,37 @@
-import { servicePath } from "@/data/route-slugs";
-import Image from "next/image";
-import Link from "next/link";
-import { ConceptGrid } from "@/components/home/visuals";
+﻿import Link from "next/link";
+import { WorkVisual } from "@/components/home/client-work";
 import { InnerHero } from "@/components/layout/inner-page";
+import { clientWork, workPath } from "@/data/client-work";
 import { pageMetadata } from "@/lib/seo";
 
-const description = "Explore the Ortix Digital portfolio for website development, brand identity, social media design and Meta Ads creative. View illustrative project work.";
-export const metadata = pageMetadata("Digital Marketing Portfolio & Case Study | ORTIX DIGITAL", description, "/portfolio/");
-
-const clientWork = [{
-  title: "TODO_REPLACE: approved project title",
-  industry: "TODO_REPLACE: client industry",
-  scope: "TODO_REPLACE: work completed for the client",
-  result: "TODO_REPLACE: approved measured result, baseline and reporting period",
-}].filter(project => Object.values(project).every(value => value.trim() && !value.includes("TODO_REPLACE")));
+const path = "/portfolio/";
+const description = "Explore client projects by Ortix Digital in website development, paid advertising, social media management and custom CRM. See what we delivered.";
+export const metadata = pageMetadata("Digital Marketing Portfolio & Case Study | ORTIX DIGITAL", description, path);
 
 export default function PortfolioPage() {
   return <>
-    <InnerHero title="Digital Marketing and Design Portfolio" description={description} current={{ label: "Portfolio", href: "/portfolio/" }} />
-    <section className="section" id="case-studies">
-      <article className="shell prose-site">
-        <p className="kicker">In-house case study</p>
-        <h2>Building the ORTIX DIGITAL Website</h2>
-        <p className="copy">Website development and on-page SEO</p>
-        <Image
-          className="mt-6 h-auto w-full rounded-xl"
-          src="/brand/portfolio/ortix-website-case-study.webp"
-          alt="The Ortix Digital homepage at desktop and mobile screen widths"
-          width={1280}
-          height={720}
-          sizes="(max-width: 800px) calc(100vw - 40px), 760px"
-        />
-        <h3 className="mt-6">The brief</h3>
-        <p className="copy mt-2">Build a site that explains our services to businesses in Bengaluru and makes it easy to request a consultation from a phone or desktop.</p>
-        <h3 className="mt-6">What we built</h3>
-        <p className="copy mt-2">We created a responsive homepage, individual service pages with distinct search topics, and a consultation form with server-side validation. The homepage uses custom SVG icons so visitors can scan the services quickly.</p>
-        <h3 className="mt-6">What we verified</h3>
-        <p className="copy mt-2">Local checks confirmed that the service pages and internal links responded and that a valid test enquiry prepared a WhatsApp message for the business number.</p>
-        <Link className="text-link mt-4" href={servicePath("website-development")}>Explore Website Development</Link>
-      </article>
-    </section>
-    {clientWork.length > 0 && <section className="section" aria-labelledby="client-work-title">
-      <div className="shell">
-        <h2 id="client-work-title">Client Work</h2>
-        <div className="cards mt-6">
-          {clientWork.map(project => <article className="service-card" key={project.title}>
-            <h3>{project.title}</h3>
-            <p className="copy mt-2">{project.industry}</p>
-            <p className="copy mt-2">{project.scope}</p>
-            <p className="copy mt-2">{project.result}</p>
-          </article>)}
-        </div>
+    <InnerHero title="Digital Marketing & Website Portfolio" description={description} current={{ label: "Portfolio", href: path }}>
+      <div className="actions">
+        <Link className="button" href="#case-studies">View Case Studies</Link>
+        <Link className="button outline" href="/contact/">Discuss Your Project</Link>
       </div>
-    </section>}
-    <section className="section paper" id="concept-showcase">
-      <div className="shell">
-        <h2>Concept Showcase</h2>
-        <p className="copy mt-4 mb-8">Illustrative work across branding, web design, social media, and Meta Ads.</p>
-        <ConceptGrid />
-        <Link className="button" href="/contact/">Start Your Project</Link>
+    </InnerHero>
+    <section className="section" id="case-studies" aria-labelledby="projects-heading">
+      <div className="shell" id="concept-showcase">
+        <h2 id="projects-heading">Project Case Studies</h2>
+        <ul className="actions" aria-label="Jump to a project">
+          {clientWork.map(({ id, name }) => <li key={id}><Link className="button outline" href={`#${id}`}>{name}</Link></li>)}
+        </ul>
+        {clientWork.map(work => <article className="work-detail split" key={work.id} id={work.id} aria-labelledby={`${work.id}-title`}>
+          <div>
+            <h3 id={`${work.id}-title`}>{work.name}</h3>
+            {work.credits && <p className="mt-2">{work.credits}</p>}
+            {!work.credits && <p className="copy mt-4">{work.summary}</p>}
+            <Link className="button outline mt-4" href={workPath(work.id)}>View {work.name} Case Study</Link>
+          </div>
+          <WorkVisual work={work} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 48vw, 620px" />
+        </article>)}
+        <Link className="button mt-8" href="/contact/">Discuss Your Project</Link>
       </div>
     </section>
   </>;

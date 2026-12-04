@@ -3,6 +3,7 @@ import { reviewSchemas, type Testimonial } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MailCheck, PanelsTopLeft, Search } from "lucide-react";
+import { FeaturedClientWork } from "@/components/home/client-work";
 import { ServiceCards } from "@/components/home/service-cards";
 import { FAQ } from "@/components/home/faq";
 import { ContactSection } from "@/components/forms/contact-section";
@@ -121,27 +122,7 @@ export default function Home() {
       <h2 className="section-title">Digital Marketing <span>Services</span></h2>
       <ServiceCards variant="signal" />
     </div></section>
-    <section className="section" id="featured-work" aria-labelledby="featured-work-title">
-      <div className="shell split signal-featured-work">
-        <div>
-          <p className="kicker">In-house case study</p>
-          <h2 id="featured-work-title">How We Built the Ortix Digital Website</h2>
-          <p className="copy mt-4">We built dedicated service pages, linked them to practical guides, and added a WhatsApp enquiry flow so visitors can compare services and get in touch from their phones.</p>
-          <div className="actions">
-            <Link className="text-link" href="/portfolio/#case-studies">Read the case study</Link>
-            <Link className="button outline" href="/portfolio/#concept-showcase">See design concepts</Link>
-          </div>
-        </div>
-        <Image
-          className="signal-featured-image"
-          src="/brand/portfolio/ortix-website-case-study.webp"
-          alt="The Ortix Digital homepage shown on desktop and mobile"
-          width={1280}
-          height={720}
-          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(57vw - 24px), 730px"
-        />
-      </div>
-    </section>
+    <FeaturedClientWork />
     {verifiedTestimonials.length > 0 && <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
       <div className="shell">
         <h2 id="testimonials-title">Testimonials</h2>

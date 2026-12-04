@@ -103,14 +103,6 @@
 
 .signal-journey svg { width: 18px; height: 18px; flex: none; }
 
-.signal-featured-work { align-items: center; }
-.signal-featured-image { display: block; width: 100%; height: auto; border-radius: 18px; }
-.signal-featured-image { box-shadow: 0 16px 45px #26000922; }
-
-@media (min-width: 768px) {
-  .signal-featured-work { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
-}
-
 .signal-services .section-title {
   max-width: none;
 }
