@@ -1,7 +1,6 @@
 import type { ServiceId } from "@/lib/siteConfig";
 
 export type AreaChecklist = readonly [title: string, copy: string];
-export type AreaIndustry = readonly [title: string, copy: string, exampleSearch?: string];
 export type AreaService = readonly [id: ServiceId, copy: string];
 export const locationsPath = "/locations/";
 
@@ -9,26 +8,28 @@ export const yelahanka = {
   slug: "yelahanka",
   name: "Yelahanka",
   description: "Explore local marketing for Yelahanka New Town businesses, with guidance on search visibility, paid ads and helping nearby customers reach you online.",
-};
+} as const;
 
 export const hebbalContent = {
   title: "Digital Marketing Agency in Hebbal, Bangalore",
-  description: "Help customers in Hebbal find your business on Google, understand what you offer, and book an appointment or site visit through your website or WhatsApp.",
+  description: "Ortix Digital helps Hebbal businesses turn local SEO, Google Ads and mobile websites into calls, appointments and site-visit enquiries. Get a free audit.",
   painPoints: [
     ["Customers can’t find you on Google Maps", "If your clinic, shop or service rarely appears when nearby customers search, start with local SEO. We’ll check your Google Business Profile and whether your website clearly explains what you offer and where you operate."],
     ["Your ads get clicks, but few enquiries turn into bookings", "If calls come from outside your service area or leads never confirm a visit, review your Google Ads targeting, search terms and enquiry form. Use confirmed appointments and site visits to judge which ads to keep running."],
     ["People visit your website but don’t call or book", "If visitors have to search for your number, opening hours or booking link, review the mobile page first. Make the next step easy to find, whether it’s a call, WhatsApp message or appointment request."],
   ],
   industries: [
-    ["Clinics and dental practices", "We’d check whether patients can find your clinic on Google Maps, see the treatments you offer, and book from their phone.", "dentist in Hebbal"],
-    ["Real estate and apartment projects", "Make it easy for buyers to see where the project is, request a site visit, and share a preferred time.", "apartments near Manyata Tech Park"],
-    ["Cafés and local shops", "Keep opening hours, directions and current offers easy to find before customers visit."],
-    ["Home and appointment-based services", "Show where you take bookings and ask for a PIN code and preferred time so your team can confirm coverage early.", "AC repair in Hebbal"],
+    ["Clinics and dental practices", "Pair local SEO with treatment pages and a direct appointment request. Give reception the service and preferred time so staff can confirm availability."],
+    ["Real estate and apartment projects", "Use Meta Ads to introduce the project and a mobile landing page to capture budget and preferred site-visit dates. Track confirmed visits in your CRM."],
+    ["Cafés and local shops", "Promote offers through social media and send interested customers to up-to-date menus, hours or a pickup enquiry."],
+    ["Home and appointment-based services", "Use Google Ads for jobs your team can take, then collect the PIN code, issue and preferred time through WhatsApp automation."],
+    ["Fitness studios", "Publish class schedules on your website and give interested customers a simple trial booking. Use opt-in WhatsApp follow-up to confirm their slot."],
+    ["Car service centres", "Create service pages that explain what’s included. Use a quote form to collect vehicle details, then track which requests become workshop bookings."],
   ],
   auditSteps: [
-    ["Review your visibility", "Share your website or Google Business Profile. We review how customers find you in Google Search and Maps."],
-    ["Check the enquiry flow", "We look at how easily someone on a phone can call, message or book."],
-    ["Choose where to start", "We suggest which improvements to prioritise based on the enquiries you want."],
+    ["Check local visibility and targeting", "Review the service pages customers can find on Google and whether any paid campaigns match the parts of Hebbal your team serves."],
+    ["Follow a mobile enquiry", "Try a call, WhatsApp message or visit request and check whether your team gets the details it needs to respond."],
+    ["Choose a booking outcome to track", "Agree on what counts as a useful lead, such as a confirmed appointment or site visit, and prioritise the changes that support it."],
   ],
 } as const;
 
@@ -50,7 +51,7 @@ export const serviceAreas = [
   },
   {
     slug: "whitefield", name: "Whitefield",
-    description: "Help customers in Whitefield request the right service. Learn how to separate workplace and residential enquiries and explain what each type of project needs.",
+    description: "Ortix Digital helps Whitefield businesses use Google Ads, landing pages and CRM follow-up to qualify commercial and residential enquiries before quoting.",
     heading: "Separate commercial and residential enquiries",
     checklist: [
       ["Separate workplace and home requests","Explain what you can do at each type of property. If approval or a site survey is needed, tell customers before they request a quote."],
@@ -65,7 +66,7 @@ export const serviceAreas = [
   },
   {
     slug: "indiranagar", name: "Indiranagar",
-    description: "Help people in Indiranagar find your business, check opening hours and book a visit. Review local listings, directions and booking paths on a customer’s phone.",
+    description: "Ortix Digital helps Indiranagar businesses use social promotions, local SEO and mobile websites to bring in reservations, appointments and visits.",
     heading: "Make visits and bookings straightforward",
     checklist: [
       ["Check what customers see in Maps","Compare your public hours, phone number and directions with your website. If you take bookings, show where visitors can reserve a time."],
@@ -80,7 +81,7 @@ export const serviceAreas = [
   },
   {
     slug: "hsr-layout", name: "HSR Layout",
-    description: "Make it easier for customers in HSR Layout to check whether you cover their sector. Learn how to ask for useful location details before confirming an enquiry.",
+    description: "Ortix Digital helps HSR Layout businesses match ads to the sectors they serve and use WhatsApp to check coverage before confirming an appointment.",
     heading: "Capture the location information your team needs",
     checklist: [
       ["Explain coverage by sector","If visits depend on the sector or pin code, put the coverage information near the service and quote request. Say how you confirm borderline requests."],
@@ -95,7 +96,7 @@ export const serviceAreas = [
   },
   {
     slug: "electronic-city", name: "Electronic City",
-    description: "Learn how to match search campaigns and landing pages to the parts of Electronic City that you serve. Give buyers clear guidance on coverage and availability.",
+    description: "Ortix Digital helps Electronic City businesses match Google Ads to the phases they serve and show customers where they can book or request a quote.",
     heading: "Explain availability by phase when it matters",
     checklist: [
       ["Describe availability by phase","If your team covers one phase differently from another, explain the difference near the service description. Include any known limits on appointment times."],
@@ -110,7 +111,7 @@ export const serviceAreas = [
   },
   {
     slug: "koramangala", name: "Koramangala",
-    description: "Make it easier for Koramangala customers to find the right branch, booking option or pickup point. Learn how to match local enquiries to the right location.",
+    description: "Ortix Digital helps Koramangala businesses use local SEO, ads and WhatsApp to send bookings, pickup orders and stock questions to the right branch.",
     heading: "Route enquiries to the right place",
     checklist: [
       ["Give each branch clear information","If you operate more than one branch, identify which ones handle appointments, pickups or walk-ins. Keep the branch hours and phone numbers visible."],

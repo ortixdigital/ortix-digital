@@ -31,6 +31,7 @@ export default function CareersPage() {
           width={1320}
           height={880}
           sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(50vw - 21px), 635px"
+          quality={65}
           preload
         />
       </div>
@@ -60,6 +61,21 @@ export default function CareersPage() {
             ))}
           </tbody>
         </table>
+      </div>
+    </section>
+    <section className="section paper" aria-labelledby="careers-apply-title">
+      <div className="shell split">
+        <h2 id="careers-apply-title">How to apply</h2>
+        <div className="prose-site copy">
+          <p>Choose a role and select <strong>Apply Now</strong>. The button opens an email with the role in the subject line. Attach your CV and add a short note about why the role interests you.</p>
+          <p>Class projects, freelance work or personal practice can help show what you can do. If you have a relevant sample, include a link and briefly explain your part in the work.</p>
+          <ul>
+            <li><strong>SEO Specialist:</strong> A keyword plan, page review or short audit.</li>
+            <li><strong>Telecaller:</strong> A short introduction or an example of how you’d follow up on an enquiry.</li>
+            <li><strong>Graphic Designer:</strong> A portfolio link or a few designs you can discuss.</li>
+          </ul>
+          <p className="mt-4">If the button doesn’t open your email app, send your application to <a className="underline" href={`mailto:${businessEmail}`}>{businessEmail}</a> and include the role in the subject line.</p>
+        </div>
       </div>
     </section>
   </>;

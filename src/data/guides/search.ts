@@ -41,7 +41,7 @@ export const searchGuides = {
     related: ["website-development", "google-ads"],
   },
   "google-ads": {
-    description: "Google Ads management in Bangalore. Plan Search campaigns, track enquiries, review search terms and use the results to make informed decisions about spending.",
+    description: "Google Ads management in Bangalore. Plan Search campaigns, review what people searched for, track enquiries and use those findings to adjust ad spend.",
     sections: [
       { title: "When Google Search Ads make sense", copy: "Use Search campaigns when people already look for what you sell and you can respond to enquiries. Start with an offer you can fulfil and a landing page that clearly explains the service, coverage and next step. If the website keeps losing form submissions or missed calls go unanswered, address those gaps before paying for more traffic." },
       { title: "What Google Ads management includes", copy: "The first plan identifies the service, location, budget, landing page and conversion action the campaign will use. That gives you a clear brief to approve before spend begins.", topics: [

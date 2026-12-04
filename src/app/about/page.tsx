@@ -34,7 +34,7 @@ export default function AboutPage() {
       eyebrow="Who We Are"
       description="We help businesses in Bengaluru get found online and turn interest into enquiries."
       current={{ label: "About Us", href: "/about/" }}
-      visual={<Image className="about-hero-art" src="/brand/about-studio-mockup.webp" alt="Illustrative creative studio with an Ortix Digital sign on the wall" width={1440} height={1080} sizes="(max-width: 767px) min(calc(100vw - 40px), 480px), (max-width: 1320px) calc(54vw - 23px), 686px" preload />}
+      visual={<Image className="about-hero-art" src="/brand/about-studio-mockup.webp" alt="Illustrative creative studio with an Ortix Digital sign on the wall" width={1200} height={900} sizes="(max-width: 767px) min(calc(100vw - 40px), 480px), (max-width: 1320px) calc(54vw - 23px), 686px" quality={50} preload />}
     >
       <div className="actions">
         <Link className="button" href={servicesSection}>Explore Our Services</Link>

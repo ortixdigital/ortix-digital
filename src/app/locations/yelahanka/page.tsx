@@ -6,21 +6,21 @@ import { LocationDetail } from "../location-detail";
 const path = locationPath(yelahanka.slug);
 const content = locationContent.yelahanka;
 const title = content.title;
-const description = "Ortix Digital helps Yelahanka businesses improve local search visibility, reach nearby customers with paid ads and make it easier for people to enquire online.";
+const description = "Ortix Digital helps Yelahanka businesses get found through local SEO and paid ads, then make it easier for customers to enquire from their phones.";
 export const metadata = pageMetadata(title + " | Ortix", description, path);
 
 const checklist = [
-  ["Check your Google listing", "If your business is eligible for a Google Business Profile, check that its phone number, opening hours and website match the information customers see on your site."],
-  ["Make visits easy to plan", "Show directions and appointment details if customers visit you. If you travel to them, explain which parts of Yelahanka you cover and ask for a pin code before booking."],
-  ["Test your enquiry flow", "Open your site on a phone and try calling or submitting a test enquiry. Check that your team receives it and can tell what service the customer needs."],
+  ["Review how people discover you", "Look at which services customers can find in Google Search. If you have a Google Business Profile, include Maps visibility and listing details in the review."],
+  ["Check where your ad budget goes", "If you already run ads, compare search terms and targeting with the calls, quotes and bookings you actually want."],
+  ["Test what happens after a click", "Try calling, messaging or submitting a test enquiry from a phone. Check who receives it and what they need to follow up."],
 ] as const;
 
 const featured = [
-  ["seo", "Improve how customers find your business and understand your services in local search."],
-  ["google-ads", "Reach people actively searching for services in the areas your team can cover."],
-  ["website-development", "Give nearby customers one place to check opening hours, get directions and request an appointment."],
+  ["seo", "Improve the service pages customers find in Google Search and review Maps visibility where it matters."],
+  ["google-ads", "Reach people searching for services you offer and use enquiry quality to refine the campaign."],
+  ["website-development", "Build clear mobile service pages with a direct path to a call, WhatsApp enquiry or booking."],
 ] as const;
 
 export default function YelahankaPage() {
-  return <LocationDetail area={yelahanka} title={title} description={description} heading="Help nearby customers find you" checklist={checklist} featured={featured} content={content} office />;
+  return <LocationDetail area={yelahanka} title={title} description={description} heading="What we check in your free marketing audit" checklist={checklist} featured={featured} content={content} office />;
 }

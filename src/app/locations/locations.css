@@ -1,10 +1,14 @@
 ﻿.locations-page .inner-hero {
   background: radial-gradient(ellipse at 86% 12%, #6d001a 0, #290811 43%, #10080b 78%);
   border-bottom: 3px solid var(--burgundy);
+  text-align: center;
 }
 
 .locations-page .inner-hero h1 { max-width: 20ch; }
 .locations-page .inner-hero .copy { max-width: 62ch; color: #f0dfe4; }
+.locations-page .inner-hero :is(h1, .copy) { margin-inline: auto; }
+.locations-page .inner-hero :is(.breadcrumb, .actions) { justify-content: center; }
+.locations-page .inner-hero .actions { justify-items: center; }
 .locations-page .inner-hero .kicker::before { background: white; }
 
 .location-directory { background: #f7f3f4; }

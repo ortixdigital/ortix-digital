@@ -2,7 +2,7 @@ import type { ServiceGuide } from "../service-guides";
 
 export const customerCommunicationGuides = {
   "email-marketing": {
-    description: "Email marketing in Bangalore for newsletters, automated subscriber journeys and follow-up campaigns. Plan what to send, who receives it and what to measure.",
+    description: "Email marketing in Bangalore for newsletters, automated subscriber journeys and follow-up campaigns. Plan who receives each email and what to measure.",
     sections: [{
       title: "What Email Marketing Includes",
       copy: "We start with the audience, the reason they signed up and the action each email should support.",
@@ -42,7 +42,7 @@ export const customerCommunicationGuides = {
     related: ["whatsapp-automation", "email-marketing", "meta-ads"],
   },
   "whatsapp-automation": {
-    description: "WhatsApp automation in Bangalore for incoming enquiries. Set up routine replies, reminders and team handoffs so customers can reach the right person promptly.",
+    description: "Set up WhatsApp automation in Bangalore to answer common questions, send reminders and route incoming enquiries to the right person on your team.",
     sections: [{
       title: "What WhatsApp Automation Includes",
       copy: "We map the conversations your team handles repeatedly and decide when a person should take over.",

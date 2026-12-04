@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "./siteConfig";
 
 export const homeTitle = `Digital Marketing Agency in Bangalore | ${siteConfig.siteName}`;
-export const homeDescription = "Ortix Digital helps Bangalore businesses get found through search and ads, improve their sites and turn visits into enquiries. Request a free marketing audit.";
+export const homeDescription = "Ortix Digital helps Bangalore businesses get found through SEO and ads and turn website visits into enquiries. Request a free marketing audit.";
 
 function confirmedOrigin() {
   try {

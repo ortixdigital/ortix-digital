@@ -10,7 +10,7 @@ import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/
 import { pageMetadata } from "@/lib/seo";
 import "./contact.css";
 
-const description = "Request a free digital marketing consultation in Bangalore. Share your business goals, ask about services, or find Ortix Digital’s contact details and hours.";
+const description = "Request a free digital marketing consultation in Bangalore. Share your goals with Ortix Digital, ask about services or check our office hours.";
 export const metadata = pageMetadata("Contact ORTIX DIGITAL | Free Marketing Consultation", description, "/contact/");
 
 const nextSteps = [

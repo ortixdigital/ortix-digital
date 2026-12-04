@@ -96,10 +96,10 @@ export default function Header({ brand }: { brand: ReactNode }) {
                 </div>
                 <div className="service-menu" id="service-navigation" hidden={!servicesOpen}>
                   <div className="service-menu-groups">
-                    {serviceGroups.map(({ title, entries }) => (
+                    {serviceGroups.map(({ title, entries }, index) => (
                       <div className="service-menu-group" key={title}>
-                        <h2>{title}</h2>
-                        <ul>
+                        <p className="service-menu-group-label" id={`service-menu-group-${index}`}>{title}</p>
+                        <ul aria-labelledby={`service-menu-group-${index}`}>
                           {entries.map(({ id, name }) => {
                             const path = servicePath(id);
                             return <li key={id}>

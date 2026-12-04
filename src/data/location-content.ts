@@ -1,18 +1,21 @@
-import type { AreaChecklist, AreaIndustry } from "./locations";
+import type { AreaChecklist } from "./locations";
 
 export const locationContent = {
   yelahanka: {
     title: "Digital Marketing Agency in Yelahanka, Bangalore",
-    painHeading: "Can nearby customers find and visit your business?",
+    painHeading: "Where are you losing enquiries in Yelahanka?",
     painPoints: [
-      ["Your hours differ across Google and your website", "If customers arrive after closing or call an old number, check the details they see before they leave home."],
-      ["People can’t find the entrance", "Make the address, map pin and any verified entrance instructions easy to find on mobile."],
-      ["You get calls for services you don’t provide", "Give each main service a clear description and check which search terms bring the calls."],
+      ["People search for your services and find competitors first", "Check whether your website has a clear page for each priority service. Review how those pages appear in Google Search and how your business shows up on Maps."],
+      ["You pay for clicks that rarely turn into bookings", "Look at the search terms that trigger your ads, where enquiries come from, and how many match the work your team can take."],
+      ["Customers have to chase you for the next step", "Give mobile visitors a clear way to call, send a WhatsApp message or request a quote. Check who receives the enquiry and how it gets followed up."],
     ],
     industries: [
-      ["Clinics", "Show the services available and how to confirm an appointment before visiting.", "dentist in Yelahanka New Town"],
-      ["Salons", "Make service choices and booking availability clear before someone calls.", "salon in Yelahanka"],
-      ["Home services", "Make it easy to describe the repair and check whether a technician can visit.", "AC repair in Yelahanka"],
+      ["Clinics", "Build mobile treatment pages with a clear appointment request, so patients can understand what’s available and contact reception before they visit."],
+      ["Salons", "Use Instagram content and Meta Ads to showcase treatments or available slots, then give interested customers a direct way to book on WhatsApp."],
+      ["Home services", "Use WhatsApp automation to collect the issue, PIN code and preferred time, then route the request to someone who can confirm coverage."],
+      ["Real estate and apartment projects", "Pair Google Ads with a project landing page, then use a CRM to track enquiries from the first call to a confirmed site visit."],
+      ["Tutoring and training centres", "Build course pages with class timings and entry requirements. Use email marketing to follow up with families who ask for admissions or trial-class updates."],
+      ["Cafés and restaurants", "Use social media to promote specials and events. Give customers who opt in to WhatsApp marketing a direct way to reserve a table or enquire about takeaway."],
     ],
   },
   whitefield: {
@@ -24,9 +27,12 @@ export const locationContent = {
       ["Reports show leads without showing quote quality", "Record commercial and residential leads separately and compare how many become quotes."],
     ],
     industries: [
-      ["Commercial cleaning", "Ask for the premises size and whether work needs to happen outside office hours.", "office cleaning in Whitefield"],
-      ["Home interiors", "Collect property type, handover stage and the rooms included in the project.", "home interiors in Whitefield"],
-      ["Dental practices", "Give treatment and appointment enquiries a direct path from the relevant service page.", "dental clinic in Whitefield"],
+      ["Commercial cleaning", "Run a separate Google Ads campaign for office contracts. Use a quote page that asks for floor area, cleaning frequency and access hours before arranging a survey."],
+      ["Home interiors", "Use Meta Ads to show the type of interiors you take on. Ask for the property’s handover stage and rooms in scope to route enquiries to a designer."],
+      ["Dental practices", "Create treatment pages that explain the first consultation. Let patients choose between a new appointment and a follow-up so reception can respond appropriately."],
+      ["Corporate IT providers", "Build a managed IT landing page that collects office locations and support needs, then assign enquiries to the account owner in your CRM."],
+      ["Corporate training providers", "Use email marketing to follow up with organisers who request a programme outline. Send the session format and what you need to prepare a quote."],
+      ["Movers and relocation firms", "Use WhatsApp automation to separate household moves from office relocations. Collect origin, destination and move date before a coordinator checks availability."],
     ],
   },
   indiranagar: {
@@ -38,9 +44,12 @@ export const locationContent = {
       ["A promotion sends everyone to your homepage", "Link to the offer or appointment page so mobile visitors can act while the details are fresh."],
     ],
     industries: [
-      ["Cafés", "Show current opening hours, the menu and whether tables can be reserved.", "café in Indiranagar"],
-      ["Salons", "Help visitors choose a treatment and request an available slot.", "salon in Indiranagar"],
-      ["Physiotherapy clinics", "Explain the first appointment and give patients a way to contact reception.", "physiotherapy clinic in Indiranagar"],
+      ["Cafés and restaurants", "Build a mobile menu and reservation page. Link Instagram specials directly to it and state which days the offer is available."],
+      ["Salons and spas", "Use social media to show treatments and tell customers which services need advance booking. Send confirmation and rescheduling details over WhatsApp."],
+      ["Physiotherapy clinics", "Build pages for the treatments the clinic provides. Explain what to bring to a first visit and offer a direct booking path from each treatment page."],
+      ["Boutique retailers", "Use Meta Ads to promote a collection launch. Give shoppers a page with the store location, offer dates and an easy way to check availability before visiting."],
+      ["Wellness studios", "Give prospective members a current class timetable and a trial-session page. Use email to send preparation details to people who register."],
+      ["Workshop and event hosts", "Show the schedule, ticket availability and arrival details on one event page. Track completed registrations to see which promotions bring attendees."],
     ],
   },
   "hsr-layout": {
@@ -52,9 +61,12 @@ export const locationContent = {
       ["Requests outside your route use up call time", "Mark those requests separately and use that information when refining paid targeting."],
     ],
     industries: [
-      ["Home cleaning", "Collect the sector, property size and the work needed before offering a price.", "home cleaning in HSR Layout"],
-      ["Appliance repair", "Combine the coverage question with the appliance model and repair issue.", "AC service in HSR Layout"],
-      ["Dental practices", "Show where the clinic is in relation to the sector named in the search.", "dentist in HSR Layout Sector 2"],
+      ["Home cleaning", "Use a Meta Ads lead form to collect the sector, property size and cleaning scope before your coordinator works out the price."],
+      ["Appliance repair", "Use WhatsApp automation to ask for the model, fault and PIN code before referring a suitable request to the technician."],
+      ["Dental practices", "Give patients a mobile treatment page with the practice address and its sector, plus a way to ask reception about an appointment."],
+      ["Meal subscriptions", "Show delivery sectors and cut-off times on the landing page. Use email to send menus and renewal reminders to customers who opt in."],
+      ["Pet grooming", "Explain which sectors can book mobile grooming and which services require a salon visit. Link each offer to the appropriate booking option."],
+      ["After-school programmes", "Use social media to introduce the programme and send parents to a page with session times, pickup rules and an enquiry form."],
     ],
   },
   "electronic-city": {
@@ -66,9 +78,12 @@ export const locationContent = {
       ["You can’t tell which phase produced booked work", "Record the phase on eligible enquiries and compare booked jobs before widening the campaign."],
     ],
     industries: [
-      ["Appliance repair", "State which appliances can be serviced and let visitors ask for a Phase 1 appointment.", "appliance repair in Electronic City Phase 1"],
-      ["Dental practices", "Give patients the clinic address and a direct booking option for the Phase 2 location.", "dentist in Electronic City Phase 2"],
-      ["Office cleaning", "Ask for building location and cleaning hours before arranging a survey.", "office cleaning in Electronic City"],
+      ["Appliance repair", "Use Google Ads to send repair enquiries to a page showing which appliances your crew handles and the appointment windows available by phase."],
+      ["Dental practices", "Create a local SEO page for the clinic's actual location, with a clear appointment route for patients travelling from work or home."],
+      ["Office cleaning", "Use a commercial quote form to record the building, phase and permitted working hours, then send the survey request to the assigned supervisor."],
+      ["Employee shuttle providers", "Build a route enquiry page that captures pickup points, shift timings and passenger count before someone prepares a quote."],
+      ["Industrial equipment suppliers", "Send search ads to the relevant product specification page. Track equipment, delivery phase and quote status in a CRM."],
+      ["Daycare centres", "Use social media to explain admissions and visiting hours, then use WhatsApp to confirm which centre and time a family wants to tour."],
     ],
   },
   koramangala: {
@@ -80,9 +95,12 @@ export const locationContent = {
       ["Pickup questions keep reaching the central inbox", "Send the customer’s branch choice and collection details to the team handling the order."],
     ],
     industries: [
-      ["Salons", "Attach the block and branch to the treatment and stylist booking.", "salon in Koramangala 5th Block"],
-      ["Event venues", "Show capacity, available dates and who handles visits for the specific venue.", "event space in Koramangala"],
-      ["Fitness studios", "Make class times and trial bookings specific to the studio the visitor selected.", "fitness studio in Koramangala"],
+      ["Salons", "Connect stylist availability to the chosen branch so a treatment booked through the website reaches the correct reception team."],
+      ["Event venues", "Run venue-specific Meta Ads and show capacity, available dates and the contact responsible for viewings at that venue."],
+      ["Fitness studios", "Publish a timetable for each studio and include the selected location in trial-session emails."],
+      ["Bakeries and takeaway counters", "Use WhatsApp automation to capture the pickup branch, order and collection time before the outlet confirms availability."],
+      ["Specialty retailers", "Build branch pages for local SEO with the categories each shop carries. Route stock enquiries to the shop that can verify availability."],
+      ["Multi-location training centres", "Let learners choose a centre and batch on the course page. Use a CRM to send the enquiry to the corresponding admissions team."],
     ],
   },
   "manyata-tech-park": {
@@ -94,14 +112,17 @@ export const locationContent = {
       ["Gate instructions get lost before the visit", "Keep access notes and the next action with the enquiry so the person attending can see them."],
     ],
     industries: [
-      ["Corporate catering", "Ask for the date, headcount, delivery point and whether the organiser needs setup.", "corporate catering near Manyata Tech Park"],
-      ["Office IT support", "Collect the problem, urgency and onsite contact so a technician can assess the request.", "office IT support near Manyata Tech Park"],
-      ["Meeting venues", "Show room capacity and equipment, then ask for the session time and group size.", "meeting rooms near Manyata Tech Park"],
+      ["Corporate catering", "Create a workplace catering page that asks for headcount, dietary needs and the building delivery point before the organiser requests a proposal."],
+      ["Office IT support", "Use Google Ads for specific support services. Route urgent requests with the onsite contact and access window to the technician or service desk."],
+      ["Meeting venues", "Show room capacity and equipment on a mobile booking page. Give organisers a way to request an invoice or confirm equipment before paying."],
+      ["Facilities maintenance", "Use a CRM to keep job scope, gate clearance and the site approver with the survey request so the crew has the right details on arrival."],
+      ["Corporate gifting suppliers", "Use opt-in email follow-up to send a catalogue and collect quantities, branding requirements and the employer’s delivery deadline."],
+      ["Workplace wellness providers", "Build a corporate programme page for HR teams, with session formats and a proposal form that captures group size and the onsite coordinator."],
     ],
   },
 } as const satisfies Record<string, {
   title: string;
   painHeading: string;
   painPoints: readonly AreaChecklist[];
-  industries: readonly AreaIndustry[];
+  industries: readonly AreaChecklist[];
 }>;

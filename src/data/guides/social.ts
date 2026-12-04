@@ -2,7 +2,7 @@ import type { ServiceGuide } from "../service-guides";
 
 export const socialGuides = {
   "meta-ads": {
-    description: "Meta Ads management in Bangalore. Test Facebook and Instagram creative, compare lead forms and landing pages, and measure which enquiries lead to follow-up.",
+    description: "Meta Ads management in Bangalore. Test Facebook and Instagram ads, compare lead forms with landing pages and see which enquiries lead to follow-up.",
     sections: [
       { title: "When Facebook and Instagram ads fit", copy: "Meta Ads can help when prospects need to see what you offer before they decide to enquire. A short demonstration, an approved project image or an answer to a buying question can give them that context. Start with an offer you can explain clearly in a feed and a way for your team to respond." },
       { title: "What Meta Ads management includes", copy: "We define what the test should tell you before choosing creative, placements and the enquiry path. The scope records who supplies assets and approves the campaign.", topics: [
@@ -24,7 +24,7 @@ export const socialGuides = {
     related: ["social-media-marketing", "google-ads", "website-development"],
   },
   "social-media-marketing": {
-    description: "Social media marketing in Bangalore with Ortix Digital. Plan your channels, build a content calendar, guide creative production and review what earns responses.",
+    description: "Social media marketing in Bangalore. Plan your channels, build a content calendar, brief your creative team and review what earns customer responses.",
     sections: [
       { title: "Make your social channels useful to customers", copy: "Social media is often where people check what a business does after hearing about it elsewhere. A clear profile and useful posts can explain the types of work you take on, answer common concerns and show customers where to learn more. A good plan starts with the audience and its questions. Publishing more often is only valuable if you have information worth sharing and the time to review it properly." },
       { title: "What social media marketing includes", copy: "We review what you already publish, how visitors find your contact information and where your customers spend time. Those findings shape the choice of channels, topics and formats.", topics: [

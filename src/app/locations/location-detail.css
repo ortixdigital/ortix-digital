@@ -3,53 +3,8 @@
   background: linear-gradient(125deg, #74001c, #420011);
 }
 
-.location-detail-page .inner-hero-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(26px, 6vw, 76px);
-}
-
 .location-detail-page .inner-hero .copy,
 .location-detail-office .copy { color: #f5dfe5; }
-
-.location-detail-hero-art {
-  width: min(100%, 360px);
-  color: #f5dfe5;
-  justify-self: center;
-}
-
-.location-detail-hero-art svg,
-.location-detail-checklist svg,
-.location-detail-service-link svg { color: inherit; }
-
-.location-detail-art-search,
-.location-detail-art-listing {
-  display: flex;
-  align-items: center;
-  border: 2px solid currentColor;
-}
-
-.location-detail-art-search {
-  justify-content: flex-end;
-  margin: 0 12% 20px 0;
-  padding: 10px 18px;
-  border-radius: 999px;
-}
-
-.location-detail-art-listing {
-  position: relative;
-  gap: 18px;
-  min-height: 114px;
-  margin-right: 10%;
-  padding: 18px 22px;
-  border-radius: 18px;
-}
-
-.location-detail-art-lines { display: grid; width: 34%; gap: 10px; }
-.location-detail-art-lines span { height: 3px; border-radius: 2px; background: currentColor; }
-.location-detail-art-lines span:last-child { width: 65%; }
-.location-detail-art-pin { position: absolute; top: 10px; right: -44px; background: #580016; border-radius: 30px; }
 
 .location-detail-section { padding-block: clamp(40px, 6vw, 76px); }
 .location-detail-checklist,
@@ -60,16 +15,16 @@
 .location-detail-checklist svg { color: var(--burgundy); margin-bottom: 14px; }
 .location-detail-checklist .copy { margin-top: 8px; }
 
-.location-detail-services { background: #fcf1f3; }
+.location-detail-services { background: white; }
 .location-detail-services h2 { color: var(--burgundy); }
 .location-detail-services h3 { margin-block: 28px 14px; }
 .location-detail-featured { display: grid; gap: 12px; margin-top: 24px; }
 .location-detail-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.location-detail-search-section { background: #fcf1f3; }
-.location-detail-search-section h2 { color: var(--burgundy); }
+.location-detail-industries-section { background: #fcf1f3; }
+.location-detail-industries-section h2 { color: var(--burgundy); }
 .location-detail-industries {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 24px;
 }
@@ -80,19 +35,6 @@
   background: white;
 }
 .location-detail-industries .copy { margin-top: 8px; }
-.location-detail-search-example {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 8px 12px;
-  border-radius: 6px;
-  background: #fcf1f3;
-  color: var(--burgundy);
-  font-size: 0.875rem;
-}
-.location-detail-search-example svg { flex: none; margin-top: 2px; }
-.location-detail-search-example strong { display: block; }
 .location-detail-more-services { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 
 .location-detail-service-link {
@@ -116,6 +58,30 @@
 .location-detail-office .copy { margin-top: 10px; }
 .location-detail-office .location-detail-contact-link { color: white; border-color: white; background: transparent; }
 
+.location-detail-page .inner-hero {
+  padding-block: clamp(38px, 6vw, 84px);
+}
+
+.location-detail-page .inner-hero .location-detail-primary {
+  background: white;
+  border-color: white;
+  color: var(--burgundy);
+}
+
+.location-detail-page .inner-hero .location-detail-primary:hover { background: #f8e8ed; }
+
+.location-detail-office-hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #f5dfe5;
+  text-decoration: underline;
+}
+
+.location-detail-page .location-detail-featured .location-detail-service-link { background: #fff6f8; }
+.location-detail-page .location-detail-featured .copy { margin-top: 6px; }
+
 @media (max-width: 1000px) {
   .location-detail-more-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -123,9 +89,8 @@
 @media (max-width: 767px) {
   .location-detail-featured-grid,
   .location-detail-industries,
-  .location-detail-page .inner-hero-split,
   .location-detail-checklist { grid-template-columns: minmax(0, 1fr); }
-  .location-detail-hero-art { display: none; }
+
   .location-detail-checklist li { padding-inline-end: 0; }
   .location-detail-checklist li + li { padding: 18px 0 0; border-inline-start: 0; border-top: 1px solid #ead6dd; }
 }

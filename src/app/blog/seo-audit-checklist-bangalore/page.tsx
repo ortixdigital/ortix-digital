@@ -16,7 +16,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import "./article.css";
 
 const { path, title, description, cover, authorId, lastUpdated, relatedServices } = seoAuditPost;
-const page = pageMetadata(`${title} | ORTIX DIGITAL`, description, path);
+const page = pageMetadata("SEO Audit Checklist for Bangalore Firms | Ortix Digital", description, path);
 const coverUrl = siteUrl(cover);
 export const metadata = {
   ...page,

@@ -9,7 +9,7 @@ export function AuditDialog({ ref, onClose }: { ref: RefObject<HTMLDialogElement
   return <dialog ref={ref} className="audit-dialog" aria-labelledby="audit-dialog-title" aria-describedby="audit-dialog-description" onClose={onClose}>
     <div className="audit-dialog-content">
       <div className="audit-dialog-heading">
-        <h2 id="audit-dialog-title">Get a Free Marketing Audit</h2>
+        <p id="audit-dialog-title">Get a Free Marketing Audit</p>
         <button type="button" onClick={() => ref.current?.close()} aria-label="Close audit popup">
           <X size={22} aria-hidden="true" />
         </button>

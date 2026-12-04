@@ -47,13 +47,16 @@
 
 .service-menu-group { min-width: 0; }
 
-.service-menu-group h2 {
+.service-menu-group-label {
   margin-bottom: 6px;
   padding: 9px 12px;
   border-radius: 8px;
   background: #f8e8ed;
   color: var(--burgundy);
   font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
   letter-spacing: 0;
 }
 

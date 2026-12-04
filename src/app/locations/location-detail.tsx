@@ -1,12 +1,12 @@
 ﻿import Link from "next/link";
-import { ArrowRight, CalendarDays, MapPin, MousePointer2, Search, Store } from "lucide-react";
+import { ArrowRight, CalendarDays, MousePointer2, Store } from "lucide-react";
 import { InnerHero } from "@/components/layout/inner-page";
 import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppLink } from "@/components/layout/whatsapp-link";
-import { locationPath, locationsPath, type AreaChecklist, type AreaIndustry, type AreaService } from "@/data/locations";
+import { locationPath, locationsPath, type AreaChecklist, type AreaService } from "@/data/locations";
 import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { locationFaqs } from "@/data/location-faqs";
-import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
+import { businessOpeningHours, officeAddress } from "@/lib/business";
 import { siteConfig } from "@/lib/siteConfig";
 import { faqSchema } from "@/lib/schema";
 import "./location-detail.css";
@@ -19,7 +19,7 @@ type Props = {
   checklist: readonly AreaChecklist[];
   featured: readonly AreaService[];
   office?: boolean;
-  content: { painHeading?: string; painPoints: readonly AreaChecklist[]; industries: readonly AreaIndustry[]; auditSteps?: readonly AreaChecklist[] };
+  content: { painHeading?: string; painPoints: readonly AreaChecklist[]; industries: readonly AreaChecklist[]; auditSteps?: readonly AreaChecklist[] };
 };
 
 const checklistIcons = [Store, CalendarDays, MousePointer2];
@@ -38,21 +38,14 @@ export function LocationDetail({ area, title, description, heading, checklist, f
       description={description}
       parents={[{ label: "Locations", href: locationsPath }]}
       current={{ label: name, href: locationPath(slug) }}
-      visual={<div className="location-detail-hero-art" aria-hidden="true">
-        <div className="location-detail-art-search"><Search size={30} /></div>
-        <div className="location-detail-art-listing">
-          <Store size={56} />
-          <div className="location-detail-art-lines"><span /><span /><span /></div>
-          <MapPin className="location-detail-art-pin" size={88} />
-        </div>
-      </div>}
     >
       <div className="actions">
-        <Link className="button outline" data-cta="audit" href={auditContactPath}>Get a Free Marketing Audit</Link>
+        <Link className="button location-detail-primary" data-cta="audit" href={auditContactPath}>Get a Free Marketing Audit</Link>
         <WhatsAppLink className="button outline gap-2" message={message} />
       </div>
       <p className="copy mt-4">We’ll review your website, Google visibility and enquiry flow, then suggest where to start.</p>
-      <p className="copy mt-2">{office ? "Visit by appointment in Yelahanka New Town" : `Based in Yelahanka New Town · Serving ${name}`}</p>
+      {office ? <Link className="location-detail-office-hero-link" href="#yelahanka-contact">Yelahanka New Town office details <ArrowRight size={16} aria-hidden="true" /></Link> :
+        <p className="copy mt-2">Based in Yelahanka New Town · Serving {name}</p>}
     </InnerHero>
 
     <section className="section location-detail-section" aria-labelledby="location-detail-problems-title">
@@ -71,16 +64,12 @@ export function LocationDetail({ area, title, description, heading, checklist, f
       </div>
     </section>
 
-    <section className="section location-detail-section location-detail-search-section" aria-labelledby="location-detail-checklist-title">
+    <section className="section location-detail-section location-detail-industries-section" aria-labelledby="location-detail-checklist-title">
       <div className="shell">
-        <h2 id="location-detail-checklist-title">How customers search {slug === "manyata-tech-park" ? "near" : "in"} {name}</h2>
+        <h2 id="location-detail-checklist-title">Marketing ideas for businesses {slug === "manyata-tech-park" ? "near" : "in"} {name}</h2>
         <ul className="location-detail-industries">
-          {content.industries.map(([title, copy, exampleSearch]) => <li key={title}>
+          {content.industries.map(([title, copy]) => <li key={title}>
             <h3>{title}</h3>
-            {exampleSearch && <p className="location-detail-search-example">
-              <Search size={17} aria-hidden="true" />
-              <span>Example search <strong>“{exampleSearch}”</strong></span>
-            </p>}
             <p className="copy">{copy}</p>
           </li>)}
         </ul>
@@ -142,12 +131,11 @@ export function LocationDetail({ area, title, description, heading, checklist, f
       <div className="shell location-detail-office dark">
         <h2 id="location-detail-office-title">{office ? "Ortix Digital in Yelahanka New Town" : `Discuss your ${name} enquiries`}</h2>
         {!office && <p className="copy">We serve {name} from our office in Yelahanka New Town.</p>}
-        {officeAddress && <address className="copy not-italic">{officeAddress}</address>}
-        {businessOpeningHours && <p className="copy">{businessOpeningHours.label}</p>}
+        {office && officeAddress && <address className="copy not-italic">{officeAddress}</address>}
+        {office && businessOpeningHours && <p className="copy">{businessOpeningHours.label}</p>}
         <div className="actions">
           <Link className="button outline" data-cta="audit" href={auditContactPath}>Get a Free Marketing Audit</Link>
           <WhatsAppLink className="button location-detail-contact-link gap-2" message={message} />
-          {office && officeDirectionsUrl && <a className="underline" href={officeDirectionsUrl}>Get Directions</a>}
         </div>
       </div>
     </section>
