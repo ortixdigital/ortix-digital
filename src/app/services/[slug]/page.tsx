@@ -5,18 +5,18 @@ import { servicePath, serviceUrlSlugs } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { services, type CoreServiceSlug } from "@/data/services";
 import { serviceGuides, type ServiceSlug } from "@/data/service-guides";
 import { servicesSection } from "@/data/navigation";
 import { InnerHero } from "@/components/layout/inner-page";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedServices } from "@/components/related-services";
+import { ServiceFaqAndEnquiry, enquiryId, enquiryTitle } from "./service-faq-and-enquiry";
 import { pageMetadata } from "@/lib/seo";
 import { SeoSections } from "./seo-sections";
 import { GoogleAdsSections } from "./google-ads-sections";
 import { GuidedServiceSections } from "./guided-service-sections";
-import { ServiceReport } from "./service-report";
 import { ResultsSnapshot } from "./results-snapshot";
 import "./service-design.css";
 
@@ -25,37 +25,30 @@ type Props = { params: Promise<{ slug: string }> };
 const designs: Record<CoreServiceSlug, {
   description: string;
   eyebrow: string;
-  cta: string;
 }> = {
   seo: {
     description: "We help businesses in Bengaluru make priority pages easier to find through technical SEO, clearer service content, and local search improvements.",
     eyebrow: "Organic Search & Local Visibility",
-    cta: "Discuss Your SEO Goals",
   },
   "google-ads": {
     description: "Reach people already searching for your services. Plan focused Search campaigns, track completed enquiries, and use lead feedback to improve the next test.",
     eyebrow: "Paid Search & Enquiry Tracking",
-    cta: "Discuss Your Google Ads Goals",
   },
   "meta-ads": {
     description: "Reach the right people on Facebook and Instagram. Test creative, choose a clear enquiry path, and use lead feedback to improve campaigns.",
     eyebrow: "Facebook & Instagram Advertising",
-    cta: "Discuss Your Meta Ads Goals",
   },
   "social-media-marketing": {
     description: "Give people a reason to follow your business. Plan useful posts, create a manageable publishing calendar, and learn from how people respond.",
     eyebrow: "Social Strategy & Content Planning",
-    cta: "Plan Your Social Media Content",
   },
   "website-development": {
     description: "Build a responsive, search-friendly website that explains your services and makes it easy for customers to enquire.",
     eyebrow: "Responsive Websites & Enquiry Flows",
-    cta: "Discuss Your Website Project",
   },
   "branding-design": {
     description: "Make your business recognisable across websites, social posts and ads with a visual identity and assets your team can use.",
     eyebrow: "Visual Identity & Digital Creative",
-    cta: "Discuss Your Branding Project",
   },
 };
 
@@ -88,7 +81,8 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = service;
   const guide = serviceGuides[slug];
   const matchingArticles = blogPosts.filter(post => post.service === slug || post.relatedServices.some(id => id === slug));
-  const articles = matchingArticles.length ? matchingArticles : [seoAuditPost];
+  const relatedArticles = blogPosts.filter(post => guide.related.some(id => id === post.service));
+  const articles = (matchingArticles.length ? matchingArticles : relatedArticles.length ? relatedArticles : [seoAuditPost]).slice(0, 3);
   const core = hasCoreDesign(slug);
   const design = core ? designs[slug] : undefined;
 
@@ -112,15 +106,14 @@ export default async function ServicePage({ params }: Props) {
       }
     >
       <div className="actions">
-        <Link className="button" data-cta="consultation" href="/contact/">{design?.cta ?? "Discuss Your Project"}</Link>
-        <a className="button outline" href={`#${service.slug}-deliverables`}>See What’s Included</a>
+        <Link className="button" data-cta="consultation" href={`#${enquiryId(slug)}`}>{enquiryTitle[slug]}</Link>
+        <a className="button outline" href={`#${service.slug}-deliverables`}>{slug === "website-development" ? "Explore Website Services" : slug === "branding-design" ? "Explore Branding Services" : "See What’s Included"}</a>
       </div>
       <p className="service-consultation-note">During the free consultation, we’ll discuss your goals, what you’ve tried, and the next step that fits your budget.</p>
     </InnerHero>
     {core ? <>
-      <ServiceReport slug={slug} serviceName={slug === "seo" ? "SEO" : service.title} />
       {slug === "seo" ? <SeoSections /> : slug === "google-ads" ? <GoogleAdsSections /> : (
-        <GuidedServiceSections slug={slug} title={service.title} />
+        <GuidedServiceSections slug={slug} />
       )}
     </> : (
       <>
@@ -136,27 +129,24 @@ export default async function ServicePage({ params }: Props) {
             </div>)}
           </div>
         </section>
-        <section className="section">
-          <div className="shell service-split">
-            <h2>{service.title} FAQs</h2>
-            <div className="faq-list">
-              {guide.faq.map(([question, answer]) => <details key={question}>
-                <summary><h3>{question}<ChevronDown size={18} aria-hidden="true" /></h3></summary>
-                <p className="copy">{answer}</p>
-              </details>)}
-            </div>
-          </div>
-        </section>
       </>
     )}
+    <ServiceFaqAndEnquiry slug={slug} title={service.title} />
     <ResultsSnapshot service={slug} />
     <RelatedServices serviceIds={guide.related} />
-    <section className="section" aria-labelledby="service-guides-title">
+    <section className="section service-guide-showcase" aria-labelledby="service-guides-title">
       <div className="shell">
         <h2 id="service-guides-title">Related guides</h2>
-        <ul className="mt-4 space-y-3">
-          {articles.map(({ path, title }) => <li key={path}><Link className="underline" href={path}>{title}</Link></li>)}
-        </ul>
+        <div className="service-guide-grid">
+          {articles.map(({ path, title, description, cover, coverAlt, coverWidth, coverHeight }) => <article key={path} className="service-guide-card">
+            <Image src={cover} alt={coverAlt} width={coverWidth} height={coverHeight} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(33vw - 28px), 410px" />
+            <div className="service-guide-card-copy">
+              <h3><Link href={path}>{title}</Link></h3>
+              <p className="copy">{description}</p>
+              <span className="service-guide-action" aria-hidden="true">Read guide <ArrowRight size={17} /></span>
+            </div>
+          </article>)}
+        </div>
       </div>
     </section>
     <JsonLd data={serviceSchema(servicePath(slug), service.title, guide.description)} />

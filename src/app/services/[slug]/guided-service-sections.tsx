@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ChartNoAxesCombined, ChevronDown, ClipboardList, FileCheck, FileCode, LayoutTemplate, MapPin, MousePointer2, Palette, PencilLine, ScanSearch, Target } from "lucide-react";
+import { ChartNoAxesCombined, ClipboardList, FileCode, LayoutTemplate, MapPin, MousePointer2, Palette, PencilLine, ScanSearch, ShoppingCart, Target } from "lucide-react";
 import { serviceGuides } from "@/data/service-guides";
 import { preparation } from "@/data/guides/preparation";
 
 const content = {
   "meta-ads": {
-    icons: [Target, LayoutTemplate, MousePointer2],
+    icons: [Target, LayoutTemplate, MousePointer2, ClipboardList, ScanSearch, ChartNoAxesCombined],
     processTitle: "How We Run a Meta Ads Campaign",
     steps: [
       ["Define the offer", "Choose a priority service, the audience it suits and the action you want to measure."],
@@ -13,11 +13,10 @@ const content = {
       ["Launch and check delivery", "Review placements, the mobile enquiry flow and whether the platform records the intended action."],
       ["Refine with lead feedback", "Review who responded and which enquiries fit your service before changing creative or spend."],
     ],
-    cta: "Discuss Your Meta Ads Goals",
     resource: { href: "/blog/meta-ads-instant-forms-vs-landing-pages/", label: "Compare instant forms and landing pages" },
   },
   "social-media-marketing": {
-    icons: [ScanSearch, ClipboardList, PencilLine],
+    icons: [ScanSearch, ClipboardList, PencilLine, MousePointer2, LayoutTemplate, ChartNoAxesCombined],
     processTitle: "How We Plan and Publish Social Content",
     steps: [
       ["Review your channels", "Check where customers already interact with you and what they still need to know about your services."],
@@ -25,10 +24,9 @@ const content = {
       ["Create and approve", "Develop the agreed content and review accuracy, permissions and links before publishing."],
       ["Review the response", "Look at useful comments, saves and visits to decide what the next calendar should cover."],
     ],
-    cta: "Plan Your Social Media Content",
   },
   "website-development": {
-    icons: [FileCode, ScanSearch, FileCheck],
+    icons: [FileCode, ShoppingCart, PencilLine, LayoutTemplate, MousePointer2, ScanSearch],
     processTitle: "How We Build and Launch a Website",
     steps: [
       ["Map the site", "Agree on the services, pages and visitor actions the new site needs to support."],
@@ -36,11 +34,10 @@ const content = {
       ["Build and test", "Develop the agreed pages and check navigation, enquiry handling and search settings."],
       ["Launch and hand over", "Verify the live URLs and form delivery, and agree who will own updates after launch."],
     ],
-    cta: "Discuss Your Website Project",
     resource: { href: "/blog/website-design-brief-for-service-businesses/", label: "Read the website project brief guide" },
   },
   "branding-design": {
-    icons: [Palette, LayoutTemplate, PencilLine],
+    icons: [Palette, LayoutTemplate, ClipboardList, PencilLine, Target, ScanSearch],
     processTitle: "How We Develop a Visual Identity",
     steps: [
       ["Understand the brief", "Review current assets, who needs to recognise your business, and where the design will be used."],
@@ -48,18 +45,17 @@ const content = {
       ["Refine in context", "Test the agreed direction on relevant pages, ads or social posts before finalising."],
       ["Prepare the handoff", "Provide the agreed files, templates and guidance so your team can use the design consistently."],
     ],
-    cta: "Discuss Your Branding Project",
   },
 } as const;
 
 export type GuidedService = keyof typeof content;
 
-export function GuidedServiceSections({ slug, title }: { slug: GuidedService; title: string }) {
+export function GuidedServiceSections({ slug }: { slug: GuidedService }) {
   const guide = serviceGuides[slug];
   const [fit, included, review, example] = guide.sections;
   const prep = preparation[slug];
   const design = content[slug];
-  const { icons, processTitle, steps, cta } = design;
+  const { icons, processTitle, steps } = design;
 
   return <>
     <section className="section paper" id={`${slug}-deliverables`}>
@@ -104,17 +100,6 @@ export function GuidedServiceSections({ slug, title }: { slug: GuidedService; ti
         <h3>{heading}</h3><p className="copy">{copy}</p>
       </article>)}</div>
       {"resource" in design && <Link className="text-link mt-4" href={design.resource.href}>{design.resource.label}</Link>}
-    </div></section>
-    <section className="section paper" id={`${slug}-faq`}><div className="shell service-split">
-      <div><h2>{title} FAQs</h2><p className="copy mt-5">Questions to ask as you plan the work.</p></div>
-      <div className="faq-list">{guide.faq.map(([question, answer]) => <details key={question} name={`${slug}-faq`}>
-        <summary><h3>{question}<ChevronDown size={18} aria-hidden="true" /></h3></summary>
-        <p className="copy">{answer}</p>
-      </details>)}</div>
-    </div></section>
-    <section className="section cta dark service-consultation"><div className="shell cta-row">
-      <div><h2>{cta}</h2><p className="copy">Share your goals, current materials and where you need help. We can talk through a practical starting point.</p></div>
-      <Link className="button" data-cta="consultation" href="/contact/">Get Free Consultation</Link>
     </div></section>
   </>;
 }

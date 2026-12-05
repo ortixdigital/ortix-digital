@@ -3,7 +3,7 @@ import { reviewSchemas, type Testimonial } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MailCheck, PanelsTopLeft, Search } from "lucide-react";
-import { FeaturedClientWork } from "@/components/home/client-work";
+import { StartingPoint } from "@/components/home/starting-point";
 import { ServiceCards } from "@/components/home/service-cards";
 import { FAQ } from "@/components/home/faq";
 import { ContactSection } from "@/components/forms/contact-section";
@@ -122,7 +122,7 @@ export default function Home() {
       <h2 className="section-title">Digital Marketing <span>Services</span></h2>
       <ServiceCards variant="signal" />
     </div></section>
-    <FeaturedClientWork />
+    <StartingPoint />
     {verifiedTestimonials.length > 0 && <section className="section paper" id="testimonials" aria-labelledby="testimonials-title">
       <div className="shell">
         <h2 id="testimonials-title">Testimonials</h2>

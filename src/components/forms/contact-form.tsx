@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { trackLead } from "@/lib/analytics";
 import { services } from "@/data/services";
+import type { ServiceId } from "@/lib/siteConfig";
 
 const fields = [
   { name: "name", label: "Full Name", autoComplete: "name", required: true, maxLength: 100, minLength: 2 },
@@ -27,7 +28,8 @@ export function ContactForm({
   intent = "consultation",
   auditPopup = false,
   location = "contact_page",
-}: { intent?: EnquiryIntent; auditPopup?: boolean; location?: string } = {}) {
+  defaultService = "",
+}: { intent?: EnquiryIntent; auditPopup?: boolean; location?: string; defaultService?: ServiceId | "" } = {}) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
   const handoff = useRef<HTMLParagraphElement>(null);
@@ -94,7 +96,7 @@ export function ContactForm({
           <input {...props} {...control(name)} />{error(name)}
         </label>)}
         <label className="form-wide">Service Required<span className="select-wrap">
-          <select {...control("service")} required><option value="">Choose a service</option>{services.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}<option value="not-sure">Help me choose</option></select>
+          <select {...control("service")} defaultValue={defaultService} required><option value="">Choose a service</option>{services.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}<option value="not-sure">Help me choose</option></select>
           <ChevronDown size={16} aria-hidden="true" />
         </span>{error("service")}</label>
         {intent === "audit" && <label className="form-wide">Website URL{!auditPopup && " (optional)"}<input type="url" maxLength={300} placeholder="https://example.com" {...control("auditUrl")} />{error("auditUrl")}</label>}

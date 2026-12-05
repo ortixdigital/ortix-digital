@@ -5,10 +5,13 @@ export const designGuides = {
     description: "Get website development in Bangalore for service businesses. Build a mobile-friendly site with clear service pages and forms that make enquiries easy.",
     sections: [
       { title: "When to improve your website or rebuild it", copy: "Start with the task customers struggle to complete. A confusing enquiry form may need a focused update. A site that cannot support separate service pages or works poorly on phones may need more substantial changes. We check existing pages and URLs before deciding what belongs in the new scope." },
-      { title: "What website development includes", copy: "Agree the main pages, content owner and enquiry route before design. The scope identifies which layouts we will build and what the team will be able to maintain after handover.", topics: [
-        ["Page design and responsive development", "We map the visitor journey, design the agreed layouts and check that navigation, images and enquiry controls work across screen sizes. Reusable sections make routine updates easier."],
-        ["Search-ready structure and migration", "We review existing URLs and internal links, plan metadata and set canonical, robots and sitemap behaviour for the public domain. If a page needs to move, we map it to the closest relevant destination."],
-        ["Forms, accessibility and delivery tests", "We write clear labels and useful error messages, test keyboard navigation and check that test enquiries reach their intended destination. The handover explains who owns domain, hosting and content access."],
+      { title: "Website Design & Development Services We Provide", copy: "Launch a business website or online store, redesign an existing site, or build a landing page for a campaign.", topics: [
+        ["Business website design and development", "Design and build a mobile-friendly website with the pages customers need to understand your services and get in touch."],
+        ["E-commerce website development", "Build a mobile-friendly online store with product listings, a shopping cart, checkout and payment integration. Agree shipping options and test the purchase flow before launch."],
+        ["Website redesign and migration", "Update layouts, navigation and content while preserving useful pages and URLs. Plan redirects for moved pages and test enquiry delivery on the live site."],
+        ["Campaign landing pages", "Create a focused page for a Google Ads or Meta Ads campaign, with a clear offer and a direct route to call, message or enquire."],
+        ["Contact forms and WhatsApp integration", "Build enquiry forms with clear labels and useful error messages. Add WhatsApp where it fits and test how enquiries reach your team."],
+        ["On-page SEO foundations", "Set up descriptive metadata, headings, internal links and a sitemap so visitors and search engines can find the pages that matter."],
       ] },
       { title: "How we check launch readiness", copy: "Test the steps real visitors need to complete, such as finding a service on a phone and submitting an enquiry. Review production settings and redirects before switching domains or replacing the live site.", topics: [
         ["Performance and maintenance", "Check image sizes and layout movement before launch. Agree how updates will be requested, tested and published so the site remains useful when offers or contact details change."],
@@ -16,10 +19,12 @@ export const designGuides = {
       { title: "Illustrative website plan for a Bengaluru business", copy: "A repair provider might start with a homepage, detail pages for priority repairs and a form asking about the equipment and service area. Before launch, the team checks campaign links and confirms it can retrieve a test enquiry." },
     ],
     faq: [
-      ["Can you redesign our current site?", "Yes. We review navigation, content and existing URLs. Keep useful pages and plan redirects only for pages that genuinely need to move."],
-      ["How long does a website project take?", "It depends on page count, integrations, available content and approval time. The proposal sets out the work in stages so your team knows what it needs to review."],
-      ["Do we need to supply all copy and images?", "Bring the service information and brand assets you already have. We agree what can be reused, what needs writing or sourcing, and who signs off on it."],
-      ["What does an SEO-ready site include?", "It can include crawlable pages, descriptive metadata, internal links and a sitemap. Ongoing SEO work can then address search intent, competition and what customers need from each page."],
+      ["How much does website design and development cost in Bangalore?", "The cost depends on the number of pages, the content you have ready, and the features you need. A brochure website, online store and site migration each require a different scope."],
+      ["How long does it take to build a business website?", "The timeline depends on page count, integrations, content readiness and approval time. We agree on the stages for design, development, testing and launch before work begins."],
+      ["Can you redesign an existing website without losing its URLs?", "We review the current pages and keep useful URLs where possible. When a page needs to move, we plan a redirect and update the internal links that pointed to it."],
+      ["What is included in e-commerce website development?", "An online store can include product listings, a cart, checkout, payment integration and shipping options. We agree on the store requirements and test the purchase flow before launch."],
+      ["What does an SEO-friendly website include?", "We build pages search engines can crawl, use descriptive titles and headings, and set up internal links and a sitemap. Ongoing SEO can then focus on the searches and topics that matter to your customers."],
+      ["Do I need to provide content and images for website development?", "Share the brand assets, photos and service information you already have. We agree on what to reuse, what needs writing or sourcing, and who approves the content."],
     ],
     related: ["seo", "branding-design", "google-ads"],
   },
@@ -27,10 +32,13 @@ export const designGuides = {
     description: "Explore branding and design services in Bangalore. Build a visual identity with brand guidelines and reusable artwork for websites, social media and ads.",
     sections: [
       { title: "When branding and design support can help", copy: "People should recognise the same business when they move from an ad to a website or look up your social profile. A design project can help when those experiences feel disconnected, when a new offer needs a clearer visual direction, or when staff spend too much time starting routine graphics from scratch. We begin with how customers encounter the business today and which assets already do their job." },
-      { title: "What branding and design services include", copy: "The scope follows the channels and materials the business needs. A new identity may need more foundational work. An established business may benefit from making its current elements easier to use consistently.", topics: [
-        ["Brand Identity Design", "We review your offer, audience, existing assets and where the identity will appear. A visual direction can include a logo system, typography, colour palette or layout principles, depending on the brief. We show how those choices work in context. An identity should remain readable in a mobile header, social thumbnail and ad, not only on a large presentation board. When an existing logo is recognised, keeping it can be a useful starting point."],
-        ["Brand Guidelines for Digital Channels", "Practical guidelines show which assets to use and when. They might explain how a mark appears against a dark background, how to pair headings and body copy, and where a prominent colour belongs. A social announcement and a detailed web page need different layouts. Useful guidelines show what keeps the identity recognisable while leaving room to adapt the design to the material and audience."],
-        ["Ad Creative and Reusable Design Templates", "We discuss which formats your team creates repeatedly. A template can help with service announcements, educational carousels or ad variations. It needs room for realistic copy, images and platform crops. Editable files and export formats should suit the people using them. When assets support a campaign test, variants can share a visual structure while changing the message or image the campaign is evaluating."],
+      { title: "Branding & Design Services We Provide", copy: "Build a new visual identity or update the assets your team already uses across your website, social media and ads.", topics: [
+        ["Logo design and refinement", "Design a logo for a new brand or refine an existing one. Check that it stays readable in website headers, small profiles and different backgrounds."],
+        ["Visual identity design", "Define colours, typography and layout principles so customers recognise your business across digital channels."],
+        ["Brand guidelines", "Document how to use your logo, colours, type and imagery, with examples your team can follow."],
+        ["Social media design templates", "Create editable post, story and carousel layouts for the content your team publishes regularly."],
+        ["Digital ad creative", "Prepare artwork for campaign placements and design variations for testing different messages or visuals."],
+        ["Website graphics and banners", "Design website visuals sized for desktop and mobile, with clear text hierarchy and room for a call to action."],
       ] },
       { title: "How we review and hand over a design direction", copy: "We review a direction in examples close to the work it will support. That could mean placing a mobile web header, a social post and a sample ad side by side. We check whether the intended message is clear, whether contrast and type hold up at different sizes, and whether the business has the resources to use the system.", topics: [
         ["Design decisions and practical approval", "Feedback is easiest to act on when it refers to the brief. We ask what the design needs to communicate, which details support that goal and where the layout becomes difficult to use. Once the approach is agreed, we document the choices and provide the required files. The handover should explain which version to use, who needs editing access and which decisions have already been made."],
@@ -42,6 +50,8 @@ export const designGuides = {
       ["What comes in the design handoff?", "That depends on the agreed scope. It can include exports, usage guidance, example layouts and editable templates. Agree on the required formats and who will work with the files before finalising the deliverables."],
       ["How is brand design different from social media marketing?", "Brand design establishes a recognisable visual system and reusable assets. Social media marketing defines what to publish, for whom and on which channels. A content plan can use the design assets while following its own audience and publishing goals."],
       ["What should I bring to the first discussion?", "Share existing logos, your website, the channels where the work will appear and the materials your team makes regularly. Examples of challenges with current assets can help identify which improvements will have the most practical value."],
+      ["How much do branding and design services cost in Bangalore?", "Pricing depends on whether you need a new identity, a refresh or a defined set of design assets. We agree on the deliverables, review rounds and file formats before quoting."],
+      ["Can you design ad creative and social media templates for an existing brand?", "Yes. Share your brand guidelines and planned placements. We can make artwork for the agreed formats and provide reusable templates where they fit your workflow."],
     ],
     related: ["website-development", "social-media-marketing", "meta-ads"],
   },

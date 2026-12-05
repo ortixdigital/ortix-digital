@@ -1,5 +1,5 @@
-﻿import { ChartNoAxesCombined, Gauge, Search } from "lucide-react";
-import type { CoreServiceSlug } from "@/data/services";
+﻿import { ChartNoAxesCombined, Code2, Gauge, PanelsTopLeft, Search } from "lucide-react";
+import type { ServiceSlug } from "@/data/service-guides";
 import "./service-report.css";
 
 const analytics = ["Google Analytics 4", "Review traffic sources and configured enquiry events."] as const;
@@ -9,17 +9,10 @@ type Report = {
   title: string;
   tools: readonly (readonly [string, string])[];
   action: string;
-} & ({
   highlights: readonly string[];
-} | {
-  sample: {
-    period: string;
-    metrics: readonly (readonly [string, string])[];
-    chart: { title: string; values: readonly (readonly [string, number])[] };
-  };
-});
+};
 
-const reports: Record<CoreServiceSlug, Report> = {
+const reports: Record<ServiceSlug, Report> = {
   seo: {
     title: "Organic Search Overview",
     tools: [
@@ -57,53 +50,84 @@ const reports: Record<CoreServiceSlug, Report> = {
       ["Canva", "Prepare reusable creative layouts for the publishing calendar."],
       ["Google Sheets", "Track the content calendar, owners and approvals."],
     ],
-    sample: {
-      period: "Four-week reporting period",
-      metrics: [["Posts published", "12"], ["Accounts reached", "8,400"], ["Post interactions", "360"]],
-      chart: { title: "Interactions by content format", values: [["Reels", 150], ["Carousels", 110], ["Posts", 64], ["Stories", 36]] },
-    },
+    highlights: ["Posts published against the calendar", "Responses by topic and format", "Questions to answer in the next round"],
     action: "Review which topics earned useful comments and saves, then plan the next set of posts.",
   },
   "website-development": {
     title: "Website Launch Readiness",
     tools: [
-      pageSpeed,
-      ["Lighthouse", "Review accessibility and page-performance diagnostics."],
-      ["Playwright", "Test navigation and enquiry flows in a browser."],
+      ["WordPress websites", "Edit pages and publish content through a dashboard. A good fit when your team updates the site regularly."],
+      ["Custom Next.js websites", "Build custom layouts and interactive features with Next.js, React, TypeScript and Tailwind CSS."],
     ],
     highlights: ["Mobile and keyboard navigation checks", "Test enquiry delivery and ownership", "Public URLs, redirects and launch settings"],
     action: "Resolve the open issues and run the enquiry and navigation checks again before launch.",
   },
   "branding-design": {
-    title: "Brand Kit Delivery Overview",
+    title: "Brand Asset Handover Checks",
     tools: [
       ["Figma", "Present design directions and collect review feedback."],
       ["Adobe Illustrator", "Prepare scalable logo and vector artwork."],
       ["Canva", "Package editable layouts for recurring social content."],
     ],
-    sample: {
-      period: "Brand asset handover",
-      metrics: [["Assets in scope", "12"], ["Approved assets", "10"], ["In review", "2"]],
-      chart: { title: "Approved assets by type", values: [["Logo files", 3], ["Brand guide", 1], ["Templates", 4], ["Ad assets", 2]] },
-    },
-    action: "Confirm the two items in review and list the formats needed for final handover.",
+    highlights: ["Logo versions checked at common sizes", "Colours and typography documented", "Export formats and template access agreed"],
+    action: "Confirm the approved artwork, file formats and who will edit the templates before handover.",
+  },
+  "email-marketing": {
+    title: "Email Send Checks",
+    tools: [
+      ["Email campaign platform", "Build, preview and send campaigns using the platform agreed for your list and workflows."],
+      ["Signup forms and subscriber lists", "Check how contacts join, how segments are built and where opt-outs are recorded."],
+      ["Campaign reporting", "Review clicks, replies, bounces and unsubscribes after each send."],
+    ],
+    highlights: ["Sender details and subscriber segment checked", "Mobile layout, links and unsubscribe option tested", "Automation triggers and reporting verified"],
+    action: "Approve a test email before sending to the subscriber list.",
+  },
+  "whatsapp-marketing": {
+    title: "Campaign Readiness Checks",
+    tools: [
+      ["WhatsApp Business tools", "Use the agreed setup to prepare templates and send updates to opted-in customers."],
+      ["Subscriber and opt-out records", "Keep track of who agreed to receive updates and who has asked to stop."],
+      ["Reply and redemption tracking", "Record campaign responses and any orders or redemptions you can attribute."],
+    ],
+    highlights: ["Audience consent checked", "Offer and reply instructions reviewed", "Opt-out and follow-up owners identified"],
+    action: "Test the message and reply flow with your team before scheduling the campaign.",
+  },
+  "whatsapp-automation": {
+    title: "Workflow Test Checklist",
+    tools: [
+      ["WhatsApp Business integration", "Check which incoming messages, replies and handoffs the agreed setup supports."],
+      ["Workflow rules", "Set routing rules, working hours and fallback steps for messages the workflow cannot handle."],
+      ["CRM or booking integration", "Map which details should pass to your existing tools where the connection supports them."],
+    ],
+    highlights: ["Typical and unexpected replies tested", "Human handoff works", "Failed integrations have a fallback"],
+    action: "Ask the staff who handle messages to test the workflow before launch.",
+  },
+  "custom-crm": {
+    title: "CRM Rollout Checks",
+    tools: [
+      ["Workflow and field mapping", "Document the stages, owners and fields required to move a lead forward."],
+      ["Integration and import testing", "Test form connections, field mapping and sample imports before moving live data."],
+      ["Reporting and access controls", "Check which roles can view or change records and whether reports answer the team’s questions."],
+    ],
+    highlights: ["Lead assignment and follow-up tested", "Permissions checked by role", "Imported records reviewed before rollout"],
+    action: "Run a pilot with the team that will use the CRM daily.",
   },
 };
 
-export function ServiceReport({ slug, serviceName }: { slug: CoreServiceSlug; serviceName: string }) {
+export function ServiceReport({ slug, serviceName }: { slug: ServiceSlug; serviceName: string }) {
   const report = reports[slug];
   const { title, tools, action } = report;
   const sectionId = slug + "-report";
   const titleId = sectionId + "-title";
-  const sample = "sample" in report ? report.sample : undefined;
-  const maxValue = sample ? Math.max(...sample.chart.values.map(([, value]) => value)) : 1;
-  const toolIcons = [Search, ChartNoAxesCombined, Gauge];
+  const website = slug === "website-development";
+  const branding = slug === "branding-design";
+  const toolIcons = website ? [PanelsTopLeft, Code2] : [Search, ChartNoAxesCombined, Gauge];
 
   return <section className="section service-report-section" id={sectionId} aria-labelledby={titleId}>
     <div className="shell">
       <div className="service-heading">
-        <h2 id={titleId}>{serviceName} Tools &amp; Reporting</h2>
-        <p className="copy">Explore the tools relevant to this service and see what a report can cover.</p>
+        <h2 id={titleId}>{website ? "Website Development Tools & Launch Checks" : branding ? "Branding Tools & Handover Checks" : serviceName + " Tools & Reporting"}</h2>
+        <p className="copy">{website ? "Choose a website platform based on what you need to build and who will manage it. See what we check before launch." : branding ? "See what we use to develop and review artwork, and what we check before handing the files over." : "Explore the tools relevant to this service and see what a report can cover."}</p>
       </div>
 
       <div className="service-report-layout">
@@ -119,27 +143,11 @@ export function ServiceReport({ slug, serviceName }: { slug: CoreServiceSlug; se
 
         <figure className="service-dashboard">
           <figcaption className="service-dashboard-title">
-            <div><h3>{title}</h3>{sample && <p>{sample.period}</p>}</div>
-            {sample && <span>Illustrative sample data</span>}
+            <h3>{title}</h3>
           </figcaption>
-          {sample && <>
-            <dl className="service-dashboard-metrics">
-              {sample.metrics.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-            </dl>
-            <div className="service-dashboard-chart">
-              <h4>{sample.chart.title}</h4>
-              <ol className="service-dashboard-bars">
-                {sample.chart.values.map(([label, value]) => <li key={label}>
-                  <span>{value}</span>
-                  <span className="service-dashboard-bar" style={{ height: `${value / maxValue * 5}rem` }} aria-hidden="true" />
-                  <span>{label}</span>
-                </li>)}
-              </ol>
-            </div>
-          </>}
-          {"highlights" in report && <ul className="list-disc space-y-2 pl-5">
+          <ul className="list-disc space-y-2 pl-5">
             {report.highlights.map(item => <li key={item}>{item}</li>)}
-          </ul>}
+          </ul>
           <div className="service-dashboard-note"><strong>Next action</strong><p>{action}</p></div>
         </figure>
       </div>

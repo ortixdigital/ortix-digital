@@ -1,13 +1,13 @@
 import { servicePath } from "@/data/route-slugs";
 import { locationPath, locations } from "@/data/locations";
 import Link from "next/link";
-import { ChartNoAxesCombined, ChevronDown, ClipboardCheck, FileSearch, MapPin, MousePointer2, Search, SlidersHorizontal, Target } from "lucide-react";
+import { ChartNoAxesCombined, ClipboardCheck, FileSearch, MapPin, MousePointer2, Search, SlidersHorizontal, Target } from "lucide-react";
 import { searchGuides } from "@/data/guides/search";
 import { growthPackages, starterGrowthStartingPrice } from "@/data/packages";
 
 const [fit, included, progress, example] = searchGuides.seo.sections;
 
-const topicIcons = [ClipboardCheck, FileSearch, SlidersHorizontal, MapPin, ChartNoAxesCombined];
+const topicIcons = [ClipboardCheck, FileSearch, SlidersHorizontal, MapPin, Target, ChartNoAxesCombined];
 
 const situations = [
   "Customers find competitors when searching for services you offer.",
@@ -116,26 +116,6 @@ export function SeoSections() {
             <p className="copy">For a useful comparison, write down the publication date and any changes to tracking or service availability. If the business stops taking a type of project midway through a review period, a drop in enquiries for that service needs context. Make the note in the report so later decisions use the right baseline.</p>
           </div>
         </div>
-      </div>
-    </section>
-    <section className="section" id="seo-faq">
-      <div className="shell service-split">
-        <div><h2>SEO FAQs</h2><p className="copy mt-5">Questions to consider before starting an SEO project.</p></div>
-        <div className="faq-list">
-          {searchGuides.seo.faq.map(([question, answer]) => <details key={question} name="seo-faq">
-            <summary><h3>{question}<ChevronDown size={18} aria-hidden="true" /></h3></summary>
-            <p className="copy">{answer}</p>
-          </details>)}
-        </div>
-      </div>
-    </section>
-    <section className="section cta dark service-consultation">
-      <div className="shell cta-row">
-        <div>
-          <h2>Discuss Your SEO Goals</h2>
-          <p className="copy">Bring your website, the services you want customers to find, and the areas you serve. If you recently redesigned the site or noticed a change in enquiries, tell us when it happened. We can use those details to discuss what to check first.</p>
-        </div>
-        <Link className="button" data-cta="consultation" href="/contact/">Get Free Consultation</Link>
       </div>
     </section>
   </>;

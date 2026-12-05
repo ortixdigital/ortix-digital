@@ -1,12 +1,11 @@
 import { servicePath } from "@/data/route-slugs";
 import Link from "next/link";
-import { ChartNoAxesCombined, ChevronDown, ClipboardCheck, MousePointer2, Search, Target } from "lucide-react";
+import { ChartNoAxesCombined, ClipboardCheck, MousePointer2, Search, Target } from "lucide-react";
 import { serviceGuides } from "@/data/service-guides";
-import { preparation } from "@/data/guides/preparation";
 
 const guide = serviceGuides["google-ads"];
 const [fit, included, budget, example] = guide.sections;
-const topicIcons = [Search, Target, ChartNoAxesCombined];
+const topicIcons = [Search, Target, ChartNoAxesCombined, ClipboardCheck, MousePointer2, ChartNoAxesCombined];
 
 const steps = [
   { title: "Plan the test", copy: "Choose a priority service, confirm where you operate, and decide what counts as a useful enquiry." },
@@ -57,17 +56,6 @@ export function GoogleAdsSections() {
         </article>
       </div>
       <div className="service-example"><Target size={26} aria-hidden="true" /><div><h3>{example.title}</h3><p className="copy">{example.copy}</p></div></div>
-    </div></section>
-    <section className="section" id="google-ads-faq"><div className="shell service-split">
-      <div><h2>Google Ads FAQs</h2><p className="copy mt-5">Questions to consider before committing to a campaign.</p></div>
-      <div className="faq-list">{guide.faq.map(([question, answer]) => <details key={question} name="google-ads-faq">
-        <summary><h3>{question}<ChevronDown size={18} aria-hidden="true" /></h3></summary>
-        <p className="copy">{answer}</p>
-      </details>)}</div>
-    </div></section>
-    <section className="section cta dark service-consultation"><div className="shell cta-row">
-      <div><h2>Discuss Your Google Ads Goals</h2><p className="copy">{preparation["google-ads"].copy}</p></div>
-      <Link className="button" data-cta="consultation" href="/contact/">Get Free Consultation</Link>
     </div></section>
   </>;
 }

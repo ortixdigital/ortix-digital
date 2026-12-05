@@ -1,23 +1,6 @@
 .work-showcase { background: #f9f1f4; }
-.work-feature,
-.work-support article {
-  overflow: hidden;
-  border: 1px solid #ead7df;
-  border-radius: 18px;
-  background: white;
-}
-.work-feature, .work-support { display: grid; }
-.work-feature-copy, .work-support-copy { padding: clamp(20px, 4vw, 48px); }
-.work-feature-copy .copy, .work-support-copy .copy { margin-block: 12px 20px; }
-.work-services { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.work-services li { padding: 5px 10px; border-radius: 5px; background: #f9edf2; color: #680020; font-size: .8rem; }
-.work-support { gap: 20px; margin-top: 20px; }
 .work-visual { position: relative; overflow: hidden; background: #f3e3e9; }
 .work-visual img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
-.work-support .work-visual img { aspect-ratio: 16 / 9; object-fit: cover; }
-.work-showcase article:focus-within .work-visual img,
-.work-showcase article:hover .work-visual img { transform: scale(1.025); }
-.work-feature .button, .work-showcase .button, .work-support .text-link { gap: 8px; }
 .work-showcase a svg { flex: none; }
 .work-detail { scroll-margin-top: 115px; padding-block: clamp(32px, 6vw, 76px); border-bottom: 1px solid #ead7df; }
 .work-detail .work-visual { border-radius: 16px; align-self: start; }
@@ -34,6 +17,4 @@
   .inner-hero-split:has(> .work-visual) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-study-layout { grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr); }
   .case-study-nav { position: sticky; top: 130px; }
-  .work-feature { grid-template-columns: 4fr 6fr; align-items: center; }
-  .work-support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
