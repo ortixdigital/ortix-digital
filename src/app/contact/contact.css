@@ -89,6 +89,22 @@
   padding: clamp(24px, 4vw, 52px);
 }
 
+.contact-office-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(280px, 34vw, 410px);
+  border: 0;
+}
+
+.contact-office .contact-office-whatsapp { gap: 8px; background: #075e48; border-color: #075e48; color: white; }
+.contact-office .contact-office-whatsapp:hover { background: #064c3a; border-color: #064c3a; }
+.contact-office-whatsapp img { flex: none; }
+
+@media (min-width: 768px) {
+  .contact-office:has(.contact-office-map) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+
 .contact-office-address {
   margin-block: 16px 24px;
   color: #514d4d;

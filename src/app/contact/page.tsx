@@ -1,17 +1,26 @@
 import { ClipboardList, Compass, MapPin, MessagesSquare } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ContactEnquiryForm } from "./contact-enquiry-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
 import { serviceArea, servicesSection } from "@/data/navigation";
-import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
+import { businessOpeningHours, businessWhatsAppUrl, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/siteConfig";
 import "./contact.css";
 
 const description = "Contact Ortix Digital for a free digital marketing consultation in Bangalore. Discuss SEO, paid ads or your website, or arrange a visit to our office.";
 export const metadata = pageMetadata("Contact ORTIX DIGITAL | Free Marketing Consultation", description, "/contact/");
+
+const officeMapUrl = new URL("https://maps.google.com/maps");
+officeMapUrl.search = new URLSearchParams({
+  q: `${siteConfig.geo.latitude},${siteConfig.geo.longitude}`,
+  z: "17",
+  output: "embed",
+}).toString();
 
 const nextSteps = [
   { title: "We review your enquiry", copy: "We look at what you sell, your priority service, and where you want to reach more customers.", Icon: ClipboardList },
@@ -62,9 +71,21 @@ export default function ContactPage() {
           <h2 id="office-heading">Office Location</h2>
           {officeAddress && <address className="contact-office-address">{officeAddress}</address>}
           {businessOpeningHours && <p className="copy">Opening hours: {businessOpeningHours.label}</p>}
-          <BusinessLinks />
-          {officeDirectionsUrl && <a className="button" href={officeDirectionsUrl}>View Ortix Digital on Google Maps</a>}
+          <BusinessLinks showWhatsApp={false} />
+          <div className="actions">
+            {officeDirectionsUrl && <a className="button" href={officeDirectionsUrl}>View Ortix Digital on Google Maps</a>}
+            <a className="button contact-office-whatsapp" href={businessWhatsAppUrl}>
+              <Image src="/brand/whatsapp.svg" width={24} height={24} alt="" /> Chat on WhatsApp
+            </a>
+          </div>
         </div>
+        <iframe
+          className="contact-office-map"
+          title="Map of the Ortix Digital office in Yelahanka New Town"
+          src={officeMapUrl.href}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
       </div>
     </section>
   </div>;
