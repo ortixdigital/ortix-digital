@@ -21,7 +21,12 @@ async function findWork(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const work = await findWork(params);
-  return pageMetadata(work.metaTitle, work.metaDescription, workPath(work.id));
+  return pageMetadata(work.metaTitle, work.metaDescription, workPath(work.id), false, {
+    src: `/brand/portfolio/${work.id}.webp`,
+    width: 960,
+    height: 720,
+    alt: work.imageAlt,
+  });
 }
 
 export default async function CaseStudy({ params }: Props) {

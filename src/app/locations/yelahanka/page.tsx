@@ -1,13 +1,14 @@
 import { locationPath, yelahanka } from "@/data/locations";
 import { locationContent } from "@/data/location-content";
 import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/siteConfig";
 import { LocationDetail } from "../location-detail";
 
 const path = locationPath(yelahanka.slug);
 const content = locationContent.yelahanka;
 const title = content.title;
 const description = "Looking for a digital marketing agency in Yelahanka? Get help with local SEO, Google Ads and website enquiries, or meet us at our New Town office.";
-export const metadata = pageMetadata(title + " | Ortix", description, path);
+export const metadata = pageMetadata(`Digital Marketing in Yelahanka, Bangalore | ${siteConfig.siteName}`, description, path);
 
 const checklist = [
   ["Review how people discover you", "Look at which services customers can find in Google Search. If you have a Google Business Profile, include Maps visibility and listing details in the review."],

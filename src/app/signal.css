@@ -324,7 +324,10 @@
   }
 
   .signal-hero h1 {
-    max-width: 13ch;
+    max-width: 17ch;
+    font-size: clamp(1.875rem, calc(.42rem + 7.27vw), 2.375rem);
+    line-height: 1.1;
+    text-wrap: balance;
   }
 
   .signal-hero .actions {

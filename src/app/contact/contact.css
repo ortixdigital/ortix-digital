@@ -97,9 +97,7 @@
   border: 0;
 }
 
-.contact-office .contact-office-whatsapp { gap: 8px; background: #075e48; border-color: #075e48; color: white; }
-.contact-office .contact-office-whatsapp:hover { background: #064c3a; border-color: #064c3a; }
-.contact-office-whatsapp img { flex: none; }
+.contact-office .business-links svg { color: inherit; }
 
 @media (min-width: 768px) {
   .contact-office:has(.contact-office-map) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }

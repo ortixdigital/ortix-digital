@@ -73,7 +73,10 @@ export async function generateMetadata({ params }: Props) {
     "meta-ads": "Meta Ads Campaign Management in Bangalore | ORTIX DIGITAL",
     "website-development": "Website Development for Bangalore Firms | ORTIX DIGITAL",
   };
-  return pageMetadata(titles[service.slug] ?? `${service.headline} | ORTIX DIGITAL`, serviceGuides[service.slug].description, servicePath(service.slug));
+  return pageMetadata(titles[service.slug] ?? `${service.headline} | ORTIX DIGITAL`, serviceGuides[service.slug].description, servicePath(service.slug), false, {
+    src: `/brand/signal/${service.slug}.webp`,
+    ...serviceArt[service.slug],
+  });
 }
 
 export default async function ServicePage({ params }: Props) {

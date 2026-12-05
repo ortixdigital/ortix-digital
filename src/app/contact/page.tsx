@@ -1,13 +1,12 @@
 import { ClipboardList, Compass, MapPin, MessagesSquare } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ContactEnquiryForm } from "./contact-enquiry-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
 import { serviceArea, servicesSection } from "@/data/navigation";
-import { businessOpeningHours, businessWhatsAppUrl, officeAddress, officeDirectionsUrl } from "@/lib/business";
+import { businessOpeningHours, officeAddress } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import "./contact.css";
@@ -72,12 +71,6 @@ export default function ContactPage() {
           {officeAddress && <address className="contact-office-address">{officeAddress}</address>}
           {businessOpeningHours && <p className="copy">Opening hours: {businessOpeningHours.label}</p>}
           <BusinessLinks showWhatsApp={false} />
-          <div className="actions">
-            {officeDirectionsUrl && <a className="button" href={officeDirectionsUrl}>View Ortix Digital on Google Maps</a>}
-            <a className="button contact-office-whatsapp" href={businessWhatsAppUrl}>
-              <Image src="/brand/whatsapp.svg" width={24} height={24} alt="" /> Chat on WhatsApp
-            </a>
-          </div>
         </div>
         <iframe
           className="contact-office-map"

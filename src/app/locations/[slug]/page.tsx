@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { hebbalContent, locationPath, serviceAreas } from "@/data/locations";
 import { locationContent } from "@/data/location-content";
 import { pageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/siteConfig";
 import { LocationDetail } from "../location-detail";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,7 +21,8 @@ async function findArea(params: Props["params"]) {
 export async function generateMetadata({ params }: Props) {
   const area = await findArea(params);
   const content = area.slug === "hebbal" ? hebbalContent : locationContent[area.slug];
-  const brandedTitle = `${content.title} | Ortix`;
+  const location = area.slug === "manyata-tech-park" ? "near Manyata Tech Park" : `in ${area.name}, Bangalore`;
+  const brandedTitle = `Digital Marketing ${location} | ${siteConfig.siteName}`;
   return pageMetadata(brandedTitle.length <= 60 ? brandedTitle : content.title, area.description, locationPath(area.slug));
 }
 

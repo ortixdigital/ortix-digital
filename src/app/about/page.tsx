@@ -10,7 +10,12 @@ import { serviceNames } from "@/lib/siteConfig";
 import "./about.css";
 
 const description = "Meet Ortix Digital, a Bangalore digital marketing agency. See how we choose SEO, paid ads and website improvements around your goals and enquiries.";
-export const metadata = pageMetadata("About ORTIX DIGITAL | Digital Marketing in Bangalore", description, "/about/");
+export const metadata = pageMetadata("About ORTIX DIGITAL | Digital Marketing in Bangalore", description, "/about/", false, {
+  src: "/brand/about-studio-mockup.webp",
+  width: 1200,
+  height: 900,
+  alt: "Illustrative creative studio with an Ortix Digital sign",
+});
 
 const principles = [
   { title: "Agree on priorities", Icon: Compass, copy: "We discuss the services, customers and locations the work needs to support. The scope explains what we will create or change, where we need your input, and what we will review together." },

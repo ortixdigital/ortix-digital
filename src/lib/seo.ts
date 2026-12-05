@@ -19,15 +19,24 @@ export function siteUrl(path: string) {
   return new URL(path, siteConfig.url).href;
 }
 
-export function pageMetadata(title: string, description: string, path: string, draft = false): Metadata {
+type SocialImage = { src: string; width: number; height: number; alt: string };
+
+const defaultSocialImage: SocialImage = {
+  src: "/brand/social-card.jpg",
+  width: 1200,
+  height: 630,
+  alt: siteConfig.siteName,
+};
+
+export function pageMetadata(title: string, description: string, path: string, draft = false, image: SocialImage = defaultSocialImage): Metadata {
   const canonical = siteUrl(path);
-  const image = siteUrl("/brand/social-card.jpg");
+  const socialImage = { url: siteUrl(image.src), width: image.width, height: image.height, alt: image.alt };
   return {
     title,
     description,
     alternates: { canonical },
     robots: !indexingEnabled || draft ? { index: false, follow: true } : undefined,
-    openGraph: { type: "website", siteName: siteConfig.siteName, locale: "en_IN", title, description, url: canonical, images: [{ url: image, width: 1200, height: 630, alt: siteConfig.siteName }] },
-    twitter: { card: "summary_large_image", title, description, images: [{ url: image, alt: siteConfig.siteName }] },
+    openGraph: { type: "website", siteName: siteConfig.siteName, locale: "en_IN", title, description, url: canonical, images: [socialImage] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: socialImage.url, alt: socialImage.alt }] },
   };
 }

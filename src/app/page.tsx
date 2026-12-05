@@ -9,6 +9,7 @@ import { FAQ } from "@/components/home/faq";
 import { ContactSection } from "@/components/forms/contact-section";
 import { blogPosts } from "@/data/blog";
 import { locationPath, locations } from "@/data/locations";
+import { auditContactPath } from "@/data/route-slugs";
 import { homeDescription, homeTitle, pageMetadata } from "@/lib/seo";
 import "./signal.css";
 
@@ -79,7 +80,7 @@ export default function Home() {
         <div className="hero-content">
           <h1>Digital Marketing Agency in <em>Bangalore</em></h1>
           <p className="copy">We help businesses in Bengaluru get found through search and ads, build clearer websites, and turn visits into enquiries.</p>
-          <div className="actions"><Link className="button" data-cta="audit" href="/contact/">Get a Free Marketing Audit</Link><Link className="button outline" href="#services">Explore Our Services</Link></div>
+          <div className="actions"><Link className="button" data-cta="audit" href={auditContactPath}>Get a Free Marketing Audit</Link><Link className="button outline" href="#services">Explore Our Services</Link></div>
           <p className="signal-consultation-note">Get a short review of your website, search visibility and enquiry flow.</p>
         </div>
         <div className="signal-hero-visual">

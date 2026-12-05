@@ -1,7 +1,6 @@
 ﻿import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { auditContactPath, servicePath } from "@/data/route-slugs";
-import { locationPath, locations, locationsPath } from "@/data/locations";
 import { serviceGroups, siteConfig } from "@/lib/siteConfig";
 import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { Brand } from "./brand";
@@ -37,13 +36,6 @@ export default function Footer() {
           <h2>Explore</h2>
           <ul>
             {explore.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}
-            <li><details>
-              <summary>Areas we serve</summary>
-              <ul className="mt-2 pl-3">
-                <li><Link href={locationsPath}>Bangalore locations</Link></li>
-                {locations.map(({ slug, name }) => <li key={slug}><Link href={locationPath(slug)} prefetch={false}>{name}</Link></li>)}
-              </ul>
-            </details></li>
           </ul>
         </nav>
 

@@ -6,7 +6,12 @@ import { pageMetadata } from "@/lib/seo";
 
 const path = "/portfolio/";
 const description = "Explore client projects by Ortix Digital in website development, paid advertising, social media management and custom CRM. See what we delivered.";
-export const metadata = pageMetadata("Digital Marketing Portfolio & Case Study | ORTIX DIGITAL", description, path);
+export const metadata = pageMetadata("Digital Marketing Portfolio & Case Study | ORTIX DIGITAL", description, path, false, {
+  src: "/brand/portfolio/teammates-hr-solutions.webp",
+  width: 960,
+  height: 720,
+  alt: "Illustration of a recruitment website on a desktop and phone",
+});
 
 export default function PortfolioPage() {
   return <>

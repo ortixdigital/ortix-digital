@@ -10,7 +10,12 @@ const title = "Careers at Ortix Digital";
 const description = "Explore digital marketing jobs in Bangalore for freshers. See SEO Specialist, Telecaller and Graphic Designer openings at Ortix Digital and how to apply.";
 const openings = ["SEO Specialist", "Telecaller", "Graphic Designer"] as const;
 
-export const metadata = pageMetadata("Digital Marketing Careers in Bangalore | ORTIX DIGITAL", description, path);
+export const metadata = pageMetadata("Digital Marketing Careers in Bangalore | ORTIX DIGITAL", description, path, false, {
+  src: "/brand/careers-studio.webp",
+  width: 1320,
+  height: 880,
+  alt: "Illustration of colleagues reviewing design work in a studio",
+});
 
 export default function CareersPage() {
   return <>

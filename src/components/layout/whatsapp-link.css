@@ -8,13 +8,6 @@
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 50%;
-  background: #146c43;
-  color: white;
-  box-shadow: 0 4px 20px #0003;
-}
-
-.floating-whatsapp:hover {
-  background: #105738;
 }
 
 .floating-whatsapp:focus-visible {
