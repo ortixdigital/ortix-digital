@@ -16,43 +16,37 @@
   text-wrap: initial;
 }
 
-.contact-page-location {
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 30px;
-  padding-top: 17px;
-  border-top: 1px solid #ffffff46;
-}
-
-.contact-page-location .location svg {
-  flex: none;
-}
-
 .contact-enquiry {
-  padding: clamp(20px, 3.5vw, 38px);
+  padding: clamp(16px, 2.6vw, 28px);
   border: 1px solid #d9cfd1;
   border-radius: 22px;
   background: white;
   color: black;
 }
 
-.contact-enquiry-heading h2 {
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
-}
-
-.contact-enquiry-heading p {
-  margin: 10px 0 24px;
-  color: #514d4d;
+.contact-enquiry h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
 }
 
 .contact-enquiry .contact-form {
   padding: 0;
+  gap: 10px 14px;
+}
+
+.contact-enquiry .contact-form label {
+  gap: 4px;
 }
 
 .contact-enquiry .contact-form input,
 .contact-enquiry .contact-form select,
 .contact-enquiry .contact-form textarea {
   background: #f9f7f7;
+}
+
+.contact-enquiry .contact-form textarea {
+  min-height: 72px;
+  height: 72px;
 }
 
 .contact-steps {

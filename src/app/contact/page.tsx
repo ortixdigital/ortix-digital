@@ -1,11 +1,11 @@
-import { ClipboardList, Compass, MapPin, MessagesSquare } from "lucide-react";
+import { ClipboardList, Compass, MessagesSquare } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/forms/contact-form";
 import { ContactEnquiryForm } from "./contact-enquiry-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
-import { serviceArea, servicesSection } from "@/data/navigation";
+import { servicesSection } from "@/data/navigation";
 import { businessOpeningHours, officeAddress } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
@@ -35,23 +35,12 @@ export default function ContactPage() {
       eyebrow="Contact Us"
       current={{ label: "Contact", href: "/contact/" }}
       visual={<section className="contact-enquiry" aria-labelledby="enquiry-title">
-        <div className="contact-enquiry-heading">
-          <h2 id="enquiry-title">Tell us about your project</h2>
-          <p>Share a little about your business and what you would like to achieve.</p>
-        </div>
+        <h2 id="enquiry-title">Tell us about your project</h2>
         <Suspense fallback={<ContactForm />}>
           <ContactEnquiryForm />
         </Suspense>
       </section>}
-    >
-      <div className="contact-page-location">
-        <p className="location"><MapPin size={20} aria-hidden="true" />{serviceArea}</p>
-        <div className="actions">
-          <Link className="text-link" href="#office-location">View office location</Link>
-        </div>
-        <BusinessLinks />
-      </div>
-    </InnerHero>
+    />
     <section className="section paper"><div className="shell">
       <h2 className="section-title">What happens after you enquire?</h2>
       <ol className="contact-steps">
