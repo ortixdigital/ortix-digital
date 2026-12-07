@@ -1,5 +1,6 @@
 import { articleSchema, faqSchema } from "@/lib/schema";
 import { servicePath } from "@/data/route-slugs";
+import { locationsPath } from "@/data/locations";
 import Image from "next/image";
 import Link from "next/link";
 import { seoAuditPost } from "@/data/blog";
@@ -64,6 +65,7 @@ export default function SeoAuditArticle() {
               <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
               <h3>Common mistakes</h3>
               <p>{mistakes}</p>
+              {id === "local-business" && <p>If you cover several neighbourhoods from one office, explain the areas you serve separately from your office address. See <Link className="underline" href={locationsPath}>how we describe our Bangalore service areas</Link> for an example.</p>}
               <dl className="blog-audit-criteria">
                 <dt>Pass</dt><dd>{pass}</dd>
                 <dt>Fail</dt><dd>{fail}</dd>

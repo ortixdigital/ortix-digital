@@ -69,15 +69,7 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   assert.ok(!company.parentOrganization && !Object.hasOwn(company, "priceRange"), file);
 
   const isHome = path === "/";
-  const reviews = nodes.filter(node => node["@type"] === "Review");
-  const visibleTestimonials = [...html.matchAll(/<figure class="signal-testimonial">[\s\S]*?<blockquote[^>]*>([\s\S]*?)<\/blockquote>[\s\S]*?<strong>([\s\S]*?)<\/strong>[\s\S]*?<\/figure>/g)]
-    .map(([, quote, name]) => [text(name), text(quote).replace(/^[“"]|[”"]$/g, "")]);
-  assert.equal(reviews.length, isHome ? visibleTestimonials.length : 0, file);
-  for (const review of reviews) {
-    assert.equal(review.itemReviewed["@id"], organizationId);
-    assert.equal(review.author["@type"], "Person");
-  }
-  assert.deepEqual(reviews.map(review => [review.author.name, review.reviewBody]), visibleTestimonials, file);
+  assert.ok(!nodes.some(node => node["@type"] === "Review"), file);
   const breadcrumb = one("BreadcrumbList");
   const website = one("WebSite");
   assert.ok(website, file);

@@ -31,7 +31,7 @@ export const seoAuditPost = {
   description: "Use this SEO audit checklist for Bangalore businesses. Check indexing in Search Console, review local listings and test how your website captures leads.",
   service: "seo",
   authorId: blogAuthorId,
-  lastUpdated: "2026-12-01",
+  lastUpdated: "2026-12-07",
   datePublished: publicationDate,
   relatedServices: ["seo", "website-development", "custom-crm", "whatsapp-automation"],
 } as const;

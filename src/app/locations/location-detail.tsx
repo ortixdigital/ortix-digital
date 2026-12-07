@@ -3,7 +3,7 @@ import { ArrowRight, CalendarDays, MousePointer2, Store } from "lucide-react";
 import { InnerHero } from "@/components/layout/inner-page";
 import { JsonLd } from "@/components/JsonLd";
 import { WhatsAppLink } from "@/components/layout/whatsapp-link";
-import { locationPath, locationsPath, type AreaChecklist, type AreaService } from "@/data/locations";
+import { locationPath, locationsPath, yelahanka, type AreaChecklist, type AreaService } from "@/data/locations";
 import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { locationFaqs } from "@/data/location-faqs";
 import { businessOpeningHours, officeAddress } from "@/lib/business";
@@ -130,7 +130,7 @@ export function LocationDetail({ area, title, description, heading, checklist, f
     <section className="section location-detail-section" id={office ? "yelahanka-contact" : "local-enquiry"} aria-labelledby="location-detail-office-title">
       <div className="shell location-detail-office dark">
         <h2 id="location-detail-office-title">{office ? "Ortix Digital in Yelahanka New Town" : `Discuss your ${name} enquiries`}</h2>
-        {!office && <p className="copy">We serve {name} from our office in Yelahanka New Town.</p>}
+        {!office && <p className="copy">We serve {name} from our <Link className="underline" href={locationPath(yelahanka.slug)}>office in Yelahanka New Town</Link>.</p>}
         {office && officeAddress && <address className="copy not-italic">{officeAddress}</address>}
         {office && businessOpeningHours && <p className="copy">{businessOpeningHours.label}</p>}
         <div className="actions">
