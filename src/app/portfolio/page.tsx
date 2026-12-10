@@ -5,8 +5,8 @@ import { clientWork, workPath } from "@/data/client-work";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/portfolio/";
-const description = "Explore client projects by Ortix Digital in website development, paid advertising, social media management and custom CRM. See what we delivered.";
-export const metadata = pageMetadata("Digital Marketing Portfolio & Case Study | ORTIX DIGITAL", description, path, false, {
+const description = "Explore Ortix Digital’s client work in website development, paid advertising, social media and custom CRM, with a breakdown of what each project covered.";
+export const metadata = pageMetadata("Digital Marketing & Website Portfolio | ORTIX DIGITAL", description, path, false, {
   src: "/brand/portfolio/teammates-hr-solutions.webp",
   width: 960,
   height: 720,

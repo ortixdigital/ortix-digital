@@ -28,12 +28,32 @@ async function resolvePost(params: Props["params"]) {
   return getBlogPost((await params).slug) ?? notFound();
 }
 
+const searchMetadata: Record<string, readonly [title: string, description: string]> = {
+  "/blog/google-ads-budget-for-your-first-campaign/": [
+    "Google Ads Budget for Your First Campaign | ORTIX DIGITAL",
+    "Set a starting budget for your first Google Ads campaign. Estimate click costs, define a qualified enquiry and decide what to review before increasing spend.",
+  ],
+  "/blog/meta-ads-instant-forms-vs-landing-pages/": [
+    "Meta Ads Instant Forms vs Landing Pages | ORTIX DIGITAL",
+    "Compare Meta instant forms and landing pages for lead generation. Learn when to use each and how to judge lead quality, follow-up and conversion tracking.",
+  ],
+  "/blog/social-media-content-calendar-for-businesses/": [
+    "Social Media Content Calendar Guide | ORTIX DIGITAL",
+    "Build a social media calendar your team can maintain. Choose topics, assign owners, plan production and review which posts generate useful engagement.",
+  ],
+  "/blog/website-design-brief-for-service-businesses/": [
+    "Website Design Brief for Service Firms | ORTIX DIGITAL",
+    "Write a website design brief for a service business. Decide which pages, content, enquiry paths and launch checks to agree on before development starts.",
+  ],
+};
+
 export async function generateMetadata({ params }: Props) {
   const post = await resolvePost(params);
   const brandedTitle = post.urlSlug === "seo-cost-in-bangalore"
     ? "SEO Cost in Bangalore: Pricing Guide | ORTIX DIGITAL"
     : `${post.title} | ORTIX DIGITAL`;
-  const metadata = pageMetadata(brandedTitle.length <= 60 ? brandedTitle : post.title, post.description, post.path, post.draft);
+  const [title, description] = searchMetadata[post.path] ?? [brandedTitle.length <= 60 ? brandedTitle : post.title, post.description];
+  const metadata = pageMetadata(title, description, post.path, post.draft);
   if (post.draft) return metadata;
   const image = siteUrl(post.cover);
   return {

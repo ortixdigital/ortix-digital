@@ -2,7 +2,7 @@ import { InnerHero } from "@/components/layout/inner-page";
 import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 
-const description = "Read Ortix Digital?s privacy policy for website enquiries, analytics consent and Meta Pixel. Learn how to access, correct or delete your personal data.";
+const description = "Read how Ortix Digital handles information you submit through enquiry forms and how your consent choices apply to website analytics and the Meta Pixel.";
 export const metadata = pageMetadata("Privacy Policy and Website Data Use | ORTIX DIGITAL", description, "/privacy-policy/");
 
 export default function PrivacyPage() {

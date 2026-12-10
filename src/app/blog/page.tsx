@@ -8,8 +8,8 @@ import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 import "./blog-index.css";
 
-const description = "Find digital marketing guides for Bangalore businesses. Learn how to audit SEO, budget for Google Ads, qualify Meta leads and plan a new website.";
-export const metadata = pageMetadata("Digital Marketing Blog: SEO, Ads & Web | ORTIX DIGITAL", description, "/blog/");
+const description = "Find practical guides on auditing your SEO, budgeting for Google Ads, choosing Meta lead forms, planning social content and briefing a new website.";
+export const metadata = pageMetadata("Bangalore Digital Marketing Blog & Guides | ORTIX DIGITAL", description, "/blog/");
 
 export default function BlogPage() {
   return <div className="blog-index">

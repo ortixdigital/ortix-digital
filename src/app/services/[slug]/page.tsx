@@ -66,14 +66,54 @@ export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug: serviceUrlSlugs[slug] }));
 }
 
+const searchMetadata: Record<string, readonly [title: string, description: string]> = {
+  "/services/seo-services-bangalore/": [
+    "SEO Services for Bangalore Businesses | ORTIX DIGITAL",
+    "Explore SEO services in Bangalore covering technical audits, keyword mapping, on-page updates, local search and reporting. See what’s included in each plan.",
+  ],
+  "/services/google-ads-management-bangalore/": [
+    "Google Ads Management in Bangalore | ORTIX DIGITAL",
+    "Plan and manage Google Ads campaigns in Bangalore. Use search terms, budgets, landing pages and conversion tracking to see which clicks become enquiries.",
+  ],
+  "/services/meta-ads-management-bangalore/": [
+    "Meta Ads Agency in Bangalore for Leads | ORTIX DIGITAL",
+    "Run Facebook and Instagram ads with Ortix Digital in Bangalore. Compare creative, instant forms and landing pages, then use lead quality to guide campaigns.",
+  ],
+  "/services/social-media-marketing-bangalore/": [
+    "Social Media Marketing in Bangalore | ORTIX DIGITAL",
+    "Plan social media content for your Bangalore business. Build a publishing calendar, develop brand-aligned creative and track how audiences respond.",
+  ],
+  "/services/website-development-bangalore/": [
+    "Website Design & Development in Bangalore | ORTIX DIGITAL",
+    "Explore responsive website design and development in Bangalore for service businesses and online stores. Compare website types, features and the build process.",
+  ],
+  "/services/branding-design-services-bangalore/": [
+    "Branding & Design Services in Bangalore | ORTIX DIGITAL",
+    "Create a consistent visual identity for your Bangalore business. Explore logo design, brand guidelines and creative assets for your website and campaigns.",
+  ],
+  "/services/email-marketing-bangalore/": [
+    "Email Marketing Services in Bangalore | ORTIX DIGITAL",
+    "Build email campaigns for opted-in contacts, from newsletters and welcome sequences to follow-ups. Explore campaign planning, segmentation and reporting.",
+  ],
+  "/services/whatsapp-marketing-bangalore/": [
+    "WhatsApp Marketing Services in Bangalore | ORTIX DIGITAL",
+    "Plan WhatsApp campaigns for customers who opt in. Use relevant offers, announcements and follow-ups, with a clear way for customers to reply or enquire.",
+  ],
+  "/services/whatsapp-automation-bangalore/": [
+    "WhatsApp Business Automation in Bangalore | ORTIX DIGITAL",
+    "Set up WhatsApp workflows that collect enquiry details, route conversations and hand requests to the right team. Explore automation for Bangalore businesses.",
+  ],
+  "/services/custom-crm-development-bangalore/": [
+    "Custom CRM Development in Bangalore | ORTIX DIGITAL",
+    "Build a CRM around how your team handles leads, follow-ups and sales. Define pipeline stages, assign enquiries and track the next action in one place.",
+  ],
+};
+
 export async function generateMetadata({ params }: Props) {
   const service = findService((await params).slug);
-  const titles: Partial<Record<typeof service.slug, string>> = {
-    seo: "SEO Services for Bangalore Businesses | ORTIX DIGITAL",
-    "meta-ads": "Meta Ads Campaign Management in Bangalore | ORTIX DIGITAL",
-    "website-development": "Website Development for Bangalore Firms | ORTIX DIGITAL",
-  };
-  return pageMetadata(titles[service.slug] ?? `${service.headline} | ORTIX DIGITAL`, serviceGuides[service.slug].description, servicePath(service.slug), false, {
+  const path = servicePath(service.slug);
+  const [title, description] = searchMetadata[path];
+  return pageMetadata(title, description, path, false, {
     src: `/brand/signal/${service.slug}.webp`,
     ...serviceArt[service.slug],
   });

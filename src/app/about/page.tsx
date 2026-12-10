@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 import { serviceNames } from "@/lib/siteConfig";
 import "./about.css";
 
-const description = "Meet Ortix Digital, a Bangalore digital marketing agency. See how we choose SEO, paid ads and website improvements around your goals and enquiries.";
+const description = "Get to know Ortix Digital and how we plan SEO, paid ads, websites and automation around how your business attracts customers and handles enquiries.";
 export const metadata = pageMetadata("About ORTIX DIGITAL | Digital Marketing in Bangalore", description, "/about/", false, {
   src: "/brand/about-studio-mockup.webp",
   width: 1200,

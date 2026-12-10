@@ -4,8 +4,8 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { growthPackages } from "@/data/packages";
 import "./pricing.css";
 
-const description = "Compare digital marketing packages in Bangalore for SEO, ads and website work. See what each package includes and request a quote from Ortix Digital.";
-export const metadata = pageMetadata("Digital Marketing Packages in Bangalore | ORTIX DIGITAL", description, "/pricing/");
+const description = "Compare Ortix Digital’s marketing plans, see what each scope covers, and find out when to request a custom quote for your Bangalore business.";
+export const metadata = pageMetadata("Digital Marketing Pricing in Bangalore | ORTIX DIGITAL", description, "/pricing/");
 
 export default function PricingPage() {
   return <>
