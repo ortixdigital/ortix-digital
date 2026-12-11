@@ -82,22 +82,20 @@ export default function Home() {
           <div className="actions"><Link className="button" data-cta="audit" href={auditContactPath}>Get a Free Marketing Audit</Link><Link className="button outline" href="#services">Explore Our Services</Link></div>
           <p className="signal-consultation-note">Get a short review of your website, search visibility and enquiry flow.</p>
         </div>
-        <div className="signal-hero-visual">
-          <Image
-            className="signal-hero-image"
-            src="/brand/about-campaign-team.webp"
-            alt="Illustrative scene of a team reviewing a digital marketing campaign"
-            width={1200}
-            height={900}
-            sizes="(max-width: 767px) min(calc(100vw - 40px), 440px), (max-width: 1320px) calc(47vw - 20px), 600px"
-            preload
-          />
-          <ol className="signal-journey" aria-label="How customers find and contact you">
-            <li><Search aria-hidden="true" /><span>Search</span></li>
-            <li><PanelsTopLeft aria-hidden="true" /><span>Website</span></li>
-            <li><MailCheck aria-hidden="true" /><span>Enquiry</span></li>
-          </ol>
-        </div>
+        <ol className="signal-hero-visual signal-journey" aria-label="How customers find and contact you">
+          <li>
+            <Search aria-hidden="true" />
+            <div><strong>Search</strong><span>A customer looks for your service</span></div>
+          </li>
+          <li>
+            <PanelsTopLeft aria-hidden="true" />
+            <div><strong>Website</strong><span>They find the details they need</span></div>
+          </li>
+          <li>
+            <MailCheck aria-hidden="true" />
+            <div><strong>Enquiry</strong><span>Your team receives their request</span></div>
+          </li>
+        </ol>
       </div>
     </section>
     <section className="section" id="about" aria-labelledby="home-about-title">
@@ -110,11 +108,12 @@ export default function Home() {
         </div>
         <Image
           className="home-about-image"
-          src="/brand/about-campaign-planning.webp"
-          alt="A campaign planning workbook showing search, advertising and landing-page ideas"
+          src="/brand/about-studio-mockup.webp"
+          alt="Illustrative creative studio with an Ortix Digital sign on the wall"
           width={1200}
           height={900}
           sizes="(max-width: 767px) calc(100vw - 82px), (max-width: 1320px) calc(49vw - 23px), 620px"
+          quality={50}
         />
       </div>
     </section>

@@ -41,8 +41,8 @@
   animation: none;
 }
 
-.signal-hero .hero-content > * {
-  animation: enter .55s ease-out backwards;
+@media (prefers-reduced-motion: no-preference) {
+  .signal-hero .hero-content > * { animation: enter .55s ease-out backwards; }
 }
 
 .signal-hero .hero-content h1 { animation: none; }
@@ -60,48 +60,76 @@
 }
 
 .signal-hero-visual {
+  position: relative;
   width: 100%;
   max-width: 620px;
   justify-self: center;
-  isolation: isolate;
-  position: relative;
-}
-
-.signal-hero .kicker::before {
-  background: white;
-}
-
-.signal-hero-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid #ffffff33;
-  border-radius: 22px;
-  box-shadow: 0 24px 55px #0005;
 }
 
 .signal-journey {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
+  gap: clamp(12px, 2vw, 26px);
+  padding: clamp(12px, 3vw, 44px) 0;
+  perspective: 900px;
 }
 
 .signal-journey li {
+  --journey-x: 0%;
+  --journey-delay: 0ms;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 4px;
-  border: 1px solid #ffffff26;
-  border-radius: 10px;
-  background: #ffffff0c;
-  font-size: .875rem;
-  font-weight: 650;
+  gap: clamp(12px, 2vw, 24px);
+  width: 80%;
+  min-height: 104px;
+  padding: clamp(14px, 2.4vw, 28px);
+  border: 1px solid #f4cad945;
+  border-radius: 16px;
+  background: linear-gradient(125deg, #5d2337, #241018);
+  box-shadow: 0 14px 0 -6px #a44d65, 0 26px 40px -16px #0009;
+  transform: translateX(var(--journey-x)) rotateY(-13deg) rotateX(6deg);
 }
 
-.signal-journey svg { width: 18px; height: 18px; flex: none; }
+.signal-journey li:nth-child(2) {
+  --journey-x: 12%;
+  --journey-delay: 130ms;
+}
+
+.signal-journey li:nth-child(3) {
+  --journey-x: 24%;
+  --journey-delay: 260ms;
+  background: #fff1ec;
+  color: #481020;
+}
+
+.signal-journey svg {
+  width: clamp(22px, 3vw, 36px);
+  height: auto;
+  flex: none;
+  color: inherit;
+}
+
+.signal-journey strong {
+  display: block;
+  font-size: clamp(1.25rem, 2.7vw, 2rem);
+  line-height: 1.1;
+}
+
+.signal-journey span {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(.85rem, 1.35vw, 1rem);
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .signal-journey li { animation: journey-arrive .65s var(--journey-delay) cubic-bezier(.2, .75, .25, 1) backwards; }
+
+  @keyframes journey-arrive {
+    from {
+      opacity: 0;
+      transform: translateX(var(--journey-x)) translateY(26px) translateZ(-90px) rotateY(-28deg);
+    }
+  }
+}
 
 .signal-services .section-title {
   max-width: none;
@@ -214,7 +242,6 @@
 
 @media (min-width: 768px) {
   .home-about-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
-  .home-about-image { aspect-ratio: 16 / 10; object-fit: cover; }
 }
 
 .signal-process .timeline span {
@@ -336,6 +363,13 @@
 
   .signal-hero-visual {
     max-width: 440px;
+  }
+
+  .signal-journey li {
+    width: 100%;
+    min-height: 0;
+    transform: none;
+    box-shadow: 0 10px 22px #0004;
   }
 
   .signal-home .split {

@@ -10,7 +10,7 @@ import type { ServiceId } from "@/lib/siteConfig";
 const fields = [
   { name: "name", label: "Full Name", autoComplete: "name", required: true, maxLength: 100, minLength: 2 },
   { name: "email", label: "Email Address", type: "email", autoComplete: "email", required: true, maxLength: 254 },
-  { name: "phone", label: "Phone Number", type: "tel", autoComplete: "tel", maxLength: 30 },
+  { name: "phone", label: "Phone Number", type: "tel", autoComplete: "tel", required: true, maxLength: 30 },
   { name: "company", label: "Company Name", autoComplete: "organization", maxLength: 120 },
 ] as const;
 type EnquiryField = "name" | "email" | "phone" | "company" | "service" | "details" | "auditUrl";
