@@ -38,6 +38,7 @@ export function ContactForm({
   const sending = useRef(false);
   const [state, setState] = useState<EnquiryState>({});
   const [pending, setPending] = useState(false);
+  const { whatsAppUrl } = state;
 
   useEffect(() => {
     if (state.whatsAppUrl) handoff.current?.focus();
@@ -84,14 +85,14 @@ export function ContactForm({
     return state.errors?.[name] && <span className="form-error" id={id + name}>{state.errors[name]?.[0]}</span>;
   }
 
-  return <form ref={form} className="contact-form" method="post" action="/api/lead/" onSubmit={submit} aria-busy={pending}>
-    {state.whatsAppUrl ? <div className="form-wide">
+  return <form ref={form} className="contact-form" method="post" action="/api/lead/" onSubmit={submit} aria-busy={pending} data-clarity-mask="true">
+    {whatsAppUrl ? <div className="form-wide">
       <p ref={handoff} tabIndex={-1} role="status" data-conversion="lead-submitted">Thanks. We received your enquiry.</p>
       <div className="actions mt-4">
-        <a className="button outline gap-2" href={state.whatsAppUrl}>
+        <button type="button" className="button outline gap-2" data-whatsapp-handoff onClick={() => window.location.assign(whatsAppUrl)}>
           <Image src="/brand/whatsapp.svg" width={24} height={24} alt="" />
           Continue on WhatsApp
-        </a>
+        </button>
       </div>
     </div> : <>
       <div className="contact-form-fields">

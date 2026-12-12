@@ -8,13 +8,15 @@ import "./tracking-consent.css";
 
 const key = "ortix-tracking-consent";
 const changeEvent = "ortix-tracking-consent-change";
+// Ask again when an earlier acceptance did not include Microsoft Clarity.
+const accepted = "accept-v2";
 type Choice = "accept" | "reject";
 let sessionChoice: Choice | undefined;
 
 function getChoice() {
   try {
     const saved = localStorage.getItem(key);
-    return sessionChoice ?? (saved === "accept" || saved === "reject" ? saved : null);
+    return sessionChoice ?? (saved === accepted ? "accept" : saved === "reject" ? "reject" : null);
   } catch {
     return sessionChoice ?? null;
   }
@@ -28,7 +30,7 @@ function subscribe(notify: () => void) {
 function choose(choice: Choice) {
   sessionChoice = choice;
   try {
-    localStorage.setItem(key, choice);
+    localStorage.setItem(key, choice === "accept" ? accepted : choice);
   } catch {
     // Keep the choice in memory when browser storage is unavailable.
   }
@@ -53,10 +55,20 @@ export function TrackingConsent() {
     {googleTagIds[0] && <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagIds[0]}`} strategy="afterInteractive" />}
     <Script src="https://www.googletagmanager.com/gtm.js?id=GTM-T9BR5QXH" strategy="afterInteractive" />
     <Script src="https://connect.facebook.net/en_US/fbevents.js" strategy="afterInteractive" />
+    <Script id="microsoft-clarity" strategy="afterInteractive">{`
+      (function (w, d) {
+        w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+        w.clarity("consentv2", { analytics_Storage: "granted", ad_Storage: "denied" });
+        var tag = d.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.clarity.ms/tag/zrtowmf79q?ref=bwt";
+        d.head.appendChild(tag);
+      })(window, document);
+    `}</Script>
   </>;
   if (choice !== null) return null;
   return <aside className="tracking-consent" aria-label="Analytics preferences">
-    <p>Allow Google analytics tags and Meta Pixel to measure visits and enquiries? <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
+    <p>Allow Google analytics tags and Meta Pixel to measure visits and enquiries, and Microsoft Clarity to record how you use the site? <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
     <div className="tracking-consent-actions">
       <button type="button" className="button" onClick={() => choose("accept")}>Accept</button>
       <button type="button" className="button outline" onClick={() => choose("reject")}>Reject</button>

@@ -76,7 +76,7 @@ export function trackLead(service: string, formLocation: string) {
 export function trackLinkClick(event: MouseEvent) {
   if (event.type === "auxclick" && event.button !== 1) return;
   if (!(event.target instanceof Element)) return;
-  const target = event.target.closest<HTMLElement>("a[href], button[data-cta]");
+  const target = event.target.closest<HTMLElement>("a[href], button[data-cta], button[data-whatsapp-handoff]");
   if (!target) return;
   const page_path = window.location.pathname;
   const location = target.dataset.ctaLocation ?? target.closest("header, footer, main")?.tagName.toLowerCase() ?? "page";
@@ -89,6 +89,7 @@ export function trackLinkClick(event: MouseEvent) {
       track("whatsapp_click", params);
     }
   }
+  if (target.hasAttribute("data-whatsapp-handoff")) track("whatsapp_click", params);
   const cta = target.dataset.cta;
   if (cta) track("cta_click", { ...params, cta, cta_location: location });
 }
