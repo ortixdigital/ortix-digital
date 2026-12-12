@@ -5,6 +5,11 @@ export const homeTitle = `Digital Marketing Agency in Bangalore | ${siteConfig.s
 export const homeDescription = "Ortix Digital is a digital marketing company in Bangalore offering SEO, Google and Meta Ads, website development, WhatsApp automation and custom CRM.";
 
 function confirmedOrigin() {
+  if (process.env.SITE_URL === undefined && process.env.VERCEL_ENV === "production") {
+    const hostname = new URL(siteConfig.url).hostname;
+    const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    if (productionHost === hostname || productionHost === hostname.replace(/^www\./, "")) return siteConfig.url;
+  }
   try {
     const url = new URL(process.env.SITE_URL ?? "");
     if (url.origin === siteConfig.url && url.pathname === "/" && !url.username && !url.password && !url.search && !url.hash) return siteConfig.url;
