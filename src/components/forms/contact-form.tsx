@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { trackLead } from "@/lib/analytics";
 import { services } from "@/data/services";
@@ -87,7 +88,10 @@ export function ContactForm({
     {state.whatsAppUrl ? <div className="form-wide">
       <p ref={handoff} tabIndex={-1} role="status" data-conversion="lead-submitted">Thanks. We received your enquiry.</p>
       <div className="actions mt-4">
-        <a className="button outline" href={state.whatsAppUrl}>Continue on WhatsApp</a>
+        <a className="button outline gap-2" href={state.whatsAppUrl}>
+          <Image src="/brand/whatsapp.svg" width={24} height={24} alt="" />
+          Continue on WhatsApp
+        </a>
       </div>
     </div> : <>
       <div className="contact-form-fields">
