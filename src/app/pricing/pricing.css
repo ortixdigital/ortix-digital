@@ -1,16 +1,268 @@
-﻿.growth-package {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  min-width: 0;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid #e3dadd;
-  border-radius: 1rem;
-  background: white;
+.pricing-hero {
+  --pricing-cream: #fff5e7;
 }
 
-.growth-package ul { display: grid; gap: .5rem; list-style: disc; padding-inline-start: 1.25rem; }
-.growth-package[data-recommended] { border-color: var(--burgundy); box-shadow: 0 0 0 1px var(--burgundy); }
-.package-recommendation { color: var(--burgundy); font-size: .875rem; font-weight: 750; margin-bottom: .5rem; }
-.package-price { color: var(--burgundy); font-size: clamp(1.2rem, 2vw, 1.55rem); font-weight: 750; }
-.package-price span { color: #514d4d; font-size: .875rem; font-weight: 500; white-space: nowrap; }
+.pricing-hero .inner-hero {
+  padding-block: clamp(30px, 4.5vw, 58px);
+  background: radial-gradient(ellipse at 50% 37%, var(--burgundy) 0%, #560015 48%, #31070f 100%);
+  color: var(--pricing-cream);
+  text-align: center;
+}
+
+.pricing-hero .breadcrumb {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.pricing-hero .kicker {
+  justify-content: center;
+}
+
+.pricing-hero .kicker::before {
+  content: none;
+}
+
+.pricing-hero h1 {
+  margin-inline: auto;
+  font-size: clamp(2.1rem, 4.2vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.pricing-hero h1 em {
+  display: block;
+  color: #f7e9d5;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.pricing-hero .inner-hero .copy {
+  max-width: 56ch;
+  margin-inline: auto;
+  color: var(--pricing-cream);
+}
+
+.pricing-hero .actions {
+  margin-top: 22px;
+  justify-content: center;
+  justify-items: center;
+}
+
+.pricing-hero .actions .button {
+  border-radius: 12px;
+  background: var(--pricing-cream);
+  color: #560015;
+}
+
+.pricing-hero .actions .button.outline {
+  border-color: var(--pricing-cream);
+  background: transparent;
+  color: var(--pricing-cream);
+}
+
+.pricing-hero .actions .button:hover {
+  background: #f5dfc5;
+  color: #560015;
+}
+
+.pricing-plans {
+  --pricing-card: #fffaf2;
+  --pricing-border: #dfcbb8;
+  background: #fbf5eb;
+  color: #24191c;
+}
+
+.pricing-plans .kicker::before { background: var(--burgundy); }
+
+.pricing-plans h2 em {
+  color: var(--burgundy);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.growth-package-grid {
+  display: grid;
+  gap: clamp(22px, 3vw, 32px);
+  padding-top: 8px;
+}
+
+.growth-package {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px solid var(--pricing-border);
+  border-radius: 22px;
+  background: var(--pricing-card);
+}
+
+.growth-package[data-recommended] {
+  border-color: var(--burgundy);
+  background: linear-gradient(150deg, var(--burgundy), #4d0717);
+  color: var(--pricing-card);
+}
+
+.growth-package[data-recommended] .copy { color: #f9e9df; }
+
+.package-recommendation {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 22px;
+  transform: translateY(-50%);
+  padding: 4px 11px;
+  border: 1px solid var(--pricing-border);
+  border-radius: 999px;
+  background: var(--pricing-card);
+  color: var(--burgundy);
+  font-size: .78rem;
+  font-weight: 750;
+}
+
+.package-price {
+  color: var(--burgundy);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+.growth-package[data-recommended] .package-price { color: inherit; }
+
+.package-price span {
+  display: block;
+  margin-top: 5px;
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.growth-package ul {
+  display: grid;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--pricing-border);
+  margin-bottom: 6px;
+}
+
+.growth-package li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+
+.growth-package li svg[stroke="currentColor"] {
+  margin-top: 3px;
+  color: var(--burgundy);
+}
+
+.growth-package[data-recommended] li svg[stroke="currentColor"] { color: inherit; }
+
+.package-quote-button.button {
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  border-radius: 999px;
+  border-color: var(--burgundy);
+  background: transparent;
+  color: var(--burgundy);
+}
+
+.package-quote-button.button:hover {
+  background: var(--burgundy);
+  color: white;
+}
+
+.growth-package[data-recommended] .package-quote-button {
+  border-color: var(--pricing-card);
+  background: var(--pricing-card);
+  color: var(--burgundy);
+}
+
+.growth-package[data-recommended] .package-quote-button:hover { background: #f5dfc5; }
+.growth-package[data-recommended] .package-quote-button:focus-visible { outline-color: var(--pricing-card); }
+.package-quote-button svg[stroke="currentColor"] { color: inherit; }
+
+.package-fee-note {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+  padding: 16px 20px;
+  border-inline-start: 3px solid var(--burgundy);
+  background: var(--pricing-card);
+}
+
+.package-fee-note h3 { font-size: 1rem; }
+
+@media (min-width: 900px) {
+  .growth-package-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .package-quote-button svg { transition: translate .2s ease-out; }
+  .package-quote-button:is(:hover, :focus-visible) svg { translate: 2px -2px; }
+}
+
+.pricing-quote {
+  padding-block: 0 clamp(28px, 5vw, 58px);
+  background: #fbf5eb;
+}
+
+.pricing-quote-panel {
+  display: grid;
+  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(18px, 3vw, 38px);
+  border: 1px solid #dfcbb8;
+  border-radius: 22px;
+  background: #fffaf2;
+}
+
+.pricing-quote-panel .kicker {
+  margin-bottom: 12px;
+}
+
+.pricing-quote-panel .kicker::before {
+  background: var(--burgundy);
+}
+
+.pricing-quote-panel h2 em {
+  color: var(--burgundy);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.pricing-quote-panel .copy {
+  max-width: 44ch;
+  margin-top: 14px;
+}
+
+.pricing-quote-panel .contact-form {
+  gap: 10px 12px;
+  padding: 0;
+  background: transparent;
+}
+
+.pricing-quote-panel .contact-form textarea {
+  min-height: 70px;
+}
+
+.pricing-quote-panel .select-wrap svg[stroke="currentColor"] {
+  padding: 0;
+  background: transparent;
+  color: var(--burgundy);
+}
+
+@media (min-width: 600px) {
+  .pricing-quote-panel .contact-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .pricing-quote-panel {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr);
+  }
+}

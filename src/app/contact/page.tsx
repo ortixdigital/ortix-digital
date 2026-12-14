@@ -1,11 +1,10 @@
-import { ClipboardList, Compass, MessagesSquare } from "lucide-react";
+import { ClipboardList, Clock, Compass, MapPin, MessagesSquare } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ContactForm } from "@/components/forms/contact-form";
-import { ContactEnquiryForm } from "./contact-enquiry-form";
+import { ContactEnquiryContent, ContactEnquiryForm } from "./contact-enquiry-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
-import { servicesSection } from "@/data/navigation";
+import { servicesDirectoryPath } from "@/data/navigation";
 import { businessOpeningHours, officeAddress } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
@@ -22,43 +21,51 @@ officeMapUrl.search = new URLSearchParams({
 }).toString();
 
 const nextSteps = [
-  { title: "We review your enquiry", copy: "We look at what you sell, your priority service, and where you want to reach more customers.", Icon: ClipboardList },
-  { title: "We talk through your goals", copy: "We discuss how enquiries come in today, what you want to improve, and what your team can support.", Icon: MessagesSquare },
-  { title: "We discuss where to start", copy: "We explain which work makes sense first and what we would need to put together a scope.", Icon: Compass },
+  { title: "We read your enquiry", copy: "We review what you want to improve and any website, campaign, or lead follow-up details you share.", Icon: ClipboardList },
+  { title: "We clarify your priorities", copy: "If we need more context, we’ll use the contact details you provided to ask about your goals, budget, or timeline.", Icon: MessagesSquare },
+  { title: "We suggest where to start", copy: "We’ll explain which work makes sense first and what we’d need to put together a scope or quote.", Icon: Compass },
 ];
 
 export default function ContactPage() {
   return <div className="contact-page">
     <InnerHero
-      title="Request a Free Digital Marketing Consultation"
-      description="Tell us what you want to improve. We can discuss where customers find you today and which change would be most useful."
-      eyebrow="Contact Us"
+      title={<>Let’s talk about <em>what you want to improve.</em></>}
+      description="Tell us where your business needs help, whether it’s reaching more customers, improving your website, or following up on enquiries. Share what you’ve tried so far so we can discuss where to start."
+      eyebrow="Contact Ortix Digital"
       current={{ label: "Contact", href: "/contact/" }}
       visual={<section className="contact-enquiry" aria-labelledby="enquiry-title">
-        <h2 id="enquiry-title">Tell us about your project</h2>
-        <Suspense fallback={<ContactForm />}>
+        <Suspense fallback={<ContactEnquiryContent />}>
           <ContactEnquiryForm />
         </Suspense>
       </section>}
     />
-    <section className="section paper"><div className="shell">
-      <h2 className="section-title">What happens after you enquire?</h2>
-      <ol className="contact-steps">
-        {nextSteps.map(({ title, copy, Icon }) => <li key={title}>
-          <Icon aria-hidden="true" size={26} />
-          <h3>{title}</h3>
-          <p className="copy">{copy}</p>
+    <section className="section contact-next" id="what-happens-next" aria-labelledby="contact-next-title"><div className="shell">
+      <p className="kicker">What Happens Next</p>
+      <h2 className="section-title" id="contact-next-title">From your enquiry to <em>a clear next step.</em></h2>
+      <ol className="contact-steps" role="list">
+        {nextSteps.map(({ title, copy, Icon }, index) => <li key={title}>
+          <span className="contact-step-icon"><Icon aria-hidden="true" size={24} /></span>
+          <div className="contact-step-body">
+            <h3><span aria-hidden="true">0{index + 1}</span>{title}</h3>
+            <p className="copy">{copy}</p>
+          </div>
         </li>)}
       </ol>
-      <Link className="text-link mt-5" href={servicesSection}>Compare our digital marketing services</Link>
+      <Link className="text-link mt-5" href={servicesDirectoryPath}>Compare our digital marketing services</Link>
     </div></section>
-    <section className="section" id="office-location" aria-labelledby="office-heading">
+    <section className="section contact-office-section" id="office-location" aria-labelledby="office-heading">
       <div className="shell contact-office">
         <div className="contact-office-heading">
-          <p className="kicker">Yelahanka New Town</p>
-          <h2 id="office-heading">Office Location</h2>
-          {officeAddress && <address className="contact-office-address">{officeAddress}</address>}
-          {businessOpeningHours && <p className="copy">Opening hours: {businessOpeningHours.label}</p>}
+          <p className="kicker">Office Location</p>
+          <h2 id="office-heading">Find us in <em>Bengaluru.</em></h2>
+          {officeAddress && <address className="contact-office-info">
+            <MapPin size={18} aria-hidden="true" />
+            <span>{officeAddress}</span>
+          </address>}
+          {businessOpeningHours && <p className="contact-office-info">
+            <Clock size={18} aria-hidden="true" />
+            <span><strong>Opening hours</strong><br />{businessOpeningHours.label}</span>
+          </p>}
           <BusinessLinks showWhatsApp={false} />
         </div>
         <iframe

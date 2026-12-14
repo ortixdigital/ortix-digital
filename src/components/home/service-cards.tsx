@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { servicePath } from "@/data/route-slugs";
 import Link from "next/link";
 import { ArrowRight, Search, Target, PanelsTopLeft, Megaphone, CodeXml, Palette, Mail, MessageCircle, Workflow, Database } from "lucide-react";
@@ -17,13 +20,46 @@ const icons = {
   "custom-crm": Database,
 };
 
+const serviceCategories = {
+  seo: "marketing",
+  "google-ads": "marketing",
+  "meta-ads": "marketing",
+  "social-media-marketing": "marketing",
+  "email-marketing": "marketing",
+  "whatsapp-marketing": "marketing",
+  "website-development": "web",
+  "branding-design": "web",
+  "whatsapp-automation": "automation",
+  "custom-crm": "automation",
+} as const satisfies Record<(typeof services)[number]["slug"], string>;
+
+const filters = [
+  { id: "all", label: "All Services" },
+  { id: "marketing", label: "Marketing" },
+  { id: "web", label: "Web & Branding" },
+  { id: "automation", label: "Automation & CRM" },
+] as const;
+
 export function ServiceCards({ variant = "default" }: { variant?: "default" | "signal" }) {
-  return <div className={variant === "signal" ? "signal-service-grid" : "cards"}>{services.map((service) => {
+  const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
+
+  return <>
+    {variant === "signal" && (
+      <div className="signal-service-filters" role="group" aria-label="Filter services by category">
+        {filters.map(({ id, label }) => (
+          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    )}
+    <div className={variant === "signal" ? "signal-service-grid" : "cards"}>{services.map((service) => {
     if (variant === "signal") {
       return <Link
         className="signal-service-card"
         href={servicePath(service.slug)}
         key={service.slug}
+        hidden={filter !== "all" && serviceCategories[service.slug] !== filter}
       >
         <span className="signal-service-icons">
           <SignalServiceIcon service={service.slug} />
@@ -39,5 +75,6 @@ export function ServiceCards({ variant = "default" }: { variant?: "default" | "s
       <h3>{service.title}</h3><p className="copy">{service.description}</p>
       <Link className="text-link" href={servicePath(service.slug)} aria-label={`Learn more about ${service.title}`}>Learn more</Link>
     </article>;
-  })}</div>;
+    })}</div>
+  </>;
 }

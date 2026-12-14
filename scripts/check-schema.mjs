@@ -29,7 +29,7 @@ function date(value) {
 
 for (const file of readdirSync(build, { recursive: true }).filter(name => name.endsWith(".html"))) {
   const path = file.replaceAll("\\", "/").replace(/\.html$/, "/").replace(/^index\/$/, "/");
-  if (path.startsWith("_") || ["404/", "500/", "services/"].includes(path)) continue;
+  if (path.startsWith("_") || ["404/", "500/"].includes(path)) continue;
   const url = new URL(path, origin).href;
   const html = readFileSync(join(build, file), "utf8");
   const nodes = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
@@ -90,7 +90,7 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   }
 
   const service = one("Service");
-  assert.equal(Boolean(service), path.startsWith("services/"), file);
+  assert.equal(Boolean(service), path.startsWith("services/") && path !== "services/", file);
   if (service) {
     servicePages.add(path);
     assert.equal(service["@id"], url + "#service");

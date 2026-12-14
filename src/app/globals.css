@@ -21,9 +21,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { margin: 0; background: white; color: black; font-family: var(--font-inter), system-ui, "Segoe UI", Arial, sans-serif; }
 button, summary { cursor: pointer; }
 svg[stroke="currentColor"] { color: white; }
-:is(.service-detail-card, .service-fit-panel, .service-example, .contact-steps,
-  .blog-article-checklist, .faq-list summary, .select-wrap,
-  .about-purpose-card:not(.dark)) svg[stroke="currentColor"] {
+:is(.service-detail-card, .service-fit-panel, .service-example,
+  .blog-article-checklist, .faq-list summary, .select-wrap) svg[stroke="currentColor"] {
   box-sizing: content-box;
   padding: 4px;
   border-radius: 6px;

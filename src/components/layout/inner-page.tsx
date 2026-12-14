@@ -11,7 +11,7 @@ export function Breadcrumbs({ current, parents = [] }: { current: Crumb; parents
   </>;
 }
 
-export function InnerHero({ title, description, current, parents = [], visual, eyebrow, children }: { title: string; description: string; current: Crumb; parents?: Crumb[]; visual?: ReactNode; eyebrow?: string; children?: ReactNode }) {
+export function InnerHero({ title, description, current, parents = [], visual, eyebrow, children }: { title: ReactNode; description: string; current: Crumb; parents?: Crumb[]; visual?: ReactNode; eyebrow?: string; children?: ReactNode }) {
   return <section className="section inner-hero dark"><div className="shell">
     <Breadcrumbs current={current} parents={parents} />
     <div className={visual ? "inner-hero-split" : undefined}>

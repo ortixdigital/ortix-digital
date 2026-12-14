@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { services, type CoreServiceSlug } from "@/data/services";
 import { serviceGuides, type ServiceSlug } from "@/data/service-guides";
-import { servicesSection } from "@/data/navigation";
+import { servicesDirectoryPath } from "@/data/navigation";
 import { InnerHero } from "@/components/layout/inner-page";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedServices } from "@/components/related-services";
@@ -133,7 +133,7 @@ export default async function ServicePage({ params }: Props) {
     <InnerHero
       title={service.headline}
       description={design?.description ?? guide.description.replace(/\bBangalore\b/g, "Bengaluru")}
-      parents={[{ label: "Services", href: servicesSection }]}
+      parents={[{ label: "Services", href: servicesDirectoryPath }]}
       current={{ label: service.title, href: servicePath(service.slug) }}
       eyebrow={design?.eyebrow}
       visual={

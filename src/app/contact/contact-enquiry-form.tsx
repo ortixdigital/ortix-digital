@@ -3,7 +3,13 @@
 import { useSearchParams } from "next/navigation";
 import { ContactForm } from "@/components/forms/contact-form";
 
+export function ContactEnquiryContent({ audit = false }: { audit?: boolean }) {
+  return <>
+    <h2 id="enquiry-title">{audit ? "Request a Free Marketing Audit" : "Tell us about your project"}</h2>
+    <ContactForm intent={audit ? "audit" : "consultation"} submitLabel={audit ? undefined : "Send My Enquiry"} />
+  </>;
+}
+
 export function ContactEnquiryForm() {
-  const audit = useSearchParams().get("intent") === "audit";
-  return <ContactForm intent={audit ? "audit" : "consultation"} />;
+  return <ContactEnquiryContent audit={useSearchParams().get("intent") === "audit"} />;
 }

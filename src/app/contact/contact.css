@@ -1,27 +1,47 @@
 .contact-page .inner-hero {
-  padding-block: clamp(36px, 6vw, 76px);
-  background: radial-gradient(ellipse at 23% 85%, #510013 0%, #210008 40%, #000 82%);
+  --contact-cream: #fff5e7;
+  padding-block: clamp(32px, 5vw, 64px);
+  background: radial-gradient(ellipse at 45% 37%, var(--burgundy) 0%, #560015 48%, #31070f 100%);
+  color: var(--contact-cream);
 }
 
 .contact-page .inner-hero-split {
   display: grid;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-  align-items: start;
-  gap: clamp(30px, 6vw, 88px);
+  align-items: center;
+  gap: clamp(24px, 5vw, 62px);
 }
 
 .contact-page .inner-hero h1 {
   max-width: 15ch;
-  font-size: clamp(2.4rem, 5.25vw, 4.4rem);
+  font-size: clamp(2.1rem, 4.2vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -.045em;
   text-wrap: initial;
+}
+
+.contact-page .inner-hero h1 em {
+  display: block;
+  color: #f7e9d5;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.contact-page .inner-hero .kicker::before {
+  content: none;
+}
+
+.contact-page .inner-hero-split > div > .copy {
+  max-width: 50ch;
+  color: var(--contact-cream);
 }
 
 .contact-enquiry {
   padding: clamp(16px, 2.6vw, 28px);
-  border: 1px solid #d9cfd1;
+  border: 1px solid #dfcbb8;
   border-radius: 22px;
-  background: white;
-  color: black;
+  background: #fffaf2;
+  color: #24191c;
 }
 
 .contact-enquiry h2 {
@@ -32,6 +52,8 @@
 .contact-enquiry .contact-form {
   padding: 0;
   gap: 10px 14px;
+  background: transparent;
+  color: inherit;
 }
 
 .contact-enquiry .contact-form label {
@@ -41,46 +63,136 @@
 .contact-enquiry .contact-form input,
 .contact-enquiry .contact-form select,
 .contact-enquiry .contact-form textarea {
-  background: #f9f7f7;
+  background: white;
 }
+
+.contact-enquiry .select-wrap svg[stroke="currentColor"] {
+  padding: 0;
+  background: transparent;
+  color: var(--burgundy);
+}
+
+.contact-enquiry .contact-form :is(input, select, textarea, button, a):focus-visible {
+  outline-color: var(--burgundy);
+}
+
+.contact-enquiry button[type="submit"] { border-radius: 12px; }
 
 .contact-enquiry .contact-form textarea {
   min-height: 72px;
   height: 72px;
 }
 
+.contact-next {
+  padding-block: clamp(40px, 6vw, 76px);
+  background: #fbf5eb;
+  color: #24191c;
+}
+
+.contact-next .kicker::before {
+  background: var(--burgundy);
+}
+
+.contact-next h2 em {
+  color: var(--burgundy);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
 .contact-steps {
+  --contact-step-inset: clamp(16px, 2.5vw, 30px);
+  --contact-step-icon-size: 48px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  border: 1px solid #dfcbb8;
+  border-radius: 20px;
+  background: #fffaf2;
 }
 
 .contact-steps li {
-  padding: clamp(20px, 3vw, 32px);
-  border: 1px solid #ded4d6;
-  border-radius: 16px;
-  background: white;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  padding: var(--contact-step-inset);
 }
 
-.contact-steps svg {
-  margin-bottom: 18px;
+.contact-steps li:not(:last-child)::after {
+  position: absolute;
+  inset-block-start: calc(var(--contact-step-inset) + var(--contact-step-icon-size) / 2);
+  inset-inline-start: calc(var(--contact-step-inset) + var(--contact-step-icon-size));
+  inset-inline-end: calc(-1 * var(--contact-step-inset));
+  border-top: 1px solid #be9e9f;
+  content: "";
+}
+
+.contact-step-icon {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--contact-step-icon-size);
+  aspect-ratio: 1;
+  border: 1px solid #dfcbb8;
+  border-radius: 13px;
+  background: #f6e8e8;
+  color: var(--burgundy);
+}
+
+.contact-step-icon svg[stroke="currentColor"] { color: inherit; }
+
+.contact-step-body h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.contact-step-body h3 span {
+  color: var(--burgundy);
+  font-size: .8rem;
+  font-weight: 750;
 }
 
 .contact-steps .copy {
-  margin-top: 10px;
+  margin-top: 8px;
+}
+
+.contact-office-section {
+  padding-block: clamp(28px, 5vw, 58px);
+  border-top: 1px solid #dfcbb8;
+  background: #fbf5eb;
+  color: #24191c;
 }
 
 .contact-office {
   display: grid;
   overflow: hidden;
-  border: 1px solid #ded4d6;
+  border: 1px solid #dfcbb8;
   border-radius: 22px;
-  background: var(--paper);
+  background: #fffaf2;
 }
 
 .contact-office-heading {
   align-self: center;
   padding: clamp(24px, 4vw, 52px);
+}
+
+.contact-office-heading .kicker {
+  margin-bottom: 12px;
+}
+
+.contact-office-heading .kicker::before {
+  background: var(--burgundy);
+}
+
+.contact-office-heading h2 {
+  margin-bottom: 18px;
+}
+
+.contact-office-heading h2 em {
+  color: var(--burgundy);
+  font-family: Georgia, serif;
+  font-weight: 500;
 }
 
 .contact-office-map {
@@ -91,23 +203,49 @@
   border: 0;
 }
 
-.contact-office .business-links svg { color: inherit; }
-
-@media (min-width: 768px) {
-  .contact-office:has(.contact-office-map) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.contact-office-info {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #514540;
+  font-style: normal;
+  line-height: 1.55;
 }
 
-.contact-office-address {
-  margin-block: 16px 24px;
-  color: #514d4d;
-  font-style: normal;
-  line-height: 1.65;
+.contact-office-info svg[stroke="currentColor"] {
+  margin-top: 3px;
+  color: var(--burgundy);
+}
+
+.contact-office .business-links a { gap: 12px; }
+.contact-office .business-links svg[stroke="currentColor"] { color: inherit; }
+
+@media (min-width: 768px) {
+  .contact-office { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .contact-office-map { border-inline-start: 1px solid #dfcbb8; }
+}
+
+@media (max-width: 767px) {
+  .contact-office-map { border-top: 1px solid #dfcbb8; }
 }
 
 @media (max-width: 767px) {
   .contact-page .inner-hero-split,
   .contact-steps {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-steps li {
+    grid-template-columns: var(--contact-step-icon-size) minmax(0, 1fr);
+  }
+
+  .contact-steps li:not(:last-child)::after {
+    inset-block: calc(var(--contact-step-inset) + var(--contact-step-icon-size)) calc(-1 * var(--contact-step-inset));
+    inset-inline: calc(var(--contact-step-inset) + var(--contact-step-icon-size) / 2) auto;
+    border-top: 0;
+    border-inline-start: 1px solid #be9e9f;
   }
 }
 

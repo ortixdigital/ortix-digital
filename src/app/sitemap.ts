@@ -1,7 +1,7 @@
 import { servicePath } from "@/data/route-slugs";
 import type { MetadataRoute } from "next";
 import { locationPath, locations, locationsPath } from "@/data/locations";
-import { navigation, servicesSection } from "@/data/navigation";
+import { navigation, servicesDirectoryPath } from "@/data/navigation";
 import { services } from "@/data/services";
 import { blogPosts } from "@/data/blog";
 import { clientWork, workPath } from "@/data/client-work";
@@ -9,13 +9,14 @@ import { indexingEnabled, siteUrl } from "@/lib/seo";
 
 // Record substantive edits here and in each content collection when publishing.
 const pageLastModified: Readonly<Partial<Record<string, string>>> = {
-  "/": "2026-12-05",
-  "/about/": "2026-12-04",
-  "/portfolio/": "2026-12-04",
-  "/blog/": "2026-12-04",
-  "/pricing/": "2026-12-04",
-  "/careers/": "2026-12-04",
-  "/contact/": "2026-12-05",
+  "/": "2026-12-14",
+  "/about/": "2026-12-14",
+  [servicesDirectoryPath]: "2026-12-14",
+  "/portfolio/": "2026-12-14",
+  "/blog/": "2026-12-14",
+  "/pricing/": "2026-12-14",
+  "/careers/": "2026-12-14",
+  "/contact/": "2026-12-14",
   "/privacy-policy/": "2026-12-04",
   "/terms-and-conditions/": "2026-12-04",
   [locationsPath]: "2026-12-04",
@@ -26,7 +27,7 @@ const pageLastModified: Readonly<Partial<Record<string, string>>> = {
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!indexingEnabled) return [];
   const paths = [
-    ...navigation.map(({ href }) => href).filter((href) => href !== servicesSection),
+    ...navigation.map(({ href }) => href),
     ...services.map(({ slug }) => servicePath(slug)),
     locationsPath,
     ...locations.map(({ slug }) => locationPath(slug)),

@@ -1,8 +1,10 @@
 ﻿import Link from "next/link";
-import { WorkVisual } from "@/components/home/client-work";
+import { ArrowUpRight } from "lucide-react";
+import { WorkVisual, workServiceName } from "@/components/home/client-work";
 import { InnerHero } from "@/components/layout/inner-page";
-import { clientWork, workPath } from "@/data/client-work";
+import { clientWork, featuredWork, workPath } from "@/data/client-work";
 import { pageMetadata } from "@/lib/seo";
+import "./portfolio.css";
 
 const path = "/portfolio/";
 const description = "Explore Ortix Digital’s client work in website development, paid advertising, social media and custom CRM, with a breakdown of what each project covered.";
@@ -15,28 +17,57 @@ export const metadata = pageMetadata("Digital Marketing & Website Portfolio | OR
 
 export default function PortfolioPage() {
   return <>
-    <InnerHero title="Digital Marketing & Website Portfolio" description={description} current={{ label: "Portfolio", href: path }}>
-      <div className="actions">
-        <Link className="button" href="#case-studies">View Case Studies</Link>
-        <Link className="button outline" href="/contact/">Discuss Your Project</Link>
-      </div>
-    </InnerHero>
-    <section className="section" id="case-studies" aria-labelledby="projects-heading">
+    <div className="portfolio-hero">
+      <InnerHero
+        title={<>Website and digital marketing <em>case studies.</em></>}
+        eyebrow="Ortix Digital Portfolio"
+        description="Explore what Ortix Digital built and managed for clients, from websites and paid campaigns to social media and custom CRM. Each case study explains the brief, our role, and what we delivered."
+        current={{ label: "Portfolio", href: path }}
+        visual={<WorkVisual work={featuredWork} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(48vw - 20px), 616px" preload />}
+      >
+        <div className="actions">
+          <Link className="button" href="#case-studies">Explore Case Studies</Link>
+          <Link className="button outline" href="/contact/">Discuss Your Project</Link>
+        </div>
+      </InnerHero>
+    </div>
+    <section className="section portfolio-projects" id="case-studies" aria-labelledby="projects-heading">
       <div className="shell" id="concept-showcase">
-        <h2 id="projects-heading">Project Case Studies</h2>
-        <ul className="actions" aria-label="Jump to a project">
-          {clientWork.map(({ id, name }) => <li key={id}><Link className="button outline" href={`#${id}`}>{name}</Link></li>)}
-        </ul>
-        {clientWork.map(work => <article className="work-detail split" key={work.id} id={work.id} aria-labelledby={`${work.id}-title`}>
+        <p className="kicker">Project Case Studies</p>
+        <h2 className="section-title" id="projects-heading">The work. <em>The thinking behind it.</em></h2>
+        <div className="portfolio-project-grid">
+          {clientWork.map(work => {
+            const featured = work.id === featuredWork.id;
+
+            return <article className={`portfolio-project${featured ? " portfolio-project-featured" : ""}`} key={work.id} id={work.id} aria-labelledby={`${work.id}-title`}>
+              <WorkVisual
+                work={work}
+                sizes={featured
+                  ? "(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 58vw, 730px"
+                  : "(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(50vw - 38px), 620px"}
+              />
+              <div className="portfolio-project-copy">
+                {featured && <p className="portfolio-project-label">Featured Project</p>}
+                <h3 id={`${work.id}-title`}>{work.name}</h3>
+                {work.credits && <p className="portfolio-project-credit">{work.credits}</p>}
+                <p className="copy">{work.summary}</p>
+                <ul className="portfolio-project-services" aria-label="Services in this case study">
+                  {work.scope.map(({ service }) => <li key={service}>{workServiceName(service)}</li>)}
+                </ul>
+                <Link className="button outline portfolio-project-link" href={workPath(work.id)} aria-label={`View ${work.name} case study`}>
+                  View Case Study <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
+            </article>;
+          })}
+        </div>
+        <section className="portfolio-project-cta dark cta-row" id="discuss-your-project" aria-labelledby="portfolio-project-cta-title">
           <div>
-            <h3 id={`${work.id}-title`}>{work.name}</h3>
-            {work.credits && <p className="mt-2">{work.credits}</p>}
-            {!work.credits && <p className="copy mt-4">{work.summary}</p>}
-            <Link className="button outline mt-4" href={workPath(work.id)}>View {work.name} Case Study</Link>
+            <h2 id="portfolio-project-cta-title">Have a similar project in mind?</h2>
+            <p className="copy">Tell us what you’re planning, whether it’s a website, a paid campaign, or a better way to manage enquiries. We’ll discuss the scope and where to start.</p>
           </div>
-          <WorkVisual work={work} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 48vw, 620px" />
-        </article>)}
-        <Link className="button mt-8" href="/contact/">Discuss Your Project</Link>
+          <Link className="button" data-cta="consultation" href="/contact/">Discuss Your Project</Link>
+        </section>
       </div>
     </section>
   </>;

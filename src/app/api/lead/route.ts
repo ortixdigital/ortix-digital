@@ -2,6 +2,7 @@ import { businessWhatsAppUrl } from "@/lib/business";
 import { siteConfig } from "@/lib/siteConfig";
 import { z } from "zod";
 import { services } from "@/data/services";
+import { quotePlanOptions } from "@/data/packages";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter your full name.").max(100),
@@ -12,6 +13,7 @@ const schema = z.object({
   ).prefault(""),
   company: z.string().trim().max(120).default(""),
   service: z.string().refine((value) => value === "not-sure" || services.some(({ slug }) => slug === value), "Choose a service."),
+  plan: z.string().refine(value => !value || quotePlanOptions.includes(value), "Choose an available plan.").default(""),
   details: z.string().trim().min(20, "Enter at least 20 characters.").max(3000),
   auditUrl: z.string().trim().max(300).refine(
     value => !value || URL.canParse(value) && ["http:", "https:"].includes(new URL(value).protocol),
@@ -83,7 +85,7 @@ export async function POST(request: Request) {
       : { message: "Check the highlighted fields and try again.", errors }, { status: 400 });
   }
 
-  const { name, email, phone, company, service, details, auditUrl, intent } = result.data;
+  const { name, email, phone, company, service, plan, details, auditUrl, intent } = result.data;
   const subject = { consultation: "Consultation", audit: "Free marketing audit", quote: "Custom quote" }[intent];
   const serviceTitle = services.find(item => item.slug === service)?.title ?? "Help me choose";
   const message = [
@@ -94,7 +96,8 @@ export async function POST(request: Request) {
     "Phone: " + phone,
     ...(company ? ["Company: " + company] : []),
     "Service: " + serviceTitle,
-    ...(intent === "audit" && auditUrl ? ["Website: " + auditUrl] : []),
+    ...(intent === "quote" && plan ? ["Plan: " + plan] : []),
+    ...((intent === "audit" || intent === "quote") && auditUrl ? ["Website: " + auditUrl] : []),
     "",
     "Project details: " + details,
   ].join("\n");

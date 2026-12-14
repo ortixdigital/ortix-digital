@@ -1,9 +1,9 @@
-export const servicesSection = "/#services";
+export const servicesDirectoryPath = "/services/";
 
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about/" },
-  { label: "Services", href: servicesSection },
+  { label: "Services", href: servicesDirectoryPath },
   { label: "Portfolio", href: "/portfolio/" },
   { label: "Blog", href: "/blog/" },
   { label: "Pricing", href: "/pricing/" },

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { navigation, servicesSection } from "@/data/navigation";
+import { navigation, servicesDirectoryPath } from "@/data/navigation";
 import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { serviceGroups } from "@/lib/siteConfig";
 import { SignalServiceIcon } from "@/components/home/signal-service-icon";
@@ -68,11 +68,11 @@ export default function Header({ brand }: { brand: ReactNode }) {
           {navigation.map(({ label, href }) => {
             const current = pathname === normalize(href);
             const link = <Link href={href} aria-current={current ? "page" : undefined} onClick={close}>{label}</Link>;
-            return href === servicesSection ? (
+            return href === servicesDirectoryPath ? (
               <div
                 key={href}
                 className="nav-service"
-                data-active={pathname.startsWith("/services/")}
+                data-active={current || pathname.startsWith("/services/")}
                 onPointerEnter={event => {
                   if (event.pointerType === "mouse" && window.matchMedia("(min-width: 1024px) and (hover: hover)").matches) {
                     setServicesMode(mode => mode ?? "hover");
@@ -115,7 +115,7 @@ export default function Header({ brand }: { brand: ReactNode }) {
                     ))}
                   </div>
                   <div className="service-menu-footer">
-                    <Link href={servicesSection} onClick={close}>Explore all services <ArrowRight size={16} aria-hidden="true" /></Link>
+                    <Link href={servicesDirectoryPath} onClick={close}>Explore all services <ArrowRight size={16} aria-hidden="true" /></Link>
                     <Link className="button" data-cta="audit" href={auditContactPath} aria-haspopup="dialog" onClick={event => {
                       openAudit(event, menu ? menuButton.current : servicesButton.current);
                     }}>Get a Free Marketing Audit</Link>
