@@ -20,6 +20,7 @@ export function ConceptGrid() {
             className="concept-art"
             src={`/brand/portfolio/${image}.webp`}
             alt={alt}
+            title={title}
             width={800}
             height={640}
             sizes="(max-width: 420px) calc(100vw - 40px), (max-width: 1023px) calc(50vw - 28px), (max-width: 1320px) calc(25vw - 22px), 308px"

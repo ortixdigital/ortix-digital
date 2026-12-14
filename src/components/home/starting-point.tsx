@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
 import Link from "next/link";
 import { auditContactPath, servicePath } from "@/data/route-slugs";
 import type { ServiceId } from "@/lib/siteConfig";
@@ -67,16 +66,14 @@ export function StartingPoint() {
             </button>)}
           </div>
           <div className="starting-point-recommendation" id="starting-point-recommendation" aria-live="polite">
-            <motion.div key={choice.id}
+            <div key={choice.id}
               className="starting-point-recommendation-content"
-              initial={hasSelected ? { opacity: 0.65, y: 4 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
+              data-transition={hasSelected || undefined}
             >
               <h3>{choice.title}</h3>
               <p>{choice.description}</p>
               <ul>{choice.services.map(([id, label]) => <li key={id}><Link href={servicePath(id)}>{label}</Link></li>)}</ul>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

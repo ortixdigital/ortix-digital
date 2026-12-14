@@ -141,6 +141,7 @@ export default async function ServicePage({ params }: Props) {
           className="service-hero-art"
           src={`/brand/signal/${slug}.webp`}
           alt={serviceArt[slug].alt}
+          title={service.title}
           width={serviceArt[slug].width}
           height={serviceArt[slug].height}
           sizes="(max-width: 767px) min(calc(100vw - 40px), 550px), min(calc(47vw - 20px), 550px)"
@@ -182,7 +183,7 @@ export default async function ServicePage({ params }: Props) {
         <h2 id="service-guides-title">Related guides</h2>
         <div className="service-guide-grid">
           {articles.map(({ path, title, description, cover, coverAlt, coverWidth, coverHeight }) => <article key={path} className="service-guide-card">
-            <Image src={cover} alt={coverAlt} width={coverWidth} height={coverHeight} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(33vw - 28px), 410px" />
+            <Image src={cover} alt={coverAlt} title={title} width={coverWidth} height={coverHeight} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(33vw - 28px), 410px" />
             <div className="service-guide-card-copy">
               <h3><Link href={path}>{title}</Link></h3>
               <p className="copy">{description}</p>

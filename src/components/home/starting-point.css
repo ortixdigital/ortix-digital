@@ -49,3 +49,12 @@
 @media (prefers-reduced-motion: reduce) {
   .starting-point-recommendation-content { opacity: 1 !important; transform: none !important; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .starting-point-recommendation-content[data-transition] {
+    animation: starting-point-reveal .2s ease-out;
+  }
+
+  @keyframes starting-point-reveal {
+    from { opacity: .65; transform: translateY(4px); }
+  }
+}

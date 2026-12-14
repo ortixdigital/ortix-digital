@@ -22,7 +22,7 @@ export default function BlogPage() {
       <div className="shell blog-library">
         <article className="blog-feature">
           <div className="blog-feature-art">
-            <Image src={seoAuditPost.cover} alt={seoAuditPost.coverAlt} width={1200} height={800} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(53vw - 22px), 675px" />
+            <Image src={seoAuditPost.cover} alt={seoAuditPost.coverAlt} title={seoAuditPost.title} width={1200} height={800} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(53vw - 22px), 675px" />
           </div>
           <div className="blog-feature-copy">
             <p className="kicker">Featured SEO Guide</p>

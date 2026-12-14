@@ -87,6 +87,7 @@ export default function Home() {
             className="signal-hero-image"
             src="/brand/about-campaign-team.webp"
             alt="Illustrative scene of a team reviewing a digital marketing campaign"
+            title="Digital marketing campaign review"
             width={1200}
             height={900}
             sizes="(max-width: 767px) min(calc(100vw - 40px), 440px), (max-width: 1320px) calc(47vw - 20px), 600px"
@@ -112,6 +113,7 @@ export default function Home() {
           className="home-about-image"
           src="/brand/about-studio-mockup.webp"
           alt="Illustrative creative studio with an Ortix Digital sign on the wall"
+          title="Ortix Digital studio concept"
           width={1200}
           height={900}
           sizes="(max-width: 767px) calc(100vw - 82px), (max-width: 1320px) calc(49vw - 23px), 620px"
@@ -133,7 +135,7 @@ export default function Home() {
             <figure className="signal-testimonial" key={id}>
               <blockquote className="copy"><p>“{quote}”</p></blockquote>
               <figcaption>
-                {image?.startsWith("/") && <Image src={image} alt={company ?? name} width={48} height={48} sizes="48px" />}
+                {image?.startsWith("/") && <Image src={image} alt={company ?? name} title={name} width={48} height={48} sizes="48px" />}
                 <strong>{name}</strong>
                 {(role || company) && <span>{[role, company].filter(value => value && !value.includes("TODO_REPLACE")).join(", ")}</span>}
                 <span>{service}</span>
@@ -157,6 +159,7 @@ export default function Home() {
                 className="signal-blog-image"
                 src={cover}
                 alt={coverAlt}
+                title={title}
                 width={coverWidth}
                 height={coverHeight}
                 sizes="(max-width: 680px) calc(100vw - 80px), (max-width: 1023px) calc(50vw - 48px), (max-width: 1320px) calc(33vw - 44px), 376px"

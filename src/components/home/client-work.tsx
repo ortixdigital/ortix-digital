@@ -9,6 +9,6 @@ export function workServiceName(service: Work["scope"][number]["service"]) {
 
 export function WorkVisual({ work, sizes }: { work: Work; sizes: string }) {
   return <figure className="work-visual">
-    <Image src={`/brand/portfolio/${work.id}.webp`} alt={work.imageAlt} width={960} height={720} sizes={sizes} />
+    <Image src={`/brand/portfolio/${work.id}.webp`} alt={work.imageAlt} title={work.name} width={960} height={720} sizes={sizes} />
   </figure>;
 }

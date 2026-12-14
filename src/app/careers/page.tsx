@@ -33,6 +33,7 @@ export default function CareersPage() {
           className="careers-hero-image"
           src="/brand/careers-studio.webp"
           alt="Illustrative scene of three colleagues reviewing design work in a studio"
+          title="Design team reviewing creative work"
           width={1320}
           height={880}
           sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(50vw - 21px), 635px"

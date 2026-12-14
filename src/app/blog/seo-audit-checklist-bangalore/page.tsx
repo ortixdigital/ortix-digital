@@ -47,7 +47,7 @@ export default function SeoAuditArticle() {
       eyebrow="SEO Guide"
       parents={[{ label: "Blog", href: "/blog/" }]}
       current={{ label: title, href: path }}
-      visual={<Image className="blog-article-cover" src={cover} alt={seoAuditPost.coverAlt} width={1200} height={800} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(45vw - 19px), 578px" preload />}
+      visual={<Image className="blog-article-cover" src={cover} alt={seoAuditPost.coverAlt} title={seoAuditPost.title} width={1200} height={800} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(45vw - 19px), 578px" preload />}
     >
       <ArticleByline authorId={authorId} datePublished={seoAuditPost.datePublished} lastUpdated={lastUpdated} />
     </InnerHero>
