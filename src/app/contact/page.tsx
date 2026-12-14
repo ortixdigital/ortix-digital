@@ -44,7 +44,7 @@ export default function ContactPage() {
       <h2 className="section-title" id="contact-next-title">From your enquiry to <em>a clear next step.</em></h2>
       <ol className="contact-steps" role="list">
         {nextSteps.map(({ title, copy, Icon }, index) => <li key={title}>
-          <span className="contact-step-icon"><Icon aria-hidden="true" size={24} /></span>
+          <span className="contact-step-icon"><Icon size={24} stroke="var(--burgundy)" aria-hidden="true" /></span>
           <div className="contact-step-body">
             <h3><span aria-hidden="true">0{index + 1}</span>{title}</h3>
             <p className="copy">{copy}</p>

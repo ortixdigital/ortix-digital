@@ -139,8 +139,6 @@
   color: var(--burgundy);
 }
 
-.contact-step-icon svg[stroke="currentColor"] { color: inherit; }
-
 .contact-step-body h3 {
   display: flex;
   align-items: baseline;

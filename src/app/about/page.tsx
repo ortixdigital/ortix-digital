@@ -45,12 +45,12 @@ export default function AboutPage() {
       <h2 className="section-title" id="about-purpose-title">What we work toward. <em>How we get there.</em></h2>
       <div className="about-purpose">
         <article className="about-purpose-card">
-          <Eye aria-hidden="true" />
+          <span className="about-purpose-icon"><Eye size={24} stroke="var(--burgundy)" aria-hidden="true" /></span>
           <h3>Our Vision</h3>
           <p className="copy">Help businesses across Bengaluru and Karnataka build an online presence that customers can find, understand and trust.</p>
         </article>
         <article className="about-purpose-card">
-          <Target aria-hidden="true" />
+          <span className="about-purpose-icon"><Target size={24} stroke="var(--burgundy)" aria-hidden="true" /></span>
           <h3>Our Mission</h3>
           <p className="copy">Agree on clear marketing priorities, explain the work as it happens, and use campaign data and client feedback to decide what to improve next.</p>
         </article>
