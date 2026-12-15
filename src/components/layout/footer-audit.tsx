@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { servicePath } from "@/data/route-slugs";
 
 const routesWithConsultation = new Set(
-  [servicePath("seo"), servicePath("google-ads"), servicePath("meta-ads")].map(path => path.replace(/\/$/, "")),
+  [servicePath("seo"), servicePath("google-ads"), servicePath("meta-ads"), servicePath("social-media-marketing"), servicePath("email-marketing"), servicePath("whatsapp-marketing"), servicePath("website-development"), servicePath("branding-design"), servicePath("whatsapp-automation"), servicePath("custom-crm")].map(path => path.replace(/\/$/, "")),
 );
 
 export function FooterAudit({ children }: { children: ReactNode }) {

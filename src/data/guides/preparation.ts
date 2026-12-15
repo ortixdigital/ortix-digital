@@ -33,28 +33,27 @@ export const preparation: Record<CoreServiceSlug, ServiceGuide["sections"][numbe
     title: "What to prepare before planning social content",
     copy: "Collect the questions your customers ask, the services you want to promote and examples of photos or updates you can share. Identify who can check technical facts and who signs off the content. A workable calendar depends on those decisions. Share any events or seasonal changes that will affect the plan, such as when a service opens for bookings or when the business has limited availability.",
     topics: [
-      ["What to look for in a social media scope", "Distinguish planning, writing, design, video production, publishing and replying to messages. Decide what the business can handle and what it needs help with. A calendar should make approval deadlines and asset requirements clear. If certain posts rely on filming or customer permission, plan realistic alternatives so that useful content can still go out when material is delayed. Confirm how performance will be reviewed and what a review will help you decide."],
-      ["How to build a useful content backlog", "Ask sales and service staff to note questions that come up in real conversations. Each question can become an explainer, a comparison or a prompt for a longer guide on the website. Revisit the list after publishing to see which answers create better conversations and which topics need more detail. This approach makes the calendar more relevant and gives the business reasons to publish beyond keeping a channel active."],
-      ["What to check before publishing", "Read the post as someone who has never heard of the business. The opening lines or first frame should make the subject clear, and any related link should help a reader take the promised next step. Check captions, crop boundaries, service details and permissions for photos before approval. Decide how your team will respond if comments or messages raise a question the post did not cover. When an update changes availability, include a clear timeframe so people do not act on old information later. A quick check like this makes each post easier to use and reduces preventable edits after it goes live."],
-      ["Plan how your website and profiles support one another", "A post about a service can link to a page with fuller explanations for people ready to enquire. The service page can answer questions the social post raises, such as what is included or which areas are covered. Follow the link on a phone before publishing. If people repeatedly ask the same question after reading both, use that feedback to clarify the most relevant page."],
+      ["Profiles and priorities", "Send your profile links and tell us which services or upcoming dates to feature."],
+      ["Photos and footage", "Share approved brand assets and examples of your work, with permission to publish them."],
+      ["Review and replies", "Name who signs off on posts and who handles comments and messages."],
     ],
   },
   "website-development": {
     title: "What to bring to the first website review",
     copy: "Share the current site, priority services and any pages that ads or partners link to. Identify who can approve content and manage domain and hosting access.",
     topics: [
-      ["Agree what you will receive", "The proposal should identify the pages, integrations, content responsibilities and launch checks. Confirm who makes updates after the project ends."],
-      ["Test the handover", "Ask a site owner to edit a page and retrieve a test enquiry. Record who has access to the live site and its supporting accounts."],
+      ["Current site and key pages", "Share your site URL and flag pages linked from ads, search or partner sites."],
+      ["Content and features", "Share brand assets, service details and any forms, payments or other integrations you need."],
+      ["Access and responsibilities", "Identify who manages the domain and hosting, approves the site and handles updates after launch."],
     ],
   },
   "branding-design": {
     title: "What to prepare for a branding project",
     copy: "Gather the assets you use today and a few examples of where they are difficult to apply. Identify which channels matter first and who needs to reuse the work afterwards. Tell us whether there are existing elements your customers recognise and what must be preserved. A clear brief can save time that would otherwise be spent exploring design changes the business does not need.",
     topics: [
-      ["What to agree before design starts", "Confirm what is included in the identity, how concepts will be reviewed and who makes the final decision. Discuss where assets will appear and which file formats your team needs. If the same system must work for a site, paid ads and everyday social posts, bring examples of the content those formats carry. Planning real applications early helps prevent a direction that works only at a large size or with unusually short text."],
-      ["How to review design work in context", "Ask to see the identity in a realistic layout where the customer needs to read or do something. A website banner needs a readable heading and next step. An ad still has to communicate the offer in a small placement. A template should work when staff replace the image or change the copy. These checks make design feedback more concrete and help confirm that the finished assets will be useful in routine work."],
-      ["How to roll out updated branding", "Start with the places customers see most often. For a service business those may include the homepage, key ads, social profiles and materials used when responding to enquiries. Identify old assets that should be replaced and any campaigns that need to keep their current files until a planned end date. Make the approved assets easy for staff to find. An organised rollout prevents customers from seeing several different versions of the identity at once and gives the team time to confirm that links, file sizes and layouts still work in each channel."],
-      ["When to update the guidelines", "If the business adds a new channel or begins to produce a format the original design never covered, review what the team had to improvise. Add a practical example to the guidelines once the new format is agreed. That is usually more useful than creating extra rules in advance for materials the business may never need."],
+      ["Existing assets", "Share your current logo, guidelines and examples of what should stay or change."],
+      ["Where the design will appear", "Tell us which website pages, social formats or campaign placements matter first."],
+      ["Approval and editing", "Identify who signs off and who needs to edit the templates after handover."],
     ],
   },
 };

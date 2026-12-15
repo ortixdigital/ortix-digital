@@ -11,21 +11,19 @@ export function HolidayOffer() {
   const end = Date.parse(promo.endsAt);
   return <div className="holiday-offer">
     <div className="shell">
-      <div className="holiday-offer-business">
-        <BusinessProfiles className="holiday-offer-profiles" />
-        <div className="holiday-offer-contact">
-          <a href={`tel:${businessPhone}`} aria-label={`Call ${businessPhoneLabel}`}>
-            <Phone size={15} aria-hidden="true" />
-            <span>{businessPhoneLabel}</span>
-          </a>
-          <a href={`mailto:${businessEmail}`} aria-label={`Email ${businessEmail}`}>
-            <Mail size={16} aria-hidden="true" />
-            <span>{businessEmail}</span>
-          </a>
-        </div>
+      <div className="holiday-offer-contact">
+        <a href={`tel:${businessPhone}`} aria-label={`Call ${businessPhoneLabel}`}>
+          <Phone size={15} aria-hidden="true" />
+          <span>{businessPhoneLabel}</span>
+        </a>
+        <a href={`mailto:${businessEmail}`} aria-label={`Email ${businessEmail}`}>
+          <Mail size={16} aria-hidden="true" />
+          <span>{businessEmail}</span>
+        </a>
       </div>
       {promo.enabled && Number.isFinite(start) && Number.isFinite(end) && end > start &&
         <PromoMessage promo={promo} start={start} end={end} />}
+      <BusinessProfiles className="holiday-offer-profiles" />
     </div>
   </div>;
 }

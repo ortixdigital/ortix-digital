@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { serviceGroups, siteConfig } from "@/lib/siteConfig";
 import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
@@ -59,7 +59,10 @@ export default function Footer() {
             <MapPin size={18} aria-hidden="true" />
             {officeDirectionsUrl ? <a href={officeDirectionsUrl}>{officeAddress}</a> : <span>{officeAddress}</span>}
           </address>}
-          {businessOpeningHours && <p className="footer-hours">Opening hours: {businessOpeningHours.label}</p>}
+          {businessOpeningHours && <p className="footer-hours">
+            <Clock size={18} aria-hidden="true" />
+            <span>Opening hours: {businessOpeningHours.label}</span>
+          </p>}
         </div>
       </div>
       <div className="shell footer-bottom">

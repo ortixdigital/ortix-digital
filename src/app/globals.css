@@ -13,6 +13,7 @@
 :root {
   --red: #ff0000;
   --burgundy: #6d001a;
+  --site-chrome-background: #fffaf5;
   --paper: #f3f2f2;
   --gradient: linear-gradient(120deg, #ff0000, #6d001a);
   --deep-gradient: linear-gradient(120deg, #6d001a, #000);
@@ -57,7 +58,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); letter-spacing: -.02em; }
 .business-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .dark .business-links a { color: white; }
 .business-links svg { flex: none; }
-.site-header { position: sticky; top: 0; z-index: 20; background: white; color: #171717; border-bottom: 1px solid #e5e5e5; }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--site-chrome-background); color: #171717; border-bottom: 1px solid #e5e5e5; }
 .site-header svg[stroke="currentColor"] { color: inherit; }
 .header-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; height: 79px; }
 .desktop-cta { align-self: center; }

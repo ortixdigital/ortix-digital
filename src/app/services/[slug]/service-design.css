@@ -197,9 +197,9 @@
 .google-ads-budget .seo-pricing-price dt:not(:first-child) { margin-top: 16px; }
 .google-ads-budget .seo-pricing-price dd { margin-top: 5px; color: #f9e9df; }
 
-.meta-ads-lead-quality .seo-pricing-price dl { display: grid; gap: 12px; }
-.meta-ads-lead-quality .seo-pricing-price dt { font-weight: 750; }
-.meta-ads-lead-quality .seo-pricing-price dd { margin-top: 3px; color: #f9e9df; }
+.service-review-panels .seo-pricing-price dl { display: grid; gap: 12px; }
+.service-review-panels .seo-pricing-price dt { font-weight: 750; }
+.service-review-panels .seo-pricing-price dd { margin-top: 3px; color: #f9e9df; }
 
 .seo-pricing-price .button {
   margin-top: auto;
@@ -292,10 +292,10 @@
 .service-readiness-example svg { flex: none; }
 .service-readiness-example .copy { margin-top: 8px; }
 
-.meta-ads-preflight { padding-block: clamp(36px, 5vw, 64px); }
-.meta-ads-preflight dl { border-top: 1px solid #dfcbb8; }
-.meta-ads-preflight dl > div { padding-block: 12px; border-bottom: 1px solid #dfcbb8; }
-.meta-ads-preflight dt { color: var(--burgundy); font-weight: 750; }
+.service-preparation { padding-block: clamp(36px, 5vw, 64px); }
+.service-preparation dl { border-top: 1px solid #dfcbb8; }
+.service-preparation dl > div { padding-block: 12px; border-bottom: 1px solid #dfcbb8; }
+.service-preparation dt { color: var(--burgundy); font-weight: 750; }
 
 .seo-coverage {
   background: #fbf5eb;

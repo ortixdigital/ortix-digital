@@ -1,11 +1,9 @@
 import { faqSchema, serviceSchema } from "@/lib/schema";
-import { blogPosts, seoAuditPost } from "@/data/blog";
 import { serviceArt } from "@/data/service-art";
 import { servicePath, serviceUrlSlugs } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { services, type CoreServiceSlug } from "@/data/services";
 import { serviceGuides, type ServiceSlug } from "@/data/service-guides";
 import { servicesDirectoryPath } from "@/data/navigation";
@@ -16,6 +14,8 @@ import { ServiceFaqAndEnquiry, consultationLabel, enquiryId, enquiryTitle } from
 import { pageMetadata } from "@/lib/seo";
 import { SeoSections } from "./seo-sections";
 import { GoogleAdsSections } from "./google-ads-sections";
+import { CommunicationSections } from "./communication-sections";
+import { CustomCrmSections } from "./custom-crm-sections";
 import { GuidedServiceSections } from "./guided-service-sections";
 import { ResultsSnapshot } from "./results-snapshot";
 import "./service-design.css";
@@ -39,15 +39,15 @@ const designs: Record<CoreServiceSlug, {
     eyebrow: "Facebook & Instagram Advertising",
   },
   "social-media-marketing": {
-    description: "Give people a reason to follow your business. Plan useful posts, create a manageable publishing calendar, and learn from how people respond.",
+    description: "We plan and create posts, publish on the channels you use, and review what earns replies, saves and enquiries.",
     eyebrow: "Social Strategy & Content Planning",
   },
   "website-development": {
-    description: "Build a responsive, search-friendly website that explains your services and makes it easy for customers to enquire.",
+    description: "We design and build mobile-friendly business websites, landing pages and online stores, with clear navigation and a straightforward path to enquire or buy.",
     eyebrow: "Responsive Websites & Enquiry Flows",
   },
   "branding-design": {
-    description: "Make your business recognisable across websites, social posts and ads with a visual identity and assets your team can use.",
+    description: "We design logos, brand guidelines and reusable graphics for your website, social posts and campaigns, so your team can create new materials that look consistent.",
     eyebrow: "Visual Identity & Digital Creative",
   },
 };
@@ -56,17 +56,27 @@ const editorialHeroArt = {
   seo: { src: "/brand/seo-audit-hero.webp", alt: "Illustration of an analyst reviewing an SEO page audit and a keyword-to-page map", width: 1200, height: 800 },
   "google-ads": { src: "/brand/google-ads-search-hero.webp", alt: "Laptop showing an illustrative paid search campaign dashboard", width: 1200, height: 800 },
   "meta-ads": { src: "/brand/meta-ads-social-hero.webp", alt: "Two phones showing illustrative feed and story ads for the same interior design campaign", width: 1200, height: 800 },
-} satisfies Partial<Record<ServiceSlug, { src: string; alt: string; width: number; height: number }>>;
+  "social-media-marketing": { src: "/brand/social-media-planning-hero.webp", alt: "Phone displaying a social media carousel next to a publishing calendar", width: 1200, height: 800 },
+  "email-marketing": { src: "/brand/email-marketing-newsletter-hero.webp", alt: "Laptop and phone showing desktop and mobile layouts of an email newsletter", width: 1200, height: 800 },
+  "whatsapp-marketing": { src: "/brand/whatsapp-marketing-campaign-hero.webp", alt: "Phone showing an illustrative WhatsApp campaign offer and a customer reply", width: 1200, height: 800 },
+  "website-development": { src: "/brand/website-development-responsive-hero.webp", alt: "Laptop and phone showing desktop and mobile layouts of the same website", width: 1200, height: 800 },
+  "branding-design": { src: "/brand/branding-design-identity-hero.webp", alt: "Illustrative brand guide, colour swatches, printed materials and a matching digital design", width: 1200, height: 800 },
+  "whatsapp-automation": { src: "/brand/whatsapp-automation-handoff-hero.webp", alt: "Phone showing an illustrative automated chat reply and a handover to a team member", width: 1200, height: 800 },
+  "custom-crm": { src: "/brand/custom-crm-pipeline-hero.webp", alt: "Laptop showing an illustrative CRM pipeline with lead stages, assigned owners and follow-up tasks", width: 1200, height: 800 },
+} satisfies Record<ServiceSlug, { src: string; alt: string; width: number; height: number }>;
 
 const editorialHeroSupport = {
   seo: "Find out what’s limiting your search visibility and which fixes to prioritise.",
   "google-ads": "Reach people already searching for your services.",
   "meta-ads": "Reach new customers on Facebook and Instagram.",
+  "social-media-marketing": "Give customers a clear picture of what you do before they get in touch.",
+  "email-marketing": "Stay in touch with people who’ve opted in to hear from you.",
+  "whatsapp-marketing": "Send offers, launch announcements and service updates to customers who’ve opted in.",
+  "website-development": "Make it easy for customers to understand what you offer and take the next step.",
+  "branding-design": "Make your business easy to recognise wherever customers see it.",
+  "whatsapp-automation": "Give customers a clear next step when they message you.",
+  "custom-crm": "Know who owns each enquiry and what needs to happen next.",
 } satisfies Record<keyof typeof editorialHeroArt, string>;
-
-function hasEditorialHero(slug: ServiceSlug): slug is keyof typeof editorialHeroArt {
-  return Object.hasOwn(editorialHeroArt, slug);
-}
 
 function hasCoreDesign(slug: ServiceSlug): slug is CoreServiceSlug {
   return Object.hasOwn(designs, slug);
@@ -113,7 +123,7 @@ const searchMetadata: Record<string, readonly [title: string, description: strin
   ],
   "/services/whatsapp-marketing-bangalore/": [
     "WhatsApp Marketing Services in Bangalore | ORTIX DIGITAL",
-    "Plan WhatsApp campaigns for customers who opt in. Use relevant offers, announcements and follow-ups, with a clear way for customers to reply or enquire.",
+    "Plan WhatsApp marketing in Bangalore for opted-in customers. Write offers and updates, schedule sends and track replies, redemptions and orders.",
   ],
   "/services/whatsapp-automation-bangalore/": [
     "WhatsApp Business Automation in Bangalore | ORTIX DIGITAL",
@@ -129,6 +139,17 @@ export async function generateMetadata({ params }: Props) {
   const service = findService((await params).slug);
   const path = servicePath(service.slug);
   const [title, description] = searchMetadata[path];
+  if (
+    service.slug === "social-media-marketing"
+    || service.slug === "email-marketing"
+    || service.slug === "whatsapp-marketing"
+    || service.slug === "website-development"
+    || service.slug === "branding-design"
+    || service.slug === "whatsapp-automation"
+    || service.slug === "custom-crm"
+  ) {
+    return pageMetadata(title, description, path, false, editorialHeroArt[service.slug]);
+  }
   return pageMetadata(title, description, path, false, {
     src: `/brand/signal/${service.slug}.webp`,
     ...serviceArt[service.slug],
@@ -138,25 +159,33 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const service = findService((await params).slug);
   const { slug } = service;
-  const editorialHero = hasEditorialHero(slug);
+  const isEmailMarketing = slug === "email-marketing";
+  const isWhatsAppMarketing = slug === "whatsapp-marketing";
+  const isWhatsAppAutomation = slug === "whatsapp-automation";
+  const isCustomCrm = slug === "custom-crm";
+  const isWebsiteDevelopment = slug === "website-development";
+  const isBranding = slug === "branding-design";
   const guide = serviceGuides[slug];
-  const matchingArticles = blogPosts.filter(post => post.service === slug || post.relatedServices.some(id => id === slug));
-  const relatedArticles = blogPosts.filter(post => guide.related.some(id => id === post.service));
-  const articles = (matchingArticles.length ? matchingArticles : relatedArticles.length ? relatedArticles : [seoAuditPost]).slice(0, 3);
   const core = hasCoreDesign(slug);
   const design = core ? designs[slug] : undefined;
-  const description = design?.description ?? guide.description.replace(/\bBangalore\b/g, "Bengaluru");
-  const heroArt = editorialHero
-    ? editorialHeroArt[slug]
-    : { src: `/brand/signal/${slug}.webp`, ...serviceArt[slug] };
+  const description = isEmailMarketing
+    ? "We plan newsletters, welcome sequences and follow-up emails, then review clicks and replies to decide what to send next."
+    : isWhatsAppMarketing
+    ? "We help you choose who receives each campaign, write the message and track replies so you can plan the next send."
+    : isWhatsAppAutomation
+    ? "We set up WhatsApp workflows to answer common questions, collect enquiry details and pass conversations to your team when a person needs to take over."
+    : isCustomCrm
+    ? "We build a CRM around how your team receives leads, assigns follow-ups and tracks deals from first contact to close."
+    : design?.description ?? guide.description.replace(/\bBangalore\b/g, "Bengaluru");
+  const heroArt = editorialHeroArt[slug];
 
-  return <div className={editorialHero ? "service-landing service-landing-editorial" : "service-landing"}>
+  return <div className="service-landing service-landing-editorial">
     <InnerHero
-      title={editorialHero ? <>{service.headline.slice(0, -"Bangalore".length)}<em>Bangalore</em></> : service.headline}
-      description={editorialHero ? <><strong className="service-hero-support">{editorialHeroSupport[slug]}</strong>{description}</> : description}
+      title={isWebsiteDevelopment ? <>Website Design &amp; Development in <em>Bangalore</em></> : isBranding ? <>Branding &amp; Design Services in <em>Bangalore</em></> : isWhatsAppAutomation ? <>WhatsApp Business Automation in <em>Bangalore</em></> : <>{service.headline.slice(0, -"Bangalore".length)}<em>Bangalore</em></>}
+      description={<><strong className="service-hero-support">{editorialHeroSupport[slug]}</strong>{description}</>}
       parents={[{ label: "Services", href: servicesDirectoryPath }]}
       current={{ label: service.title, href: servicePath(service.slug) }}
-      eyebrow={design?.eyebrow}
+      eyebrow={isEmailMarketing ? "Email Campaigns & Automation" : isWhatsAppMarketing ? "Opt-in WhatsApp Campaigns" : isWhatsAppAutomation ? "Automated Replies & Team Handover" : isCustomCrm ? "Lead Tracking & Follow-up" : design?.eyebrow}
       visual={
         <Image
           className="service-hero-art"
@@ -174,46 +203,15 @@ export default async function ServicePage({ params }: Props) {
         <Link className="button" data-cta="consultation" href={`#${enquiryId(slug)}`}>{consultationLabel[slug] ?? enquiryTitle[slug]}</Link>
         <a className="button outline" href={`#${service.slug}-deliverables`}>{slug === "website-development" ? "Explore Website Services" : slug === "branding-design" ? "Explore Branding Services" : "See What’s Included"}</a>
       </div>
-      {!editorialHero && <p className="service-consultation-note">During the free consultation, we’ll discuss your goals, what you’ve tried, and the next step that fits your budget.</p>}
     </InnerHero>
     {core ? <>
       {slug === "seo" ? <SeoSections /> : slug === "google-ads" ? <GoogleAdsSections /> : (
         <GuidedServiceSections slug={slug} />
       )}
-    </> : (
-      <>
-        <section className="section paper" id={`${slug}-deliverables`}>
-          <div className="shell">
-            {guide.sections.map(({ title, copy, topics }) => <div key={title}>
-              <div className="service-heading"><h2>{title}</h2><p className="copy">{copy}</p></div>
-              <div className="service-card-grid">
-                {topics?.map(([heading, detail]) => <article className="service-detail-card" key={heading}>
-                  <h3>{heading}</h3><p className="copy">{detail}</p>
-                </article>)}
-              </div>
-            </div>)}
-          </div>
-        </section>
-      </>
-    )}
+    </> : isEmailMarketing || isWhatsAppMarketing || isWhatsAppAutomation ? <CommunicationSections slug={slug} /> : <CustomCrmSections />}
     <ServiceFaqAndEnquiry slug={slug} title={service.title} />
     <ResultsSnapshot service={slug} />
-    <RelatedServices serviceIds={guide.related} campaign={editorialHero ? slug : undefined} />
-    {!editorialHero && <section className="section service-guide-showcase" aria-labelledby="service-guides-title">
-      <div className="shell">
-        <h2 id="service-guides-title">Related guides</h2>
-        <div className="service-guide-grid">
-          {articles.map(({ path, title, description, cover, coverAlt, coverWidth, coverHeight }) => <article key={path} className="service-guide-card">
-            <Image src={cover} alt={coverAlt} title={title} width={coverWidth} height={coverHeight} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) calc(33vw - 28px), 410px" />
-            <div className="service-guide-card-copy">
-              <h3><Link href={path}>{title}</Link></h3>
-              <p className="copy">{description}</p>
-              <span className="service-guide-action" aria-hidden="true">Read guide <ArrowRight size={17} /></span>
-            </div>
-          </article>)}
-        </div>
-      </div>
-    </section>}
+    <RelatedServices serviceIds={guide.related} campaign={slug} />
     <JsonLd data={serviceSchema(servicePath(slug), service.title, guide.description)} />
     <JsonLd data={faqSchema(servicePath(slug), guide.faq)} />
   </div>;

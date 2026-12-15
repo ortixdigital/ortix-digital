@@ -100,12 +100,15 @@ export default function Header({ brand }: { brand: ReactNode }) {
                       <div className="service-menu-group" key={title}>
                         <p className="service-menu-group-label" id={`service-menu-group-${index}`}>{title}</p>
                         <ul aria-labelledby={`service-menu-group-${index}`}>
-                          {entries.map(({ id, name }) => {
+                          {entries.map(({ id, name, shortDescription }) => {
                             const path = servicePath(id);
                             return <li key={id}>
                               <Link href={path} aria-current={pathname === normalize(path) ? "page" : undefined} onClick={close}>
                                 <span className="service-menu-icon"><SignalServiceIcon service={id} /></span>
-                                <span>{name}</span>
+                                <span className="service-menu-copy">
+                                  <span>{name}</span>
+                                  <span className="service-menu-description">{shortDescription}</span>
+                                </span>
                                 <ArrowRight className="service-menu-arrow" size={16} aria-hidden="true" />
                               </Link>
                             </li>;
@@ -114,19 +117,21 @@ export default function Header({ brand }: { brand: ReactNode }) {
                       </div>
                     ))}
                   </div>
-                  <div className="service-menu-footer">
-                    <Link href={servicesDirectoryPath} onClick={close}>Explore all services <ArrowRight size={16} aria-hidden="true" /></Link>
+                  <div className="service-menu-cta">
+                    <p className="service-menu-cta-title">Which service fits your goals?</p>
+                    <p className="service-menu-cta-copy">Start with a marketing audit to find out where to focus.</p>
                     <Link className="button" data-cta="audit" href={auditContactPath} aria-haspopup="dialog" onClick={event => {
                       openAudit(event, menu ? menuButton.current : servicesButton.current);
                     }}>Get a Free Marketing Audit</Link>
+                    <Link href={servicesDirectoryPath} onClick={close}>Explore all services <ArrowRight size={16} aria-hidden="true" /></Link>
                   </div>
                 </div>
               </div>
             ) : <div key={href}>{link}</div>;
           })}
-          <Link className="button mobile-cta" data-cta="audit" href={auditContactPath} aria-haspopup="dialog" onClick={event => openAudit(event, menuButton.current)}>Get a Free Marketing Audit</Link>
+          <Link className="button mobile-cta" data-cta="audit" href={auditContactPath} aria-haspopup="dialog" onClick={event => openAudit(event, menuButton.current)}>Get a Free Marketing Audit <ArrowRight size={16} aria-hidden="true" /></Link>
         </nav>
-        <Link className="button desktop-cta" data-cta="audit" href={auditContactPath} aria-haspopup="dialog" onClick={openAudit}>Get a Free Marketing Audit</Link>
+        <Link className="button desktop-cta" data-cta="audit" href={auditContactPath} aria-haspopup="dialog" onClick={openAudit}>Get a Free Marketing Audit <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
       <AuditDialog ref={auditDialog} onClose={() => {
         auditReturnFocus.current?.focus();

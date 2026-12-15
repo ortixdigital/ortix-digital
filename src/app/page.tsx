@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { StartingPoint } from "@/components/home/starting-point";
 import { ServiceCards } from "@/components/home/service-cards";
+import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
 import { FAQ } from "@/components/home/faq";
 import { ContactSection } from "@/components/forms/contact-section";
-import { businessWhatsAppUrl } from "@/lib/business";
+import { businessWhatsAppUrl, googleBusinessProfile } from "@/lib/business";
 import { guidePosts, seoAuditPost } from "@/data/blog";
 import { locationPath, locations } from "@/data/locations";
 import { services } from "@/data/services";
@@ -149,20 +150,8 @@ export default function Home() {
     <StartingPoint />
     {featuredTestimonials.length > 0 && <section className="section signal-testimonials" id="testimonials" aria-labelledby="testimonials-title">
       <div className="shell">
-        <p className="kicker">Client Testimonials</p>
-        <h2 id="testimonials-title">What clients say about <em>working with Ortix.</em></h2>
-        <div className="signal-testimonial-grid">
-          {featuredTestimonials.map(({ id, name, quote, company, role, image }) => (
-            <figure className="signal-testimonial" key={id}>
-              <blockquote><span aria-hidden="true">“</span><p>{quote}</p></blockquote>
-              <figcaption>
-                {image?.startsWith("/") && <Image src={image} alt={name} title={name} width={48} height={48} sizes="48px" />}
-                {company && !company.includes("TODO_REPLACE") && <strong>{company}</strong>}
-                <span>{name}{role && !role.includes("TODO_REPLACE") ? `, ${role}` : ""}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <h2 id="testimonials-title">What clients say about <em>working with us</em></h2>
+        <TestimonialCarousel reviews={featuredTestimonials} googleProfile={googleBusinessProfile} />
       </div>
     </section>}
     <section className="section signal-process" id="process" aria-labelledby="home-process-title"><div className="shell">
