@@ -65,3 +65,69 @@
 @media (max-width: 767px) {
   .service-report-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.seo-progress-report {
+  --seo-report-border: #dfcbb8;
+  border-top: 1px solid var(--seo-report-border);
+  background: #fbf5eb;
+  color: #24191c;
+}
+
+.seo-progress-report .kicker::before { background: var(--burgundy); }
+
+.seo-progress-report h2 em {
+  color: var(--burgundy);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.seo-report-measures {
+  border: 1px solid var(--seo-report-border);
+  border-radius: 20px;
+  background: #fffaf2;
+}
+
+.seo-report-measures > div {
+  display: grid;
+  gap: 6px 20px;
+  padding: clamp(14px, 2.4vw, 24px);
+}
+
+.seo-report-measures > div + div { border-top: 1px solid var(--seo-report-border); }
+.seo-report-measures dt { color: var(--burgundy); font-weight: 750; }
+
+.seo-report-details {
+  display: grid;
+  gap: clamp(14px, 2.5vw, 24px);
+  margin-top: 18px;
+}
+
+.seo-report-details > div {
+  padding: clamp(16px, 2.5vw, 26px);
+  border: 1px solid var(--seo-report-border);
+  border-radius: 16px;
+  background: #fffaf2;
+}
+
+.seo-report-details :is(dl, ul) {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.seo-report-details dt { font-weight: 750; }
+.seo-report-details ul { padding-inline-start: 20px; list-style: disc; }
+.seo-report-details .copy { margin-top: 12px; }
+.seo-report-summary { grid-column: 1 / -1; }
+
+.seo-report-example {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-inline-start: 2px solid var(--burgundy);
+  background: #f8eee7;
+}
+
+@media (min-width: 760px) {
+  .seo-report-measures > div { grid-template-columns: minmax(140px, .65fr) minmax(0, 2fr); }
+  .seo-report-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { servicePath } from "@/data/route-slugs";
 import Link from "next/link";
 import { ArrowRight, Search, Target, PanelsTopLeft, Megaphone, CodeXml, Palette, Mail, MessageCircle, Workflow, Database } from "lucide-react";
-import { services } from "@/data/services";
+import { serviceCategories, services } from "@/data/services";
 import { SignalServiceIcon } from "./signal-service-icon";
 
 const icons = {
@@ -19,19 +19,6 @@ const icons = {
   "whatsapp-automation": Workflow,
   "custom-crm": Database,
 };
-
-const serviceCategories = {
-  seo: "marketing",
-  "google-ads": "marketing",
-  "meta-ads": "marketing",
-  "social-media-marketing": "marketing",
-  "email-marketing": "marketing",
-  "whatsapp-marketing": "marketing",
-  "website-development": "web",
-  "branding-design": "web",
-  "whatsapp-automation": "automation",
-  "custom-crm": "automation",
-} as const satisfies Record<(typeof services)[number]["slug"], string>;
 
 const filters = [
   { id: "all", label: "All Services" },

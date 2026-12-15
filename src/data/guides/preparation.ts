@@ -24,8 +24,9 @@ export const preparation: Record<CoreServiceSlug, ServiceGuide["sections"][numbe
     title: "What to prepare before a Meta Ads launch",
     copy: "Bring the offer, approved images or footage, and the questions prospects usually ask. Decide who will respond to the messages or forms the campaign generates.",
     topics: [
-      ["Agree who makes the creative", "Confirm which assets you can supply and who signs off on new variations. List any production costs separately from the media budget."],
-      ["Record why leads are unsuitable", "A simple note such as wrong area, wrong service or no answer gives us something specific to investigate before changing the campaign."],
+      ["Creative approval", "Agree who supplies the photos or footage and who signs off on the ads."],
+      ["Budget and fees", "Agree on ad spend, the management fee and any separate production costs."],
+      ["Enquiry ownership", "Assign someone to follow up and record which enquiries fit the offer."],
     ],
   },
   "social-media-marketing": {

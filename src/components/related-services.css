@@ -61,3 +61,52 @@
 .related-service-card:is(:hover, :focus-visible) .related-service-action {
   background: #900d2b;
 }
+.campaign-related-services {
+  background: #fffaf2;
+  padding-block: clamp(40px, 6vw, 80px);
+}
+
+.campaign-related-services h2 em {
+  color: var(--burgundy);
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+
+.campaign-related-services-list {
+  margin-top: clamp(22px, 3vw, 36px);
+  border-bottom: 1px solid #dfccbe;
+}
+
+.campaign-related-service-row {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: clamp(12px, 3vw, 36px);
+  padding: clamp(14px, 2vw, 26px);
+  border-top: 1px solid #dfccbe;
+  text-decoration: none;
+}
+
+.campaign-related-service-row p { color: #514d4d; }
+.campaign-related-service-row:is(:hover, :focus-visible) { background: #f8eee7; color: var(--burgundy); }
+
+.campaign-related-service-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--burgundy);
+  border-radius: 50%;
+  color: var(--burgundy);
+}
+
+.campaign-related-service-row:is(:hover, :focus-visible) .campaign-related-service-arrow {
+  background: var(--burgundy);
+  color: white;
+}
+
+@media (max-width: 767px) {
+  .campaign-related-service-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .campaign-related-service-row p { grid-column: 1; }
+  .campaign-related-service-arrow { grid-area: 1 / 2 / span 2; }
+}

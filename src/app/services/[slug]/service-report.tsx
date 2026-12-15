@@ -5,6 +5,13 @@ import "./service-report.css";
 const analytics = ["Google Analytics 4", "Review traffic sources and configured enquiry events."] as const;
 const pageSpeed = ["PageSpeed Insights", "Review mobile and desktop performance diagnostics."] as const;
 
+const seoAuditTools = [
+  ["Semrush", "Research keywords and see which topics competitors cover."],
+  ["Screaming Frog SEO Spider", "Crawl the site to find broken links, redirect chains and missing page metadata."],
+  ["Ahrefs", "Review which websites link to yours and identify links your competitors have earned."],
+  ["Moz", "Compare link profiles across domains for a second perspective where needed."],
+] as const;
+
 type Report = {
   title: string;
   tools: readonly (readonly [string, string])[];
@@ -16,8 +23,8 @@ const reports: Record<ServiceSlug, Report> = {
   seo: {
     title: "Organic Search Overview",
     tools: [
-      ["Google Search Console", "Review search impressions, clicks and queries."],
-      ["Google Analytics 4", "Review organic visits and configured enquiry events."],
+      ["Google Search Console", "See which Google searches show your site, which pages earn clicks and whether key pages are indexed."],
+      ["Google Analytics 4", "See what visitors from organic search do, including form submissions and contact clicks when tracking is configured."],
       pageSpeed,
     ],
     highlights: ["Priority pages changed and why", "Relevant search queries, impressions and clicks", "Enquiries that can be attributed to organic search"],
@@ -114,8 +121,42 @@ const reports: Record<ServiceSlug, Report> = {
   },
 };
 
+function SeoProgressReport({ tools, highlights }: Report) {
+  return <section className="section seo-progress-report" id="seo-report" aria-labelledby="seo-report-title">
+    <div className="shell">
+      <div className="service-heading">
+        <p className="kicker">SEO Reporting</p>
+        <h2 id="seo-report-title">How we measure <em>SEO progress.</em></h2>
+        <p className="copy">We record a starting point for your priority pages and compare similar periods when enough data is available. Here’s what we look at and how it informs the next decision.</p>
+      </div>
+      <dl className="seo-report-measures">
+        <div><dt>Search visibility</dt><dd>Check whether your priority service pages appear for searches related to what you offer.</dd></div>
+        <div><dt>Relevant clicks</dt><dd>Review which searches bring people to those pages. If a page appears often and gets few clicks, check whether the title and description match the search.</dd></div>
+        <div><dt>Enquiries</dt><dd>Where tracking is available, review organic enquiries alongside your team’s feedback on whether the service and location are a good fit.</dd></div>
+      </dl>
+      <div className="seo-report-details">
+        <div>
+          <h3>SEO research and audits</h3>
+          <dl>{seoAuditTools.map(([name, description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+        </div>
+        <div>
+          <h3>Performance and reporting</h3>
+          <dl>{tools.map(([name, description]) => <div key={name}><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+        </div>
+        <div className="seo-report-summary">
+          <h3>What the monthly report covers</h3>
+          <ul>{highlights.map(item => <li key={item}>{item}</li>)}</ul>
+          <p className="copy">We explain what to prioritise next and flag anything that affects the comparison, such as a change in tracking or service availability.</p>
+        </div>
+      </div>
+      <p className="seo-report-example"><strong>Example:</strong> If an office renovation page is attracting relevant clicks and few enquiries, we’d check whether it explains the types of projects accepted, the areas covered, and how to request a quote on mobile.</p>
+    </div>
+  </section>;
+}
+
 export function ServiceReport({ slug, serviceName }: { slug: ServiceSlug; serviceName: string }) {
   const report = reports[slug];
+  if (slug === "seo") return <SeoProgressReport {...report} />;
   const { title, tools, action } = report;
   const sectionId = slug + "-report";
   const titleId = sectionId + "-title";

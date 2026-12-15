@@ -6,6 +6,7 @@ import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/
 import { Brand } from "./brand";
 import { BusinessLinks } from "./business-links";
 import { BusinessProfiles } from "./business-profiles";
+import { FooterAudit } from "./footer-audit";
 import "./footer.css";
 
 const explore = [
@@ -19,12 +20,12 @@ const explore = [
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="shell footer-audit">
+      <FooterAudit>
         <h2>Find out what’s holding back your enquiries</h2>
         <Link className="button" data-cta="audit" href={auditContactPath}>
           Get a Free Marketing Audit <ArrowRight size={18} aria-hidden="true" />
         </Link>
-      </div>
+      </FooterAudit>
       <div className="shell footer-grid">
         <div className="footer-brand">
           <Brand />

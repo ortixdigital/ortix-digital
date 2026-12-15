@@ -12,7 +12,7 @@ import { servicesDirectoryPath } from "@/data/navigation";
 import { InnerHero } from "@/components/layout/inner-page";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedServices } from "@/components/related-services";
-import { ServiceFaqAndEnquiry, enquiryId, enquiryTitle } from "./service-faq-and-enquiry";
+import { ServiceFaqAndEnquiry, consultationLabel, enquiryId, enquiryTitle } from "./service-faq-and-enquiry";
 import { pageMetadata } from "@/lib/seo";
 import { SeoSections } from "./seo-sections";
 import { GoogleAdsSections } from "./google-ads-sections";
@@ -27,15 +27,15 @@ const designs: Record<CoreServiceSlug, {
   eyebrow: string;
 }> = {
   seo: {
-    description: "We help businesses in Bengaluru make priority pages easier to find through technical SEO, clearer service content, and local search improvements.",
-    eyebrow: "Organic Search & Local Visibility",
+    description: "We help Bengaluru businesses improve how their service pages appear in Google Search and Maps. We review technical issues, map keywords to the right pages, and recommend changes based on what customers search for.",
+    eyebrow: "Technical, On-Page & Local SEO",
   },
   "google-ads": {
-    description: "Reach people already searching for your services. Plan focused Search campaigns, track completed enquiries, and use lead feedback to improve the next test.",
-    eyebrow: "Paid Search & Enquiry Tracking",
+    description: "See which searches drive enquiries and where your ad budget goes.",
+    eyebrow: "Paid Search & Conversion Tracking",
   },
   "meta-ads": {
-    description: "Reach the right people on Facebook and Instagram. Test creative, choose a clear enquiry path, and use lead feedback to improve campaigns.",
+    description: "Test ad creative and compare enquiries from instant forms, landing pages and WhatsApp to see which route brings people your team can follow up with.",
     eyebrow: "Facebook & Instagram Advertising",
   },
   "social-media-marketing": {
@@ -51,6 +51,22 @@ const designs: Record<CoreServiceSlug, {
     eyebrow: "Visual Identity & Digital Creative",
   },
 };
+
+const editorialHeroArt = {
+  seo: { src: "/brand/seo-audit-hero.webp", alt: "Illustration of an analyst reviewing an SEO page audit and a keyword-to-page map", width: 1200, height: 800 },
+  "google-ads": { src: "/brand/google-ads-search-hero.webp", alt: "Laptop showing an illustrative paid search campaign dashboard", width: 1200, height: 800 },
+  "meta-ads": { src: "/brand/meta-ads-social-hero.webp", alt: "Two phones showing illustrative feed and story ads for the same interior design campaign", width: 1200, height: 800 },
+} satisfies Partial<Record<ServiceSlug, { src: string; alt: string; width: number; height: number }>>;
+
+const editorialHeroSupport = {
+  seo: "Find out what’s limiting your search visibility and which fixes to prioritise.",
+  "google-ads": "Reach people already searching for your services.",
+  "meta-ads": "Reach new customers on Facebook and Instagram.",
+} satisfies Record<keyof typeof editorialHeroArt, string>;
+
+function hasEditorialHero(slug: ServiceSlug): slug is keyof typeof editorialHeroArt {
+  return Object.hasOwn(editorialHeroArt, slug);
+}
 
 function hasCoreDesign(slug: ServiceSlug): slug is CoreServiceSlug {
   return Object.hasOwn(designs, slug);
@@ -122,38 +138,43 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const service = findService((await params).slug);
   const { slug } = service;
+  const editorialHero = hasEditorialHero(slug);
   const guide = serviceGuides[slug];
   const matchingArticles = blogPosts.filter(post => post.service === slug || post.relatedServices.some(id => id === slug));
   const relatedArticles = blogPosts.filter(post => guide.related.some(id => id === post.service));
   const articles = (matchingArticles.length ? matchingArticles : relatedArticles.length ? relatedArticles : [seoAuditPost]).slice(0, 3);
   const core = hasCoreDesign(slug);
   const design = core ? designs[slug] : undefined;
+  const description = design?.description ?? guide.description.replace(/\bBangalore\b/g, "Bengaluru");
+  const heroArt = editorialHero
+    ? editorialHeroArt[slug]
+    : { src: `/brand/signal/${slug}.webp`, ...serviceArt[slug] };
 
-  return <div className="service-landing">
+  return <div className={editorialHero ? "service-landing service-landing-editorial" : "service-landing"}>
     <InnerHero
-      title={service.headline}
-      description={design?.description ?? guide.description.replace(/\bBangalore\b/g, "Bengaluru")}
+      title={editorialHero ? <>{service.headline.slice(0, -"Bangalore".length)}<em>Bangalore</em></> : service.headline}
+      description={editorialHero ? <><strong className="service-hero-support">{editorialHeroSupport[slug]}</strong>{description}</> : description}
       parents={[{ label: "Services", href: servicesDirectoryPath }]}
       current={{ label: service.title, href: servicePath(service.slug) }}
       eyebrow={design?.eyebrow}
       visual={
         <Image
           className="service-hero-art"
-          src={`/brand/signal/${slug}.webp`}
-          alt={serviceArt[slug].alt}
+          src={heroArt.src}
+          alt={heroArt.alt}
+          width={heroArt.width}
+          height={heroArt.height}
           title={service.title}
-          width={serviceArt[slug].width}
-          height={serviceArt[slug].height}
           sizes="(max-width: 767px) min(calc(100vw - 40px), 550px), min(calc(47vw - 20px), 550px)"
           preload
         />
       }
     >
       <div className="actions">
-        <Link className="button" data-cta="consultation" href={`#${enquiryId(slug)}`}>{enquiryTitle[slug]}</Link>
+        <Link className="button" data-cta="consultation" href={`#${enquiryId(slug)}`}>{consultationLabel[slug] ?? enquiryTitle[slug]}</Link>
         <a className="button outline" href={`#${service.slug}-deliverables`}>{slug === "website-development" ? "Explore Website Services" : slug === "branding-design" ? "Explore Branding Services" : "See What’s Included"}</a>
       </div>
-      <p className="service-consultation-note">During the free consultation, we’ll discuss your goals, what you’ve tried, and the next step that fits your budget.</p>
+      {!editorialHero && <p className="service-consultation-note">During the free consultation, we’ll discuss your goals, what you’ve tried, and the next step that fits your budget.</p>}
     </InnerHero>
     {core ? <>
       {slug === "seo" ? <SeoSections /> : slug === "google-ads" ? <GoogleAdsSections /> : (
@@ -177,8 +198,8 @@ export default async function ServicePage({ params }: Props) {
     )}
     <ServiceFaqAndEnquiry slug={slug} title={service.title} />
     <ResultsSnapshot service={slug} />
-    <RelatedServices serviceIds={guide.related} />
-    <section className="section service-guide-showcase" aria-labelledby="service-guides-title">
+    <RelatedServices serviceIds={guide.related} campaign={editorialHero ? slug : undefined} />
+    {!editorialHero && <section className="section service-guide-showcase" aria-labelledby="service-guides-title">
       <div className="shell">
         <h2 id="service-guides-title">Related guides</h2>
         <div className="service-guide-grid">
@@ -192,7 +213,7 @@ export default async function ServicePage({ params }: Props) {
           </article>)}
         </div>
       </div>
-    </section>
+    </section>}
     <JsonLd data={serviceSchema(servicePath(slug), service.title, guide.description)} />
     <JsonLd data={faqSchema(servicePath(slug), guide.faq)} />
   </div>;
