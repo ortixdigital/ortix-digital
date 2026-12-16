@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { hebbalContent, locationPath, serviceAreas } from "@/data/locations";
 import { locationContent } from "@/data/location-content";
 import { pageMetadata } from "@/lib/seo";
+import { locationServiceSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 import { LocationDetail } from "../location-detail";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,45 +20,63 @@ async function findArea(params: Props["params"]) {
 }
 
 const searchMetadata: Record<string, readonly [title: string, description: string]> = {
-  "/locations/hebbal/": [
+  "hebbal": [
     "Digital Marketing Agency in Hebbal | ORTIX DIGITAL",
-    "Get local SEO, Google Ads and website support for your Hebbal business. Help customers find you, request an appointment or arrange a local site visit.",
+    "Grow your business in Hebbal with ORTIX DIGITAL's local SEO, Google Ads, Meta Ads and lead-generation strategies. Request a free audit."
   ],
-  "/locations/whitefield/": [
+  "whitefield": [
     "Digital Marketing Agency in Whitefield | ORTIX DIGITAL",
-    "Reach office and residential customers in Whitefield with targeted ads, quote pages and lead routing that sends each enquiry to the right team.",
+    "ORTIX DIGITAL offers SEO, B2B digital marketing, website development and lead-generation solutions for growing businesses in Whitefield."
   ],
-  "/locations/indiranagar/": [
+  "indiranagar": [
     "Digital Marketing Agency in Indiranagar | ORTIX DIGITAL",
-    "Help customers in Indiranagar find current offers, book appointments or plan a visit with social media campaigns and mobile-friendly booking pages.",
+    "Grow your Indiranagar brand with ORTIX DIGITAL's social media marketing, Meta Ads, branding, creative design and digital marketing services."
   ],
-  "/locations/hsr-layout/": [
+  "hsr-layout": [
     "Digital Marketing Agency in HSR Layout | ORTIX DIGITAL",
-    "Reach customers in the HSR Layout sectors you serve. Use paid ads, enquiry forms and WhatsApp automation to check coverage by sector or PIN code.",
+    "Grow your startup in HSR Layout with ORTIX DIGITAL's performance marketing, SEO, branding and website development services."
   ],
-  "/locations/electronic-city/": [
-    "Digital Marketing in Electronic City | ORTIX DIGITAL",
-    "Run ads for the Electronic City phases you serve and use enquiry pages that explain availability and collect the details your team needs to book work.",
+  "electronic-city": [
+    "Digital Marketing Agency in Electronic City | ORTIX DIGITAL",
+    "Digital marketing for technology and industrial businesses in Electronic City. Explore ORTIX DIGITAL's SEO, Google Ads and website services."
   ],
-  "/locations/koramangala/": [
+  "koramangala": [
     "Digital Marketing Agency in Koramangala | ORTIX DIGITAL",
-    "Help Koramangala customers choose the right branch for bookings, orders or pickup. Explore local SEO, targeted ads and branch-specific enquiry flows.",
+    "ORTIX DIGITAL helps Koramangala businesses grow through performance marketing, social media, Meta Ads, branding and customer acquisition strategies."
   ],
-  "/locations/manyata-tech-park/": [
-    "Digital Marketing Near Manyata Tech Park | ORTIX DIGITAL",
-    "Reach businesses near Manyata Tech Park with Google Ads, quote pages and CRM workflows that capture onsite contacts and access details for visits.",
-  ],
+  "manyata-tech-park": [
+    "Digital Marketing Agency near Manyata Tech Park | ORTIX DIGITAL",
+    "Reach corporate customers near Manyata Tech Park with ORTIX DIGITAL's B2B digital marketing, Google Ads, website development and CRM solutions."
+  ]
 };
 
 export async function generateMetadata({ params }: Props) {
   const area = await findArea(params);
   const path = locationPath(area.slug);
-  const [title, description] = searchMetadata[path];
+  const preposition = area.slug === "manyata-tech-park" ? "near" : "in";
+  const [title, description] = searchMetadata[area.slug] ?? [
+    `Digital Marketing Agency ${preposition} ${area.name} | ORTIX DIGITAL`,
+    area.description,
+  ];
   return pageMetadata(title, description, path);
 }
 
 export default async function LocationPage({ params }: Props) {
   const area = await findArea(params);
   const content = area.slug === "hebbal" ? hebbalContent : locationContent[area.slug];
-  return <LocationDetail area={area} title={content.title} description={area.description} heading={area.heading} checklist={area.checklist} featured={area.featured} content={content} />;
+  const preposition = area.slug === "manyata-tech-park" ? "near" : "in";
+  return (
+    <>
+      <JsonLd data={locationServiceSchema(locationPath(area.slug), area.name, area.description)} />
+      <LocationDetail
+        area={area}
+        title={<>Digital Marketing Agency {preposition} <em>{area.name}, Bangalore</em></>}
+        description={area.description}
+        heading={area.heading}
+        checklist={area.checklist}
+        featured={area.featured}
+        content={content}
+      />
+    </>
+  );
 }

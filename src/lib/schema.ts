@@ -44,22 +44,25 @@ export function localBusinessSchema(logoAvailable: boolean) {
   const days = first && weekdays.includes(first) && (!last || weekdays.includes(last))
     ? schemaDays.slice(weekdays.indexOf(first), weekdays.indexOf(last ?? first) + 1)
     : [];
+  const { latitude, longitude } = siteConfig.geo;
+  const validGeo = Number.isFinite(latitude) && Number.isFinite(longitude) &&
+    latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180;
   return {
     "@context": context,
-    "@type": "ProfessionalService",
+    "@type": address ? "LocalBusiness" : "Organization",
     ...organization,
     name: confirmed(siteConfig.siteName),
     legalName: confirmed(siteConfig.legalName),
     url: absolute("/"),
     logo: logoAvailable ? absolute(siteConfig.logoPath) : undefined,
     image: absolute("/brand/social-card.jpg"),
-    geo: { "@type": "GeoCoordinates", ...siteConfig.geo },
-    hasMap: googleBusinessProfile,
+    geo: address && validGeo ? { "@type": "GeoCoordinates", ...siteConfig.geo } : undefined,
+    hasMap: address ? googleBusinessProfile : undefined,
     telephone: confirmed(businessPhone),
     email: confirmed(businessEmail),
     address,
     areaServed,
-    openingHoursSpecification: hours && days.length ? {
+    openingHoursSpecification: address && hours && days.length ? {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: days.map(day => `https://schema.org/${day}`),
       opens: hours.opens,
@@ -109,6 +112,33 @@ export function serviceSchema(path: string, name: string, description: string) {
     serviceType: name,
     provider: organization,
     areaServed,
+  };
+}
+
+/* A served neighbourhood is a Place, not an additional ORTIX office. */
+export function locationServiceSchema(path: string, locationName: string, description: string) {
+  const preposition = locationName === "Manyata Tech Park" ? "near" : "in";
+  return {
+    "@context": context,
+    "@type": "Service",
+    "@id": absolute(path + "#location-service"),
+    url: absolute(path),
+    name: `Digital Marketing Services ${preposition} ${locationName}`,
+    description,
+    serviceType: "Digital Marketing",
+    provider: organization,
+    areaServed: {
+      "@type": "Place",
+      name: locationName,
+      containedInPlace: {
+        "@type": "City",
+        name: "Bengaluru",
+        containedInPlace: {
+          "@type": "State",
+          name: "Karnataka",
+        },
+      },
+    },
   };
 }
 

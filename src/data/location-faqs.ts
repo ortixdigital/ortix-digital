@@ -1,68 +1,224 @@
 type FAQ = readonly [question: string, answer: string];
 
 export const locationFaqs: Record<string, readonly FAQ[]> = {
-  yelahanka: [
-    ["What does local SEO for a Yelahanka business include?", "We review the service pages customers find in Google Search, how well those pages explain your coverage, and your Google Business Profile if you have one. We prioritise issues that make it harder for customers to find or contact you."],
-    ["Should I start with SEO or Google Ads in Yelahanka?", "SEO makes sense when your site needs stronger service pages or better search visibility. Google Ads can test a clear offer sooner if you have a budget and a way to track calls, enquiries or bookings."],
-    ["Can Meta Ads help a local business get enquiries?", "Meta Ads can help people discover a service, class or property project. Use an offer with a clear next step and review which leads match your criteria before increasing spend."],
-    ["What should a business website in Yelahanka include?", "Start with clear service pages, accurate coverage details and a mobile layout that makes it easy to call, book or message. Ask for a PIN code or appointment window only when your team needs it to respond."],
-    ["How much does digital marketing in Yelahanka cost?", "Pricing depends on the channels, the work your website or campaigns need, and who handles ongoing updates. For paid campaigns, ask for the management fee and ad spend to be shown separately."],
-    ["What should I share for a free marketing audit in Yelahanka?", "Send your website, the services you want to grow and the enquiries that matter to you. Mention any campaigns you already run. If you prefer to talk in person, contact us to arrange a visit to our Yelahanka New Town office."],
+  "yelahanka": [
+    [
+      "What digital marketing services does ORTIX DIGITAL offer in Yelahanka?",
+      "We offer SEO, Google Ads, Meta Ads, social media marketing, website development, branding and related digital marketing solutions. Our local SEO work can include Google Business Profile optimization."
+    ],
+    [
+      "How much does digital marketing cost in Yelahanka?",
+      "Pricing depends on objectives, competition, scope and required services. Advertising budgets and campaign management fees should be considered separately."
+    ],
+    [
+      "Should my business start with SEO or Google Ads?",
+      "SEO supports longer-term organic visibility, while suitable Google Ads campaigns can test a clear offer sooner. Your website, budget and objectives guide the starting point."
+    ],
+    [
+      "Can you improve my visibility on Google Maps?",
+      "Local SEO can improve how clearly eligible listings and website content describe your business. Map rankings depend on relevance, distance and competition."
+    ],
+    [
+      "Do you provide social media marketing and Meta Ads in Yelahanka?",
+      "Yes. We provide content planning, creative design and campaign management around the agreed audience, offer and business objectives."
+    ],
+    [
+      "Do you work with small businesses?",
+      "Yes. We help small businesses select suitable marketing channels, establish a credible digital presence and attract relevant enquiries."
+    ],
+    [
+      "How long does SEO take to show results?",
+      "SEO takes time. Initial improvements may become visible within a few months, but results vary with competition, website quality and implementation."
+    ],
+    [
+      "Can I visit the ORTIX DIGITAL office in Yelahanka?",
+      "ORTIX DIGITAL is based in Yelahanka New Town, Bengaluru. Contact us to arrange a consultation and discuss your requirements."
+    ],
+    [
+      "What should I share for a free marketing audit?",
+      "Share your website, priority services, target customers and any existing campaigns. We use this information to identify practical starting points."
+    ]
   ],
-  hebbal: [
-    ["What should I share for the free audit?", "Send your website or Google Business Profile link and describe the calls, bookings or site visits you want to generate."],
-    ["Can I target customers around Hebbal and Manyata?", "Yes. Share the areas and PIN codes your team can cover so we can review location targeting against the enquiries you receive."],
-    ["How long does local SEO take in Hebbal?", "Improvements can take several months. Timing depends on your website, Google Business Profile, local competition and how quickly updates go live."],
-    ["How much does digital marketing cost in Hebbal?", "Cost depends on the channels and scope. The audit helps identify a starting point before you commit to a plan."],
-    ["Can WhatsApp automation help qualify bookings in Hebbal?", "Yes. Collect the service needed, PIN code and preferred time before sending the enquiry to someone who can confirm coverage and availability."],
-    ["What information helps qualify a request for a site visit?", "Start with the service needed, the customer’s pin code and a preferred appointment window. Confirm coverage and availability before booking."],
+  "hebbal": [
+    [
+      "Can local SEO improve my clinic or service business visibility in Hebbal?",
+      "Accurate business listings, relevant service pages and local SEO can support local discovery. Results depend on competition, relevance and proximity."
+    ],
+    [
+      "Can I target customers around Hebbal and Kempapura?",
+      "Yes. We can tailor campaign locations to your confirmed coverage and assess enquiries against the areas your team serves."
+    ],
+    [
+      "Can Google Ads generate appointment enquiries?",
+      "Search campaigns can reach people looking for relevant services. Clear landing pages and appointment options help turn that interest into useful enquiries."
+    ],
+    [
+      "How much does digital marketing cost in Hebbal?",
+      "Cost depends on the required channels, campaign scope and website improvements. The audit helps identify a suitable starting point."
+    ],
+    [
+      "How should I measure marketing for a property site visit?",
+      "Track eligible enquiries, confirmed visit requests and completed visits separately, where your team can record them."
+    ],
+    [
+      "Can I meet ORTIX DIGITAL to discuss marketing in Hebbal?",
+      "We serve Hebbal from our Yelahanka New Town office. Contact us to arrange a consultation or discuss your requirements remotely."
+    ]
   ],
-  whitefield: [
-    ["Can office and residential campaigns use different budgets?", "Yes. Track them separately when the average project, decision process or value of a qualified enquiry differs."],
-    ["Should workplace and residential customers use the same form?", "A single form can work if the questions overlap. Give each audience its own path when the information or approvals needed for a quote differ."],
-    ["What should I track when separating enquiries?", "Record whether each enquiry was residential or commercial, where it came from and whether it moved to a quote."],
-    ["How can local SEO in Whitefield help a business with two customer types?", "Create service pages for genuinely different offers, such as recurring workplace cleaning and one-off home cleaning. Explain the scope and quote process on each page."],
-    ["What should a Whitefield commercial landing page ask before a survey?", "Start with premises type, the work required and who can approve access. Collect measurements and detailed site notes when the survey is booked."],
-    ["Can a custom CRM route Whitefield leads by project type?", "Yes. Use the enquiry type to assign the right owner and set the next action, such as scheduling a survey or following up on a household quote."],
+  "whitefield": [
+    [
+      "Do you provide B2B marketing in Whitefield?",
+      "Yes. We can combine SEO, search advertising, professional websites and lead tracking around agreed business-to-business marketing objectives."
+    ],
+    [
+      "Should corporate and residential customers use separate landing pages?",
+      "Separate pages are useful when the services, purchasing process or information needed to request a quote differs."
+    ],
+    [
+      "Can you integrate lead tracking with a CRM?",
+      "Custom CRM solutions help capture enquiries, assign owners and manage follow-up stages according to the agreed workflow."
+    ],
+    [
+      "How do I measure success for a B2B campaign?",
+      "Track relevant enquiries, qualified opportunities and proposals where possible, rather than relying only on clicks."
+    ],
+    [
+      "Can SEO help a technology business explain its solutions?",
+      "Useful solution pages, relevant search content and sound technical SEO can help customers understand and discover what you offer."
+    ],
+    [
+      "How can I start a marketing project for my Whitefield business?",
+      "Share your website, target audience and priority services. We can arrange a consultation through our Yelahanka office or remotely."
+    ]
   ],
-  indiranagar: [
-    ["What should I update when my opening hours change?", "Update your Google Business Profile and website together, then review any booking links or offers that refer to the old hours."],
-    ["Can you review how customers find and book my Indiranagar business?", "Share your website and eligible business listing. We can check the journey from a local search through to directions, a call or a booking."],
-    ["What should someone see before making a reservation?", "Show the time or availability, how to confirm the reservation and any instructions they will need before they arrive."],
-    ["How can Meta Ads promote a weekday offer in Indiranagar?", "Send the ad to a page that states the eligible days and times, shows current availability and gives customers a direct way to reserve."],
-    ["What does local SEO help Indiranagar walk-in businesses improve?", "It helps people checking nearby options find accurate business details and a useful page with the menu, services or products they are looking for."],
-    ["How should I measure a local promotion that aims to bring store visits?", "Use completed reservations or offer redemptions where possible. Track calls and directions requests separately because they show interest without confirming a visit."],
+  "indiranagar": [
+    [
+      "Can social media marketing help restaurants in Indiranagar?",
+      "Yes. Relevant content, current offers and direct reservation paths can help interested customers find the information needed to visit or book."
+    ],
+    [
+      "Can you help redesign my brand identity?",
+      "We offer branding and creative design for consistent visual communication across your agreed marketing materials."
+    ],
+    [
+      "How do I measure a local promotion?",
+      "Where measurable, review registrations, reservations, offer redemptions and purchases in addition to engagement."
+    ],
+    [
+      "Can Meta Ads promote a new collection or event?",
+      "Yes. Campaigns can introduce a clear offer to suitable audiences and direct them to its current information or registration page."
+    ],
+    [
+      "Do I still need local SEO if my brand uses Instagram?",
+      "Local SEO and accurate business information help customers who move from social discovery to searching for your address, hours or services."
+    ],
+    [
+      "What is the first step for a new Indiranagar campaign?",
+      "Share your brand, customer audience, current channels and the outcome you want. We can prioritize changes through an audit."
+    ]
   ],
   "hsr-layout": [
-    ["Can WhatsApp ask for a PIN code before handing off an enquiry?", "Yes. Ask for the location and type of work first, then route the conversation to a person who can confirm coverage and availability."],
-    ["Can a lead form collect the customer’s sector in HSR Layout?", "Yes. Include a sector or pin-code field when coverage affects whether your team can take the enquiry."],
-    ["What if a request falls outside my usual coverage?", "Tell customers how you confirm coverage for borderline requests. Record out-of-area enquiries so they can be reviewed before changing the offer or ad targeting."],
-    ["Can Meta Ads target the sectors my HSR Layout team covers?", "Set ad targeting to the closest practical coverage, then ask for the sector in the form to confirm whether your team can accept the job."],
-    ["How should an HSR Layout website explain its service area?", "List confirmed sectors near the booking form and specify any limits. If a route varies by day, ask customers to give their PIN code before you promise a visit."],
-    ["When should we track WhatsApp enquiries in a CRM?", "Use a shared record once more than one person handles requests. Keep the conversation, coverage decision and next action together so another team member can pick it up."],
+    [
+      "Do you work with early-stage startups in HSR Layout?",
+      "Our branding, website and marketing services support businesses establishing their initial digital presence and launch strategy."
+    ],
+    [
+      "Should a startup prioritize SEO or paid ads?",
+      "Paid campaigns can test a defined offer, while SEO supports longer-term visibility. The right mix depends on resources, audience and goals."
+    ],
+    [
+      "Can you build a website for a new product launch?",
+      "Yes. We provide website development and branding services tailored to the agreed product and launch requirements."
+    ],
+    [
+      "How should a startup measure early advertising?",
+      "Choose an outcome that matches your stage, such as relevant enquiries, registrations or completed purchases, and evaluate creative tests consistently."
+    ],
+    [
+      "Can you improve the landing page before launching Meta Ads?",
+      "Yes. We can review the message, design and enquiry path, then recommend website improvements within the agreed scope."
+    ],
+    [
+      "Do you have an office in HSR Layout?",
+      "ORTIX DIGITAL is based in Yelahanka New Town and serves HSR Layout. Contact us to arrange a suitable consultation."
+    ]
   ],
   "electronic-city": [
-    ["What if service hours differ between the phases?", "Show the correct hours or appointment windows on the relevant landing page and make sure the booking team can confirm them."],
-    ["Should my landing page mention Electronic City Phase 1 and Phase 2?", "Mention each phase when it helps customers understand availability or how to get a quote. Explain any differences your team can confirm."],
-    ["How do I decide whether to expand ad coverage?", "Compare qualified enquiries and booked work by phase before expanding coverage or spend."],
-    ["Can Google Ads use different offers for Electronic City Phase 1 and Phase 2?", "Use separate campaign messages when availability, response times or the work you can accept differs. Send each ad to a page that confirms the same terms."],
-    ["Do I need separate Electronic City SEO pages for each phase?", "Create separate pages when the service information has real differences, such as a physical branch, booking window or service boundary. A coverage section can explain smaller differences on one page."],
-    ["How can a CRM show which Electronic City phase produced confirmed jobs?", "Record the requested phase, the campaign that brought the lead and the final job status so you can compare bookings with ad spend."],
+    [
+      "Can SEO help manufacturing companies in Electronic City?",
+      "Yes. Relevant product, capability and specification content can improve how buyers discover suitable offerings."
+    ],
+    [
+      "Can Google Ads reach industrial buyers?",
+      "Search campaigns can target relevant product and service searches, supported by accurate technical landing pages."
+    ],
+    [
+      "Do we need separate pages for Electronic City Phase 1 and Phase 2?",
+      "Only create separate pages if meaningful service, location or availability differences justify them."
+    ],
+    [
+      "Can you build a website for an engineering or electronics business?",
+      "Yes. We provide website development tailored to confirmed products, capabilities and enquiry requirements."
+    ],
+    [
+      "How should industrial leads be measured?",
+      "Assess enquiry relevance, suitability for a quote and subsequent proposal or order stages where your team can track them."
+    ],
+    [
+      "How do I request an audit for my Electronic City business?",
+      "Share your website, main capabilities, intended buyers and current marketing activities. We can identify suitable priorities."
+    ]
   ],
-  koramangala: [
-    ["Should each outlet use a separate promotion link?", "Use a branch-specific link when the offer, stock or appointment availability depends on the location."],
-    ["How can customers find the right Koramangala branch?", "List the services, hours and contact options for each branch. Point ads and listings to the branch that can handle the request."],
-    ["What should a pickup or booking confirmation include?", "Include the branch name, the next step and a working way to get directions or contact that branch."],
-    ["How can local SEO help customers choose a Koramangala outlet?", "Give each real branch a useful page with services, hours and address. Keep those details aligned with the corresponding business listing where one exists."],
-    ["Can Meta Ads promote an offer at only one Koramangala branch?", "Use creative that names the participating branch and links to its offer page. Explain eligibility there and confirm which slots or stock are available."],
-    ["Can WhatsApp automation handle orders for multiple outlets?", "Ask customers to choose their pickup location first, then route order details to that outlet. Let staff confirm a collection time when availability changes."],
+  "koramangala": [
+    [
+      "Can you manage advertising for D2C brands?",
+      "We offer Google Ads and Meta Ads management with strategies aligned to the products, audiences and agreed conversion objectives."
+    ],
+    [
+      "How can email marketing support customer retention?",
+      "Relevant messages to people who have opted in can support product discovery, repeat engagement and follow-up."
+    ],
+    [
+      "Can businesses with several outlets run separate campaigns?",
+      "Yes, if offers, availability or services differ between genuine branches. Link each campaign to accurate branch information."
+    ],
+    [
+      "How can I reduce wasted advertising spend?",
+      "Review targeting, creative and landing page performance against meaningful outcomes before changing budgets."
+    ],
+    [
+      "Do you offer creative branding in Koramangala?",
+      "Yes. Our branding and design services support consistent visual communication across your agreed channels."
+    ],
+    [
+      "Can I arrange a marketing consultation for my Koramangala business?",
+      "Contact our Yelahanka New Town office to arrange a consultation or discuss your requirements remotely."
+    ]
   ],
   "manyata-tech-park": [
-    ["Can we capture procurement details without making the first form too long?", "Start with the company, service and contact person. Collect purchase requirements and access instructions when the requester is ready to arrange a quote or visit."],
-    ["What information should a workplace buyer include in an enquiry?", "Ask for the company, building, required service and point of contact. Request access details when they affect any visit or quote."],
-    ["How should I handle a request that needs a site visit?", "Explain who should approve the visit and what access details you need. Keep those notes with the enquiry so the team can use them when scheduling."],
-    ["Can Google Ads reach workplace buyers near Manyata Tech Park?", "Use search campaigns for the services facilities teams and organisers are looking for. Ask for company and service details on the landing page to check whether the request fits."],
-    ["What should a B2B website near Manyata Tech Park show before the quote form?", "Explain what work you take on, how proposals or surveys are arranged, and what the requester needs to provide. List campus access requirements only where you can confirm them."],
-    ["How can a custom CRM help with corporate quote follow-ups?", "Use it to record who requested the quote, who can approve it and when the next action is due. Keep access notes with the record if a campus visit is needed."],
-  ],
+    [
+      "Can digital marketing help reach businesses near Manyata Tech Park?",
+      "Relevant search campaigns and specialist service pages can help corporate buyers discover services that meet their needs."
+    ],
+    [
+      "What should a B2B enquiry form include?",
+      "Start with company details, contact information and the required service. Ask for additional requirements when needed for a proposal."
+    ],
+    [
+      "Can a CRM help manage corporate enquiries?",
+      "A custom CRM can organize opportunities, assign responsibilities and track follow-ups and quotation stages."
+    ],
+    [
+      "How do I measure a B2B campaign?",
+      "Review relevant enquiries, qualified opportunities and proposals where those outcomes can be measured, rather than clicks alone."
+    ],
+    [
+      "Does ORTIX DIGITAL have an office inside Manyata Tech Park?",
+      "No. Our office is in Yelahanka New Town, and we provide services to businesses near Manyata Tech Park. Contact us to arrange a consultation."
+    ],
+    [
+      "Can you help improve a corporate services website?",
+      "Yes. We provide website development and SEO services focused on communicating capabilities and making proposal enquiries clear."
+    ]
+  ]
 };
