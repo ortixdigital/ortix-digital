@@ -1,125 +1,314 @@
 import type { AreaChecklist } from "./locations";
 
 export const locationContent = {
-  yelahanka: {
-    title: "Digital Marketing Agency in Yelahanka, Bangalore",
-    painHeading: "Where are you losing enquiries in Yelahanka?",
-    painPoints: [
-      ["People search for your services and find competitors first", "Check whether your website has a clear page for each priority service. Review how those pages appear in Google Search and how your business shows up on Maps."],
-      ["You pay for clicks that rarely turn into bookings", "Look at the search terms that trigger your ads, where enquiries come from, and how many match the work your team can take."],
-      ["Customers have to chase you for the next step", "Give mobile visitors a clear way to call, send a WhatsApp message or request a quote. Check who receives the enquiry and how it gets followed up."],
+  "yelahanka": {
+    "title": "Digital Marketing Agency in Yelahanka, Bangalore",
+    "painHeading": "What's holding back your digital growth in Yelahanka?",
+    "painPoints": [
+      [
+        "Limited online visibility",
+        "When potential customers search for your products or services in Yelahanka, your business needs to be easy to find. Local SEO, accurate business information and relevant website content help improve discovery."
+      ],
+      [
+        "Enquiries that don't convert",
+        "Traffic and advertising clicks do not always become customers. Relevant targeting, clear landing pages and conversion tracking help identify enquiries that match your business objectives."
+      ],
+      [
+        "An inconsistent digital presence",
+        "Outdated websites, irregular social media content and inconsistent branding can weaken customer confidence. Connect your messaging across the channels where people discover and contact your business."
+      ]
     ],
-    industries: [
-      ["Clinics", "Build mobile treatment pages with a clear appointment request, so patients can understand what’s available and contact reception before they visit."],
-      ["Salons", "Use Instagram content and Meta Ads to showcase treatments or available slots, then give interested customers a direct way to book on WhatsApp."],
-      ["Home services", "Use WhatsApp automation to collect the issue, PIN code and preferred time, then route the request to someone who can confirm coverage."],
-      ["Real estate and apartment projects", "Pair Google Ads with a project landing page, then use a CRM to track enquiries from the first call to a confirmed site visit."],
-      ["Tutoring and training centres", "Build course pages with class timings and entry requirements. Use email marketing to follow up with families who ask for admissions or trial-class updates."],
-      ["Cafés and restaurants", "Use social media to promote specials and events. Give customers who opt in to WhatsApp marketing a direct way to reserve a table or enquire about takeaway."],
-    ],
+    "industries": [
+      [
+        "Education and training",
+        "Reach students and parents with admission-focused campaigns, relevant course pages and a clear way to request information."
+      ],
+      [
+        "Healthcare and wellness",
+        "Help patients discover your services through accurate local listings, informative treatment pages and accessible appointment options."
+      ],
+      [
+        "Real estate and construction",
+        "Use project landing pages, search advertising and lead tracking to attract relevant property enquiries and arrange site visits."
+      ],
+      [
+        "Retail and lifestyle",
+        "Build awareness and encourage store visits with local search, relevant promotions and consistent product messaging."
+      ],
+      [
+        "Restaurants and hospitality",
+        "Help customers around Yelahanka New Town discover menus, current offers and reservation or takeaway options."
+      ],
+      [
+        "Startups and professional services",
+        "Build credibility through a clear brand identity, a professional website and campaigns aligned with your business objectives."
+      ]
+    ]
   },
-  whitefield: {
-    title: "Digital Marketing Agency in Whitefield, Bangalore",
-    painHeading: "Do workplace and residential leads reach the right team?",
-    painPoints: [
-      ["Office enquiries sit in a household booking inbox", "Send requests that need a facilities contact or site survey to the team that can handle them."],
-      ["Your form asks everyone the same questions", "An office manager may need to specify floor area and access hours. A homeowner may only need to give the property type and contact details."],
-      ["Reports show leads without showing quote quality", "Record commercial and residential leads separately and compare how many become quotes."],
+  "whitefield": {
+    "title": "Digital Marketing Agency in Whitefield, Bangalore",
+    "painHeading": "Connect your marketing to the right customers.",
+    "painPoints": [
+      [
+        "Generic customer messaging",
+        "Corporate buyers and residential customers may need different information before requesting a quote. Make each offer and purchase path clear."
+      ],
+      [
+        "Limited B2B search visibility",
+        "Specialist providers can be missed in relevant searches when their website does not explain solutions, use cases and capabilities in enough detail."
+      ],
+      [
+        "Disconnected lead tracking",
+        "Connect campaign enquiries to their sales stages so commercial and consumer opportunities can be understood separately where appropriate."
+      ]
     ],
-    industries: [
-      ["Commercial cleaning", "Run a separate Google Ads campaign for office contracts. Use a quote page that asks for floor area, cleaning frequency and access hours before arranging a survey."],
-      ["Home interiors", "Use Meta Ads to show the type of interiors you take on. Ask for the property’s handover stage and rooms in scope to route enquiries to a designer."],
-      ["Dental practices", "Create treatment pages that explain the first consultation. Let patients choose between a new appointment and a follow-up so reception can respond appropriately."],
-      ["Corporate IT providers", "Build a managed IT landing page that collects office locations and support needs, then assign enquiries to the account owner in your CRM."],
-      ["Corporate training providers", "Use email marketing to follow up with organisers who request a programme outline. Send the session format and what you need to prepare a quote."],
-      ["Movers and relocation firms", "Use WhatsApp automation to separate household moves from office relocations. Collect origin, destination and move date before a coordinator checks availability."],
-    ],
+    "industries": [
+      [
+        "IT and software",
+        "Create solution-focused pages and search content that explain the problems your technology solves for business buyers."
+      ],
+      [
+        "Corporate service providers",
+        "Use search campaigns and quotation pages that collect relevant scope and contact details."
+      ],
+      [
+        "Real estate and interiors",
+        "Show relevant project information and track enquiries according to property or design requirements."
+      ],
+      [
+        "Education",
+        "Present courses or programmes clearly and use admission campaigns with straightforward next steps."
+      ],
+      [
+        "Healthcare",
+        "Provide useful service information, accurate local listings and accessible appointment options."
+      ],
+      [
+        "Retail businesses",
+        "Improve product discovery and promote offers with clear availability and customer contact information."
+      ]
+    ]
   },
-  indiranagar: {
-    title: "Digital Marketing Agency in Indiranagar, Bangalore",
-    painHeading: "What stops a customer from booking or walking in?",
-    painPoints: [
-      ["Customers find an outdated menu or service list", "Check that the profile and website point to information staff can honour today."],
-      ["The booking request feels incomplete", "Tell people when a reservation is confirmed and what to do if they need to change it."],
-      ["A promotion sends everyone to your homepage", "Link to the offer or appointment page so mobile visitors can act while the details are fresh."],
+  "indiranagar": {
+    "title": "Digital Marketing Agency in Indiranagar, Bangalore",
+    "painHeading": "Turn brand discovery into customer action.",
+    "painPoints": [
+      [
+        "A brand that blends into the competition",
+        "Communicate what makes your products, experience or service distinctive through consistent creative direction, photography you own and clear messaging."
+      ],
+      [
+        "Visibility without customer action",
+        "Connect social posts and paid campaigns to accurate offer pages, reservation links or relevant store and service information."
+      ],
+      [
+        "An inconsistent brand experience",
+        "Use the same identity and current details across your website, social channels and customer-facing materials."
+      ]
     ],
-    industries: [
-      ["Cafés and restaurants", "Build a mobile menu and reservation page. Link Instagram specials directly to it and state which days the offer is available."],
-      ["Salons and spas", "Use social media to show treatments and tell customers which services need advance booking. Send confirmation and rescheduling details over WhatsApp."],
-      ["Physiotherapy clinics", "Build pages for the treatments the clinic provides. Explain what to bring to a first visit and offer a direct booking path from each treatment page."],
-      ["Boutique retailers", "Use Meta Ads to promote a collection launch. Give shoppers a page with the store location, offer dates and an easy way to check availability before visiting."],
-      ["Wellness studios", "Give prospective members a current class timetable and a trial-session page. Use email to send preparation details to people who register."],
-      ["Workshop and event hosts", "Show the schedule, ticket availability and arrival details on one event page. Track completed registrations to see which promotions bring attendees."],
-    ],
+    "industries": [
+      [
+        "Restaurants and cafés",
+        "Use original, relevant creative and accurate offer information to help interested customers make reservations or plan a visit."
+      ],
+      [
+        "Fashion and boutiques",
+        "Plan collection launches and visual advertising that link to real products, availability and store details."
+      ],
+      [
+        "Beauty salons and spas",
+        "Communicate available treatments and appointment options through consistent social content and suitable advertising."
+      ],
+      [
+        "Wellness studios",
+        "Promote trial sessions and memberships with up-to-date timetables and straightforward registration links."
+      ],
+      [
+        "Lifestyle brands",
+        "Build recognizable creative assets and campaigns that explain the product and connect with relevant audiences."
+      ],
+      [
+        "Events and experiences",
+        "Publish clear event details and registration pages, then measure which promotions generate completed registrations."
+      ]
+    ]
   },
   "hsr-layout": {
-    title: "Digital Marketing Agency in HSR Layout, Bangalore",
-    painHeading: "Can you confirm coverage before promising a visit?",
-    painPoints: [
-      ["A lead gives you only a neighbourhood name", "Ask for a sector or PIN code early when your crew has firm coverage boundaries."],
-      ["The same enquiry comes in through two channels", "Keep the location and requested service with the conversation when a form lead moves to WhatsApp."],
-      ["Requests outside your route use up call time", "Mark those requests separately and use that information when refining paid targeting."],
+    "title": "Digital Marketing Agency in HSR Layout, Bangalore",
+    "painHeading": "Build a clear foundation for startup growth.",
+    "painPoints": [
+      [
+        "Unclear market positioning",
+        "Potential customers need to understand what your product does, who it helps and why it is relevant. Clear positioning supports the website and campaign message."
+      ],
+      [
+        "Advertising before the offer is ready",
+        "Test audience messaging and the landing page before increasing campaign budgets. Confirm that a useful conversion event is recorded."
+      ],
+      [
+        "Growth systems that are not ready",
+        "Make enquiry ownership, website actions and performance tracking clear before scaling marketing activity."
+      ]
     ],
-    industries: [
-      ["Home cleaning", "Use a Meta Ads lead form to collect the sector, property size and cleaning scope before your coordinator works out the price."],
-      ["Appliance repair", "Use WhatsApp automation to ask for the model, fault and PIN code before referring a suitable request to the technician."],
-      ["Dental practices", "Give patients a mobile treatment page with the practice address and its sector, plus a way to ask reception about an appointment."],
-      ["Meal subscriptions", "Show delivery sectors and cut-off times on the landing page. Use email to send menus and renewal reminders to customers who opt in."],
-      ["Pet grooming", "Explain which sectors can book mobile grooming and which services require a salon visit. Link each offer to the appropriate booking option."],
-      ["After-school programmes", "Use social media to introduce the programme and send parents to a page with session times, pickup rules and an enquiry form."],
-    ],
+    "industries": [
+      [
+        "Startups",
+        "Clarify your value proposition and create a practical brand and launch plan around a defined audience."
+      ],
+      [
+        "SaaS",
+        "Explain product use cases on clear solution pages with relevant demo or trial options."
+      ],
+      [
+        "D2C brands",
+        "Test creative messages and paid campaigns around product discovery and meaningful conversion events."
+      ],
+      [
+        "EdTech",
+        "Present programme benefits and entry requirements clearly, with suitable registration or enquiry paths."
+      ],
+      [
+        "Fitness and wellness",
+        "Promote trial sessions and membership options with clear landing pages and local visibility."
+      ],
+      [
+        "Professional services",
+        "Build a credible website and targeted search campaigns around the problems your business solves."
+      ]
+    ]
   },
   "electronic-city": {
-    title: "Digital Marketing Agency in Electronic City, Bangalore",
-    painHeading: "Do your ads match the phases you can serve?",
-    painPoints: [
-      ["Customers assume both phases have the same availability", "Explain any confirmed differences in service or visit windows on the page where people enquire."],
-      ["The ad makes a broader promise than the booking team can meet", "Check that your campaign, quote page and phone instructions describe the same coverage."],
-      ["You can’t tell which phase produced booked work", "Record the phase on eligible enquiries and compare booked jobs before widening the campaign."],
+    "title": "Digital Marketing Agency in Electronic City, Bangalore",
+    "painHeading": "Make specialized products and services easier to discover.",
+    "painPoints": [
+      [
+        "Technical products are difficult to discover",
+        "Explain capabilities, applications and confirmed specifications clearly so customers searching for specialized products can find useful information."
+      ],
+      [
+        "Low-relevance enquiries",
+        "Use relevant search terms and clear product or service scope to reduce requests that do not match what your business can deliver."
+      ],
+      [
+        "Weak technical credibility online",
+        "Help potential buyers assess your actual expertise with accurate content, appropriate product information and a straightforward quotation process."
+      ]
     ],
-    industries: [
-      ["Appliance repair", "Use Google Ads to send repair enquiries to a page showing which appliances your crew handles and the appointment windows available by phase."],
-      ["Dental practices", "Create a local SEO page for the clinic's actual location, with a clear appointment route for patients travelling from work or home."],
-      ["Office cleaning", "Use a commercial quote form to record the building, phase and permitted working hours, then send the survey request to the assigned supervisor."],
-      ["Employee shuttle providers", "Build a route enquiry page that captures pickup points, shift timings and passenger count before someone prepares a quote."],
-      ["Industrial equipment suppliers", "Send search ads to the relevant product specification page. Track equipment, delivery phase and quote status in a CRM."],
-      ["Daycare centres", "Use social media to explain admissions and visiting hours, then use WhatsApp to confirm which centre and time a family wants to tour."],
-    ],
+    "industries": [
+      [
+        "Manufacturing",
+        "Develop capability pages and product-focused search content that explain genuine manufacturing services and applications."
+      ],
+      [
+        "Electronics suppliers",
+        "Use relevant product pages and search campaigns that link to accurate specifications and quote requests."
+      ],
+      [
+        "Engineering firms",
+        "Present engineering capabilities, industries served and proposal requirements in a clear professional website."
+      ],
+      [
+        "IT services",
+        "Create solution pages and relevant search campaigns for the problems your services address."
+      ],
+      [
+        "Logistics companies",
+        "Explain confirmed routes, service types and quotation requirements through clear pages and targeted ads."
+      ],
+      [
+        "Corporate training",
+        "Publish programme details and give employers a practical way to request an outline or proposal."
+      ]
+    ]
   },
-  koramangala: {
-    title: "Digital Marketing Agency in Koramangala, Bangalore",
-    painHeading: "Are customers reaching the branch that can help them?",
-    painPoints: [
-      ["Your booking button sends customers to the wrong outlet", "Put the branch name on the booking page and repeat it in the confirmation."],
-      ["An offer appears at branches that can’t honour it", "Connect the ad and service page to the location with the staff, stock or slots to deliver it."],
-      ["Pickup questions keep reaching the central inbox", "Send the customer’s branch choice and collection details to the team handling the order."],
+  "koramangala": {
+    "title": "Digital Marketing Agency in Koramangala, Bangalore",
+    "painHeading": "Acquire the right customers and strengthen repeat business.",
+    "painPoints": [
+      [
+        "Competition for customer attention",
+        "Show what sets the product or experience apart through relevant messages and distinctive creative assets."
+      ],
+      [
+        "Increasing acquisition costs",
+        "Evaluate campaign performance against useful customer actions. Test creative and landing page improvements before increasing budgets."
+      ],
+      [
+        "Limited customer retention",
+        "Plan appropriate, consent-based communications and follow-ups so customers receive relevant updates after their first interaction."
+      ]
     ],
-    industries: [
-      ["Salons", "Connect stylist availability to the chosen branch so a treatment booked through the website reaches the correct reception team."],
-      ["Event venues", "Run venue-specific Meta Ads and show capacity, available dates and the contact responsible for viewings at that venue."],
-      ["Fitness studios", "Publish a timetable for each studio and include the selected location in trial-session emails."],
-      ["Bakeries and takeaway counters", "Use WhatsApp automation to capture the pickup branch, order and collection time before the outlet confirms availability."],
-      ["Specialty retailers", "Build branch pages for local SEO with the categories each shop carries. Route stock enquiries to the shop that can verify availability."],
-      ["Multi-location training centres", "Let learners choose a centre and batch on the course page. Use a CRM to send the enquiry to the corresponding admissions team."],
-    ],
+    "industries": [
+      [
+        "D2C brands",
+        "Test acquisition campaigns around clear product benefits and meaningful conversion events."
+      ],
+      [
+        "E-commerce",
+        "Connect product ads to accurate product pages and review steps that influence completed purchases."
+      ],
+      [
+        "Food and beverage",
+        "Build engaging social content and local offers that lead to a relevant menu, reservation or ordering option."
+      ],
+      [
+        "Consumer startups",
+        "Refine brand messaging and performance campaigns around customer acquisition priorities."
+      ],
+      [
+        "Lifestyle businesses",
+        "Use creative content and appropriate consent-based communications for customer engagement."
+      ],
+      [
+        "Multi-location businesses",
+        "Link campaigns to the relevant outlet where offers or availability genuinely vary by branch."
+      ]
+    ]
   },
   "manyata-tech-park": {
-    title: "Digital Marketing Agency near Manyata Tech Park",
-    painHeading: "Can your team quote and arrange a workplace visit?",
-    painPoints: [
-      ["Requests arrive without a building or onsite contact", "Collect the company, building and contact details that a field team needs to coordinate access."],
-      ["The requester can’t approve the work", "Explain when a facilities or procurement contact needs to join before you confirm a survey or quote."],
-      ["Gate instructions get lost before the visit", "Keep access notes and the next action with the enquiry so the person attending can see them."],
+    "title": "Digital Marketing Agency near Manyata Tech Park, Bangalore",
+    "painHeading": "Build a clear path from business discovery to a qualified proposal.",
+    "painPoints": [
+      [
+        "Difficulty reaching business buyers",
+        "Communicate the services you deliver to corporate customers and use relevant campaign targeting to reach appropriate search intent."
+      ],
+      [
+        "Incomplete business enquiries",
+        "Provide a straightforward form with the company, contact and required service details that your team needs to assess a proposal."
+      ],
+      [
+        "Poor follow-up coordination",
+        "Track quotation stages and next actions so business enquiries are not lost across multiple decision-makers or longer purchasing cycles."
+      ]
     ],
-    industries: [
-      ["Corporate catering", "Create a workplace catering page that asks for headcount, dietary needs and the building delivery point before the organiser requests a proposal."],
-      ["Office IT support", "Use Google Ads for specific support services. Route urgent requests with the onsite contact and access window to the technician or service desk."],
-      ["Meeting venues", "Show room capacity and equipment on a mobile booking page. Give organisers a way to request an invoice or confirm equipment before paying."],
-      ["Facilities maintenance", "Use a CRM to keep job scope, gate clearance and the site approver with the survey request so the crew has the right details on arrival."],
-      ["Corporate gifting suppliers", "Use opt-in email follow-up to send a catalogue and collect quantities, branding requirements and the employer’s delivery deadline."],
-      ["Workplace wellness providers", "Build a corporate programme page for HR teams, with session formats and a proposal form that captures group size and the onsite coordinator."],
-    ],
-  },
+    "industries": [
+      [
+        "Corporate IT providers",
+        "Create solution-focused pages and suitable search advertising for support services and business technology needs."
+      ],
+      [
+        "Facility management",
+        "Explain the scope of confirmed services and collect appropriate details for initial proposals or site assessments."
+      ],
+      [
+        "Recruitment and staffing",
+        "Present staffing capabilities and use relevant business-focused enquiries to connect with employers."
+      ],
+      [
+        "Corporate gifting",
+        "Develop product catalogue and quote-request pages that help organizers share quantities and branding requirements."
+      ],
+      [
+        "Corporate training",
+        "Explain programmes and delivery options and provide a practical proposal form for organizational needs."
+      ],
+      [
+        "Business consulting",
+        "Build credibility with clearly described services, relevant search content and a professional consultation path."
+      ]
+    ]
+  }
 } as const satisfies Record<string, {
   title: string;
   painHeading: string;

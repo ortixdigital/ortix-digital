@@ -1,26 +1,60 @@
-import { locationPath, yelahanka } from "@/data/locations";
+import { locationPath, yelahanka, type AreaChecklist, type AreaService } from "@/data/locations";
 import { locationContent } from "@/data/location-content";
 import { pageMetadata } from "@/lib/seo";
+import { locationServiceSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 import { LocationDetail } from "../location-detail";
 
 const path = locationPath(yelahanka.slug);
 const content = locationContent.yelahanka;
-const title = content.title;
-const description = "Ortix Digital is a digital marketing company in Yelahanka New Town. Explore local SEO, paid ads and websites, and find our Bengaluru office details.";
+const heroDescription = yelahanka.description;
+const description = "ORTIX DIGITAL in Yelahanka offers SEO, Google Ads, Meta Ads, social media, website development and branding. Get a free marketing audit.";
 export const metadata = pageMetadata("Digital Marketing Agency in Yelahanka | ORTIX DIGITAL", description, path);
 
 const checklist = [
-  ["Review how people discover you", "Look at which services customers can find in Google Search. If you have a Google Business Profile, include Maps visibility and listing details in the review."],
-  ["Check where your ad budget goes", "If you already run ads, compare search terms and targeting with the calls, quotes and bookings you actually want."],
-  ["Test what happens after a click", "Try calling, messaging or submitting a test enquiry from a phone. Check who receives it and what they need to follow up."],
-] as const;
+  [
+    "Understand your business",
+    "Discuss your products, customers and objectives to identify the digital growth opportunities that matter."
+  ],
+  [
+    "Review your digital presence",
+    "Assess your website, search visibility, business listing, social profiles and existing campaigns where access is available."
+  ],
+  [
+    "Recommend a growth strategy",
+    "Identify priority improvements and suitable channels based on your goals, competition and budget."
+  ]
+] as const satisfies readonly AreaChecklist[];
 
 const featured = [
-  ["seo", "Improve the service pages customers find in Google Search and review Maps visibility where it matters."],
-  ["google-ads", "Reach people searching for services you offer and use enquiry quality to refine the campaign."],
-  ["website-development", "Build clear mobile service pages with a direct path to a call, WhatsApp enquiry or booking."],
-] as const;
+  [
+    "seo",
+    "Improve relevant search visibility through technical SEO, useful service pages and local optimization for your genuine business presence."
+  ],
+  [
+    "google-ads",
+    "Reach people actively looking for your services using targeted search campaigns, optimized landing pages and conversion tracking."
+  ],
+  [
+    "website-development",
+    "Build a responsive, search-friendly website that explains your value and makes it easy to enquire, call or book."
+  ]
+] as const satisfies readonly AreaService[];
 
 export default function YelahankaPage() {
-  return <LocationDetail area={yelahanka} title={title} description={description} heading="What we check in your free marketing audit" checklist={checklist} featured={featured} content={content} office />;
+  return (
+    <>
+      <JsonLd data={locationServiceSchema(path, yelahanka.name, heroDescription)} />
+      <LocationDetail
+        area={yelahanka}
+        title={<>Digital Marketing Agency in <em>Yelahanka, Bangalore</em></>}
+        description={heroDescription}
+        heading="Your growth starts with the right strategy."
+        checklist={checklist}
+        featured={featured}
+        content={content}
+        office
+      />
+    </>
+  );
 }

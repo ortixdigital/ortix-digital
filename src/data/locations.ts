@@ -5,140 +5,310 @@ export type AreaService = readonly [id: ServiceId, copy: string];
 export const locationsPath = "/locations/";
 
 export const yelahanka = {
-  slug: "yelahanka",
-  name: "Yelahanka",
-  description: "Explore local marketing for Yelahanka New Town businesses, with guidance on search visibility, paid ads and helping nearby customers reach you online.",
+  "slug": "yelahanka",
+  "name": "Yelahanka",
+  "description": "ORTIX DIGITAL is a digital marketing agency based in Yelahanka New Town, Bengaluru. We help businesses strengthen their online presence through SEO, Google Ads, Meta Ads, social media marketing, website development and strategic branding."
 } as const;
 
 export const hebbalContent = {
-  title: "Digital Marketing Agency in Hebbal, Bangalore",
-  description: "Get digital marketing in Hebbal with local SEO, Google Ads and mobile website improvements that help turn enquiries into bookings and site visits.",
-  painPoints: [
-    ["Customers can’t find you on Google Maps", "If your clinic, shop or service rarely appears when nearby customers search, start with local SEO. We’ll check your Google Business Profile and whether your website clearly explains what you offer and where you operate."],
-    ["Your ads get clicks, but few enquiries turn into bookings", "If calls come from outside your service area or leads never confirm a visit, review your Google Ads targeting, search terms and enquiry form. Use confirmed appointments and site visits to judge which ads to keep running."],
-    ["People visit your website but don’t call or book", "If visitors have to search for your number, opening hours or booking link, review the mobile page first. Make the next step easy to find, whether it’s a call, WhatsApp message or appointment request."],
+  "title": "Digital Marketing Agency in Hebbal, Bangalore",
+  "description": "Reach relevant customers with ORTIX DIGITAL's local SEO, Google Ads, Meta Ads and website solutions for businesses in Hebbal and North Bengaluru. Build a clearer path from online discovery to qualified enquiries and appointments.",
+  "painHeading": "Turn local visibility into meaningful enquiries.",
+  "painPoints": [
+    [
+      "Low visibility in nearby searches",
+      "Make treatment pages, service descriptions and eligible business listings accurate and easy to discover when someone searches around Hebbal."
+    ],
+    [
+      "Advertising leads that miss the mark",
+      "Review the search terms, geographic coverage and offers that bring enquiries so campaigns focus on work your business can actually serve."
+    ],
+    [
+      "Missed appointment opportunities",
+      "Mobile visitors should see a clear way to request an appointment, quote or site visit, with confirmed service information close to the next step."
+    ]
   ],
-  industries: [
-    ["Clinics and dental practices", "Pair local SEO with treatment pages and a direct appointment request. Give reception the service and preferred time so staff can confirm availability."],
-    ["Real estate and apartment projects", "Use Meta Ads to introduce the project and a mobile landing page to capture budget and preferred site-visit dates. Track confirmed visits in your CRM."],
-    ["Cafés and local shops", "Promote offers through social media and send interested customers to up-to-date menus, hours or a pickup enquiry."],
-    ["Home and appointment-based services", "Use Google Ads for jobs your team can take, then collect the PIN code, issue and preferred time through WhatsApp automation."],
-    ["Fitness studios", "Publish class schedules on your website and give interested customers a simple trial booking. Use opt-in WhatsApp follow-up to confirm their slot."],
-    ["Car service centres", "Create service pages that explain what’s included. Use a quote form to collect vehicle details, then track which requests become workshop bookings."],
+  "industries": [
+    [
+      "Hospitals and clinics",
+      "Improve local discovery with accurate listings and informative service pages that help patients request an appointment."
+    ],
+    [
+      "Real estate",
+      "Develop project-focused campaigns and track enquiries from initial interest to suitable site visits."
+    ],
+    [
+      "Professional services",
+      "Use service-specific search advertising and clear consultation pages to reach customers with relevant needs."
+    ],
+    [
+      "Home interiors",
+      "Showcase design capabilities through visual campaigns and collect the details needed to discuss a quotation."
+    ],
+    [
+      "Fitness centres",
+      "Promote trial sessions or membership options with clear schedules and campaign-specific enquiry paths."
+    ],
+    [
+      "Automotive services",
+      "Explain workshop services and availability online, and help customers request a suitable service appointment."
+    ]
   ],
-  auditSteps: [
-    ["Check local visibility and targeting", "Review the service pages customers can find on Google and whether any paid campaigns match the parts of Hebbal your team serves."],
-    ["Follow a mobile enquiry", "Try a call, WhatsApp message or visit request and check whether your team gets the details it needs to respond."],
-    ["Choose a booking outcome to track", "Agree on what counts as a useful lead, such as a confirmed appointment or site visit, and prioritise the changes that support it."],
-  ],
+  "auditSteps": [
+    [
+      "Review local visibility",
+      "Check the pages and eligible listings customers find, along with the areas your team serves."
+    ],
+    [
+      "Assess enquiry quality",
+      "Review campaign targeting and mobile booking paths against the enquiries your team can handle."
+    ],
+    [
+      "Prioritize meaningful outcomes",
+      "Choose outcomes such as qualified appointments or site visits before expanding campaigns."
+    ]
+  ]
 } as const;
 
 export const serviceAreas = [
   {
-    slug: "hebbal", name: "Hebbal",
-    description: hebbalContent.description,
-    heading: "Turn service-area searches into bookable visits",
-    checklist: [
-      ["Show where you take appointments","State which parts of Hebbal you visit and which services customers can book. If availability varies, explain how you confirm a visit window."],
-      ["Ask for the pin code early","Collect the customer’s pin code, service needed and preferred time before confirming a quote. Give callers the same questions as website visitors."],
-      ["Review bookings by area","Compare booked visits with out-of-area enquiries. Use that feedback when deciding whether to narrow or expand Search campaign coverage."],
+    "slug": "hebbal",
+    "name": "Hebbal",
+    "description": hebbalContent.description,
+    "heading": "From local discovery to booked appointments.",
+    "checklist": [
+      [
+        "Review local visibility",
+        "Check the pages and eligible listings customers find, along with the areas your team serves."
+      ],
+      [
+        "Assess enquiry quality",
+        "Review campaign targeting and mobile booking paths against the enquiries your team can handle."
+      ],
+      [
+        "Prioritize meaningful outcomes",
+        "Choose outcomes such as qualified appointments or site visits before expanding campaigns."
+      ]
     ],
-    featured: [
-      ["seo","Improve the service pages customers find on Google and keep your Business Profile aligned with the areas you cover."],
-      ["google-ads","Reach people searching for a service your team can deliver in Hebbal."],
-      ["website-development","Make service boundaries and appointment requests easy to find on your website."],
-    ],
+    "featured": [
+      [
+        "seo",
+        "Make your genuine business information and relevant service pages easier to discover in local searches."
+      ],
+      [
+        "google-ads",
+        "Reach people actively looking for services you offer and refine campaigns against enquiry quality."
+      ],
+      [
+        "meta-ads",
+        "Introduce property, wellness or service offers to suitable audiences with clear next steps."
+      ]
+    ]
   },
   {
-    slug: "whitefield", name: "Whitefield",
-    description: "Get digital marketing in Whitefield for office and home services. Use Google Ads, landing pages and a CRM to route enquiries to the right team.",
-    heading: "Separate commercial and residential enquiries",
-    checklist: [
-      ["Separate workplace and home requests","Explain what you can do at each type of property. If approval or a site survey is needed, tell customers before they request a quote."],
-      ["Ask different questions for each job","For workplace jobs, ask who can approve access and what times work. For home visits, ask for the property type and preferred appointment window."],
-      ["Check where qualified enquiries start","If different offers use different landing pages, record which page brought each enquiry and compare how often they lead to suitable jobs."],
+    "slug": "whitefield",
+    "name": "Whitefield",
+    "description": "Build a stronger digital presence and reach relevant customers with SEO, professional websites, performance marketing and lead-management solutions for businesses across Whitefield, from technology companies to established local services.",
+    "heading": "Reach the right audience, then track the outcome.",
+    "checklist": [
+      [
+        "Understand the customer segments",
+        "Identify which audiences need different services, offers and enquiry details."
+      ],
+      [
+        "Review solution pages and campaigns",
+        "Assess how clearly the website communicates each service and how paid campaigns reach the intended audience."
+      ],
+      [
+        "Connect marketing and sales",
+        "Choose useful enquiry and quote stages to understand which campaigns create relevant opportunities."
+      ]
     ],
-    featured: [
-      ["website-development","Design distinct enquiry paths for commercial requests and residential projects."],
-      ["custom-crm","Give each type of enquiry an owner and track which requests are ready for a quote."],
-      ["google-ads","Separate campaign budgets and search terms for office work and home projects."],
-    ],
+    "featured": [
+      [
+        "seo",
+        "Build discoverable solution and service pages around the actual information business and local customers need."
+      ],
+      [
+        "website-development",
+        "Create clear professional websites and tailored enquiry paths for different customer needs."
+      ],
+      [
+        "custom-crm",
+        "Track incoming enquiries, assign responsibilities and monitor movement toward qualified sales opportunities."
+      ]
+    ]
   },
   {
-    slug: "indiranagar", name: "Indiranagar",
-    description: "Get digital marketing in Indiranagar that helps people find, book and visit your business. Plan social media ads, local SEO and mobile booking pages.",
-    heading: "Make visits and bookings straightforward",
-    checklist: [
-      ["Check what customers see in Maps","Compare your public hours, phone number and directions with your website. If you take bookings, show where visitors can reserve a time."],
-      ["Explain what happens on arrival","Tell visitors whether they can walk in or need an appointment. Add access instructions only when you can confirm they’re accurate."],
-      ["Try booking from a phone","Start with a search for your business, then test the call, booking and directions links. Check that customers can tell whether their booking was confirmed."],
+    "slug": "indiranagar",
+    "name": "Indiranagar",
+    "description": "Make your brand stand out with creative branding, social media marketing, targeted advertising and digital experiences designed to attract customers and build recognition for businesses in Indiranagar.",
+    "heading": "Build a brand customers remember.",
+    "checklist": [
+      [
+        "Review brand positioning",
+        "Assess visual consistency and how clearly your business communicates its distinctive value."
+      ],
+      [
+        "Evaluate customer discovery",
+        "Review social profiles, offer pages and the journey from creative content to customer action."
+      ],
+      [
+        "Plan measurable improvements",
+        "Set priorities around appropriate outcomes such as reservations, enquiries or purchases."
+      ]
     ],
-    featured: [
-      ["seo","Make business information and booking options easier to find in local search."],
-      ["website-development","Give mobile visitors a clear route from your service information to a booking."],
-      ["social-media-marketing","Share current menus, services and events with a direct way to reserve or enquire."],
-    ],
+    "featured": [
+      [
+        "social-media-marketing",
+        "Maintain a consistent content strategy that supports customer discovery and encourages relevant actions."
+      ],
+      [
+        "meta-ads",
+        "Promote launches, events and suitable offers through audience-relevant Facebook and Instagram advertising."
+      ],
+      [
+        "branding-design",
+        "Create a cohesive visual identity and reusable creative assets across your digital touchpoints."
+      ]
+    ]
   },
   {
-    slug: "hsr-layout", name: "HSR Layout",
-    description: "Get digital marketing in HSR Layout. Match Meta Ads to the sectors you serve and use landing pages and WhatsApp to check coverage before booking.",
-    heading: "Capture the location information your team needs",
-    checklist: [
-      ["Explain coverage by sector","If visits depend on the sector or pin code, put the coverage information near the service and quote request. Say how you confirm borderline requests."],
-      ["Ask for location in the first enquiry","Request the sector or pin code and the service needed. Use those details to decide whether to offer a callback or ask for more information."],
-      ["Track enquiries outside your coverage","Record in-area and out-of-area leads separately. If you run ads, review where qualified requests are coming from before changing the targeting."],
+    "slug": "hsr-layout",
+    "name": "HSR Layout",
+    "description": "Launch, validate and grow your business with connected digital marketing from ORTIX DIGITAL. We support startups and growing brands in HSR Layout through strategy, paid advertising, websites, branding and SEO.",
+    "heading": "Start with clarity, then optimize for growth.",
+    "checklist": [
+      [
+        "Clarify the target market",
+        "Discuss the product, audience, value proposition and most useful campaign outcome."
+      ],
+      [
+        "Review launch readiness",
+        "Assess landing pages, creative messaging and conversion tracking before increasing spend."
+      ],
+      [
+        "Set practical growth priorities",
+        "Recommend suitable marketing channels and a testing plan based on your resources and objectives."
+      ]
     ],
-    featured: [
-      ["meta-ads","Test offers with a lead form that captures the customer’s sector or pin code."],
-      ["whatsapp-automation","Collect basic location details and hand eligible requests to the right team member."],
-      ["website-development","Put sector coverage and service requirements beside the quote form."],
-    ],
+    "featured": [
+      [
+        "meta-ads",
+        "Test audience and creative messaging against suitable enquiries or other agreed campaign outcomes."
+      ],
+      [
+        "website-development",
+        "Build clear, responsive landing pages that explain the offer and make the next step easy."
+      ],
+      [
+        "branding-design",
+        "Establish a consistent visual identity and reusable creative direction for your launch or growth stage."
+      ]
+    ]
   },
   {
-    slug: "electronic-city", name: "Electronic City",
-    description: "Get digital marketing in Electronic City. Match Google Ads and landing pages to Phase 1 or Phase 2 coverage so customers know where they can book.",
-    heading: "Explain availability by phase when it matters",
-    checklist: [
-      ["Describe availability by phase","If your team covers one phase differently from another, explain the difference near the service description. Include any known limits on appointment times."],
-      ["Match the ad to the page","Make sure the landing page explains the same coverage as the ad. Ask which phase the customer is in when that affects the quote or visit."],
-      ["Compare confirmed jobs to targeting","Review which phases generated eligible enquiries and booked jobs. Use that comparison to decide what coverage to test next."],
+    "slug": "electronic-city",
+    "name": "Electronic City",
+    "description": "Strengthen your digital presence with SEO, Google Ads, professional business websites and relevant lead-generation solutions for technology, industrial and service businesses across Electronic City.",
+    "heading": "Focus marketing on relevant technical enquiries.",
+    "checklist": [
+      [
+        "Identify the actual capabilities",
+        "Review which products, services and applications your target buyers search for."
+      ],
+      [
+        "Review technical information and quote paths",
+        "Assess whether website visitors can find verified information and understand how to request a suitable quote."
+      ],
+      [
+        "Measure relevant commercial interest",
+        "Evaluate enquiries against the products or services offered before expanding campaigns."
+      ]
     ],
-    featured: [
-      ["google-ads","Match Search campaign coverage and ad copy to the phases you can serve."],
-      ["website-development","Show phase-specific availability near the quote or booking form."],
-      ["custom-crm","Track a lead’s phase and booking outcome so campaigns can be evaluated against completed work."],
-    ],
+    "featured": [
+      [
+        "seo",
+        "Improve the discoverability of technical products and specialist services using relevant, accurate website content."
+      ],
+      [
+        "google-ads",
+        "Target searches for products and services your business provides and review campaign enquiries against their relevance."
+      ],
+      [
+        "website-development",
+        "Present capabilities, specifications and quotation paths through a responsive, professional business website."
+      ]
+    ]
   },
   {
-    slug: "koramangala", name: "Koramangala",
-    description: "Get digital marketing in Koramangala for businesses with multiple outlets. Use local SEO, Meta Ads and WhatsApp to route bookings to the right branch.",
-    heading: "Route enquiries to the right place",
-    checklist: [
-      ["Give each branch clear information","If you operate more than one branch, identify which ones handle appointments, pickups or walk-ins. Keep the branch hours and phone numbers visible."],
-      ["Connect each offer to the right branch","Link an ad or listing to the location that can honour the offer. Check that the phone and directions buttons point there too."],
-      ["Test branch selection on a phone","Follow the booking or pickup journey as a customer. Check that the confirmation names the right location and tells the customer what to do next."],
+    "slug": "koramangala",
+    "name": "Koramangala",
+    "description": "Turn brand awareness into meaningful customer engagement with ORTIX DIGITAL's performance marketing, social media, creative design and customer acquisition solutions for businesses in Koramangala.",
+    "heading": "Optimize the customer journey from discovery to repeat engagement.",
+    "checklist": [
+      [
+        "Review acquisition and brand positioning",
+        "Identify which audiences and offers are relevant to business objectives."
+      ],
+      [
+        "Evaluate campaigns and conversion paths",
+        "Assess creative, landing pages and tracked actions to understand where improvements may help."
+      ],
+      [
+        "Plan customer follow-up",
+        "Identify suitable consent-based communication and retention opportunities."
+      ]
     ],
-    featured: [
-      ["seo","Keep branch information consistent across service pages and eligible business listings."],
-      ["whatsapp-automation","Route incoming booking or pickup questions to the team responsible for each location."],
-      ["meta-ads","Send offers to a page for the branch that can fulfil them."],
-    ],
+    "featured": [
+      [
+        "meta-ads",
+        "Test acquisition audiences, creative messages and offers against relevant campaign outcomes."
+      ],
+      [
+        "social-media-marketing",
+        "Develop consistent, audience-relevant content that supports customer discovery and engagement."
+      ],
+      [
+        "email-marketing",
+        "Plan consent-based email journeys and useful follow-ups that support customer engagement and retention."
+      ]
+    ]
   },
   {
-    slug: "manyata-tech-park", name: "Manyata Tech Park",
-    description: "Get digital marketing near Manyata Tech Park. Use B2B landing pages, Google Ads and CRM follow-up to qualify workplace quotes and arrange site visits.",
-    heading: "Ask for the information needed for a campus visit",
-    checklist: [
-      ["Name the details needed for a visit","Ask for the company, building and service required. Explain whether the requester should include an on-site contact for arranging access."],
-      ["Tell buyers what happens before quoting","Explain which requests can be priced from the information supplied and which need a site visit. Set out who should approve the work."],
-      ["Keep the handoff with the enquiry","Record building access needs, preferred times and the owner of the next action so those details are available when work is scheduled."],
+    "slug": "manyata-tech-park",
+    "name": "Manyata Tech Park",
+    "description": "Connect with corporate customers and business decision-makers through ORTIX DIGITAL's B2B marketing, professional website development, targeted advertising and enquiry management solutions for businesses near Manyata Tech Park.",
+    "heading": "Plan marketing around qualified corporate opportunities.",
+    "checklist": [
+      [
+        "Identify buyers and purchasing needs",
+        "Understand your services, intended corporate audience and the details needed before proposing work."
+      ],
+      [
+        "Review proposal pages and campaigns",
+        "Assess whether customers can discover relevant services and submit useful initial requests."
+      ],
+      [
+        "Define a trackable follow-up process",
+        "Identify appropriate enquiry stages, owners and next actions to support consistent sales follow-up."
+      ]
     ],
-    featured: [
-      ["website-development","Create a workplace enquiry page that collects the details needed to assess a request."],
-      ["custom-crm","Keep access notes, approvals and quote follow-ups attached to the same enquiry."],
-      ["google-ads","Focus on searches for the workplace services you can provide near the tech park."],
-    ],
-  },
+    "featured": [
+      [
+        "google-ads",
+        "Reach business buyers searching for services you provide and refine targeting toward relevant commercial enquiries."
+      ],
+      [
+        "website-development",
+        "Create professional service and proposal pages that help decision-makers understand capabilities and request information."
+      ],
+      [
+        "custom-crm",
+        "Organize business opportunities, assign follow-ups and track quotation stages within your agreed sales workflow."
+      ]
+    ]
+  }
 ] as const satisfies readonly {
   slug: string;
   name: string;

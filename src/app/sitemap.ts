@@ -22,6 +22,7 @@ const pageLastModified: Readonly<Partial<Record<string, string>>> = {
   [locationsPath]: "2026-12-04",
   ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-05"])),
   ...Object.fromEntries(locations.map(({ slug }) => [locationPath(slug), "2026-12-04"])),
+  [locationPath("yelahanka")]: "2026-12-15",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
