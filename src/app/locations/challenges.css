@@ -1,0 +1,40 @@
+.yelahanka-challenges {
+  display: grid;
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+  text-align: left;
+}
+.yelahanka-challenges h2 {
+  margin: 0;
+}
+.yelahanka-challenge-rows {
+  margin: 0;
+}
+.yelahanka-challenge-rows li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px clamp(14px, 2vw, 32px);
+}
+.yelahanka-challenge-rows li + li {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--location-border);
+}
+.yelahanka-challenge-rows span {
+  grid-row: span 2;
+  font: italic 1.5rem/1.1 Georgia, serif;
+  color: var(--burgundy);
+}
+.yelahanka-challenge-rows h3 {
+  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+  line-height: 1.25;
+}
+.yelahanka-challenge-rows p {
+  margin: 0;
+  line-height: 1.6;
+}
+@media (min-width: 900px) {
+  .yelahanka-challenges {
+    grid-template-columns: 2fr 3fr;
+  }
+}

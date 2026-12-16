@@ -11,18 +11,17 @@ import { indexingEnabled, siteUrl } from "@/lib/seo";
 const pageLastModified: Readonly<Partial<Record<string, string>>> = {
   "/": "2026-12-14",
   "/about/": "2026-12-14",
-  [servicesDirectoryPath]: "2026-12-14",
+  [servicesDirectoryPath]: "2026-12-15",
   "/portfolio/": "2026-12-14",
-  "/blog/": "2026-12-14",
+  "/blog/": "2026-12-16",
   "/pricing/": "2026-12-14",
   "/careers/": "2026-12-14",
   "/contact/": "2026-12-14",
   "/privacy-policy/": "2026-12-04",
   "/terms-and-conditions/": "2026-12-04",
-  [locationsPath]: "2026-12-04",
-  ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-05"])),
-  ...Object.fromEntries(locations.map(({ slug }) => [locationPath(slug), "2026-12-04"])),
-  [locationPath("yelahanka")]: "2026-12-15",
+  [locationsPath]: "2026-12-16",
+  ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-15"])),
+  ...Object.fromEntries(locations.map(({ slug }) => [locationPath(slug), "2026-12-16"])),
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

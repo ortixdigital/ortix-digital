@@ -22,11 +22,11 @@ async function findArea(params: Props["params"]) {
 const searchMetadata: Record<string, readonly [title: string, description: string]> = {
   "hebbal": [
     "Digital Marketing Agency in Hebbal | ORTIX DIGITAL",
-    "Grow your business in Hebbal with ORTIX DIGITAL's local SEO, Google Ads, Meta Ads and lead-generation strategies. Request a free audit."
+    "Grow your business in Hebbal with ORTIX DIGITAL's local SEO, Google Ads, Meta Ads and lead-generation strategies. Request a free marketing audit."
   ],
   "whitefield": [
     "Digital Marketing Agency in Whitefield | ORTIX DIGITAL",
-    "ORTIX DIGITAL offers SEO, B2B digital marketing, website development and lead-generation solutions for growing businesses in Whitefield."
+    "ORTIX DIGITAL offers SEO, B2B digital marketing, website development and lead-generation solutions for growing businesses in Whitefield, Bengaluru."
   ],
   "indiranagar": [
     "Digital Marketing Agency in Indiranagar | ORTIX DIGITAL",
@@ -34,7 +34,7 @@ const searchMetadata: Record<string, readonly [title: string, description: strin
   ],
   "hsr-layout": [
     "Digital Marketing Agency in HSR Layout | ORTIX DIGITAL",
-    "Grow your startup in HSR Layout with ORTIX DIGITAL's performance marketing, SEO, branding and website development services."
+    "Grow your startup in HSR Layout with ORTIX DIGITAL's performance marketing, SEO, branding and website development services. Request a free audit."
   ],
   "electronic-city": [
     "Digital Marketing Agency in Electronic City | ORTIX DIGITAL",
@@ -45,7 +45,7 @@ const searchMetadata: Record<string, readonly [title: string, description: strin
     "ORTIX DIGITAL helps Koramangala businesses grow through performance marketing, social media, Meta Ads, branding and customer acquisition strategies."
   ],
   "manyata-tech-park": [
-    "Digital Marketing Agency near Manyata Tech Park | ORTIX DIGITAL",
+    "Digital Marketing near Manyata Tech Park | ORTIX DIGITAL",
     "Reach corporate customers near Manyata Tech Park with ORTIX DIGITAL's B2B digital marketing, Google Ads, website development and CRM solutions."
   ]
 };

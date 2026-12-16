@@ -4,42 +4,48 @@ import { pageMetadata } from "@/lib/seo";
 import { locationServiceSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { LocationDetail } from "../location-detail";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { officeAddress, businessOpeningHours, googleBusinessProfile } from "@/lib/business";
+import "./yelahanka.css";
 
 const path = locationPath(yelahanka.slug);
 const content = locationContent.yelahanka;
-const heroDescription = yelahanka.description;
-const description = "ORTIX DIGITAL in Yelahanka offers SEO, Google Ads, Meta Ads, social media, website development and branding. Get a free marketing audit.";
+const heroDescription = "Based in Yelahanka New Town, Bengaluru, we help local businesses get discovered on Google, attract relevant customers and turn website visits into enquiries.";
+const description = "ORTIX DIGITAL in Yelahanka New Town offers SEO, Google Ads, Meta Ads, social media, website development and branding. Get a free marketing audit.";
 export const metadata = pageMetadata("Digital Marketing Agency in Yelahanka | ORTIX DIGITAL", description, path);
 
 const checklist = [
   [
-    "Understand your business",
-    "Discuss your products, customers and objectives to identify the digital growth opportunities that matter."
+    "Google Search and Maps",
+    "We check how your business appears in local searches and whether your listing shows accurate hours, services and contact details."
   ],
   [
-    "Review your digital presence",
-    "Assess your website, search visibility, business listing, social profiles and existing campaigns where access is available."
+    "Website and enquiries",
+    "We follow the steps a customer takes on a phone to call, send a WhatsApp message or book an appointment."
   ],
   [
-    "Recommend a growth strategy",
-    "Identify priority improvements and suitable channels based on your goals, competition and budget."
+    "Active ad campaigns",
+    "If you share campaign data, we check which searches bring people to your site and whether you can track enquiries."
   ]
 ] as const satisfies readonly AreaChecklist[];
 
 const featured = [
   [
     "seo",
-    "Improve relevant search visibility through technical SEO, useful service pages and local optimization for your genuine business presence."
+    "We review your Google Business Profile and improve the pages customers find when they search for your services in Yelahanka.",
+    "Get found nearby"
   ],
   [
     "google-ads",
-    "Reach people actively looking for your services using targeted search campaigns, optimized landing pages and conversion tracking."
+    "We target searches in the areas you serve and track which ads lead to calls, forms and WhatsApp clicks.",
+    "Reach people ready to enquire"
   ],
   [
     "website-development",
-    "Build a responsive, search-friendly website that explains your value and makes it easy to enquire, call or book."
+    "We build mobile-friendly service pages where visitors can compare options, check availability and request a booking.",
+    "Make booking easier"
   ]
-] as const satisfies readonly AreaService[];
+] as const satisfies readonly (readonly [...AreaService, goal: string])[];
 
 export default function YelahankaPage() {
   return (
@@ -47,13 +53,24 @@ export default function YelahankaPage() {
       <JsonLd data={locationServiceSchema(path, yelahanka.name, heroDescription)} />
       <LocationDetail
         area={yelahanka}
-        title={<>Digital Marketing Agency in <em>Yelahanka, Bangalore</em></>}
+        title={<>Digital Marketing Agency in <em>Yelahanka</em></>}
         description={heroDescription}
-        heading="Your growth starts with the right strategy."
+        heading={<>Know what to <em>improve first.</em></>}
         checklist={checklist}
         featured={featured}
         content={content}
         office
+        officePanel={
+          <aside className="yelahanka-office" aria-label="Office location">
+            <p><MapPin size={18} aria-hidden="true" /> Ortix Digital office</p>
+            <strong>Yelahanka New Town</strong>
+            {officeAddress && <address>{officeAddress}</address>}
+            {businessOpeningHours && <span>{businessOpeningHours.label}</span>}
+            {officeAddress && <a href={googleBusinessProfile ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(officeAddress)}`}>
+              View on Google Maps <ArrowUpRight size={17} aria-hidden="true" />
+            </a>}
+          </aside>
+        }
       />
     </>
   );

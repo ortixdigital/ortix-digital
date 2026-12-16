@@ -16,32 +16,6 @@ type BlogDraft = {
 
 export const blogDrafts = [
   {
-    urlSlug: "seo-cost-in-bangalore",
-    title: "SEO Cost in Bangalore",
-    description: "Preview the draft outline for comparing SEO costs in Bangalore, including what quotes cover, why fees vary and which questions to ask before signing a proposal.",
-    targetKeyword: "SEO cost in Bangalore",
-    searchIntent: "Compare agency fees, what the work includes, and what can change a quote before requesting a proposal.",
-    outline: ["What an SEO quote includes", "Why SEO fees vary between businesses", "How to compare monthly plans and one-off audits", "Questions to ask before signing a proposal"],
-    body: "TODO_REPLACE: write the SEO Cost in Bangalore article using confirmed pricing and scope examples",
-    lastUpdated: "2026-11-30",
-    draft: true,
-    service: "seo",
-    relatedServices: ["seo", "website-development"],
-  },
-  {
-    urlSlug: "seo-vs-google-ads-for-local-businesses",
-    title: "SEO vs Google Ads for Local Businesses",
-    description: "Preview the draft comparison of SEO and Google Ads for local businesses. The outline covers launch timing, lead quality and how to decide which channel to test.",
-    targetKeyword: "SEO vs Google Ads for local businesses",
-    searchIntent: "Decide which channel to start with based on demand, launch timing, budget, and website readiness.",
-    outline: ["What each channel can do", "When organic search fits", "When a paid search test fits", "How to compare both channels using lead quality"],
-    body: "TODO_REPLACE: write the SEO vs Google Ads comparison with clearly labeled examples",
-    lastUpdated: "2026-11-30",
-    draft: true,
-    service: "seo",
-    relatedServices: ["seo", "google-ads"],
-  },
-  {
     urlSlug: "local-seo-checklist-for-bangalore-businesses",
     title: "Local SEO Checklist for Bangalore Businesses",
     description: "Preview the draft local SEO checklist for Bangalore businesses. The outline covers service areas, business listings, website pages and tracking local enquiries.",

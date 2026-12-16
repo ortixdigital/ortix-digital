@@ -1,5 +1,4 @@
-import { ChevronDown } from "lucide-react";
-import Link from "next/link";
+import { ServiceFaq } from "@/components/ServiceFaq";
 import { ContactForm } from "@/components/forms/contact-form";
 import { serviceGuides, type ServiceSlug } from "@/data/service-guides";
 import { ServiceReport } from "./service-report";
@@ -76,18 +75,12 @@ export function ServiceFaqAndEnquiry({ slug, title }: { slug: ServiceSlug; title
 
   return <>
     {(!faqTopic || isSeo) && <ServiceReport slug={slug} serviceName={name} />}
-    <section className={faqTopic ? "section paper service-faq-editorial" : "section paper"} id={faqId} aria-labelledby={`${faqId}-title`}>
-      <div className="shell service-split">
-        <h2 id={`${faqId}-title`}>{faqTopic ? <>Questions about <em>{faqTopic} in Bangalore?</em></> : `${name} FAQs`}</h2>
-        <div className="faq-list">
-          {serviceGuides[slug].faq.map(([question, answer], index) => <details key={question} name={faqId}>
-            <summary><h3>{question}<ChevronDown size={18} aria-hidden="true" /></h3></summary>
-            <p className="copy">{answer}</p>
-            {isSeo && index === 0 && <Link className="seo-faq-pricing" href="/pricing/">See Ortix Digital pricing plans</Link>}
-          </details>)}
-        </div>
-      </div>
-    </section>
+    <ServiceFaq
+      id={faqId}
+      heading={faqTopic ? <>Questions about <em>{faqTopic} in Bangalore?</em></> : `${name} FAQs`}
+      questions={serviceGuides[slug].faq}
+      pricingLabel={isSeo ? "See Ortix Digital pricing plans" : undefined}
+    />
     <section className={faqTopic ? "section service-consultation-editorial" : "section cta dark service-consultation"} id={formId} aria-labelledby={`${formId}-title`}>
       <div className="shell service-split">
         <div className={faqTopic ? "service-consultation-editorial-intro" : undefined}>

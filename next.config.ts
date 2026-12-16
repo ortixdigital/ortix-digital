@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 import { auditContactPath, guideUrlSlugs, serviceUrlSlugs } from "./src/data/route-slugs";
+import { siteConfig } from "./src/lib/siteConfig";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -23,6 +24,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      {
+        source: "/:path(.*)",
+        has: [{ type: "host", value: "ortix-digital-zeta\\.vercel\\.app" }],
+        destination: `${siteConfig.url}/:path`,
+        statusCode: 301,
+      },
       { source: "/audit/", destination: auditContactPath, statusCode: 301 },
       ...Object.entries(serviceUrlSlugs).map(([oldSlug, newSlug]) => ({
         source: "/services/" + oldSlug + "/",

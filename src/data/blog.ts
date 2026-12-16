@@ -7,6 +7,7 @@ import { posts as socialMediaPosts } from "./posts/social-media";
 import { posts as websitePosts } from "./posts/website";
 import { posts as brandingPosts } from "./posts/branding";
 import { blogDrafts } from "./posts/drafts";
+import { localSearchPosts } from "./posts/local-search";
 import type { PostContent } from "./posts/types";
 import type { ServiceId } from "@/lib/siteConfig";
 
@@ -98,7 +99,7 @@ const references: Partial<Record<string, Reference>> = {
   "seo-friendly-website-launch": { href: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide", label: "Google SEO Starter Guide" },
 };
 
-export const guidePosts = (Object.keys(byService) as (keyof typeof byService)[]).flatMap(service => (
+const existingGuides = (Object.keys(byService) as (keyof typeof byService)[]).flatMap(service => (
   byService[service].filter(isLiveGuide).map(post => ({
     ...post,
     authorId: blogAuthorId,
@@ -115,6 +116,26 @@ export const guidePosts = (Object.keys(byService) as (keyof typeof byService)[])
   }))
 ));
 
+const localSearchGuides = localSearchPosts.map(post => {
+  const service: "seo" | "google-ads" = post.slug === "seo-cost-in-bangalore" ? "seo" : "google-ads";
+  return {
+    ...post,
+    authorId: blogAuthorId,
+    lastUpdated: "2026-12-16",
+    datePublished: publicationDate,
+    draft: false as const,
+    service,
+    urlSlug: post.slug,
+    path: `/blog/${post.slug}/`,
+    cover: `/brand/signal/${service}.webp`,
+    coverAlt: serviceArt[service].alt,
+    coverWidth: serviceArt[service].width,
+    coverHeight: serviceArt[service].height,
+    followUp: undefined,
+  };
+});
+
+export const guidePosts = [...localSearchGuides, ...existingGuides];
 export const blogPosts = [seoAuditPost, ...guidePosts];
 export const routedBlogPosts = [
   ...guidePosts,

@@ -1,0 +1,40 @@
+.yelahanka-ideas {
+  margin-top: clamp(24px, 4vw, 48px);
+  border-bottom: 1px solid var(--location-border);
+}
+.yelahanka-ideas details {
+  border-top: 1px solid var(--location-border);
+}
+.yelahanka-ideas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 20px;
+  cursor: pointer;
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  list-style: none;
+}
+.yelahanka-ideas summary::-webkit-details-marker { display: none; }
+.yelahanka-ideas summary svg { flex: none; color: var(--burgundy); }
+.yelahanka-ideas summary:hover,
+.yelahanka-ideas details[open] summary { color: var(--burgundy); }
+.yelahanka-ideas details[open] svg { transform: rotate(45deg); }
+.yelahanka-ideas details > div {
+  display: grid;
+  align-items: center;
+  gap: clamp(14px, 3vw, 48px);
+  padding: clamp(20px, 3vw, 44px);
+  margin-bottom: 20px;
+  background: var(--location-accent);
+  border-left: 3px solid var(--burgundy);
+}
+.yelahanka-ideas h3 {
+  color: var(--burgundy);
+  font: italic clamp(1.55rem, 2.6vw, 2.6rem)/1.15 Georgia, serif;
+}
+.yelahanka-ideas details .copy { margin: 0; }
+@media (min-width: 800px) {
+  .yelahanka-ideas details > div { grid-template-columns: 2fr 3fr; }
+}

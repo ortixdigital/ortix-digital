@@ -7,6 +7,7 @@ const organizationId = origin + "/#organization";
 const build = ".next/server/app";
 const articlePages = new Set();
 const servicePages = new Set();
+const locationPages = new Set();
 const entities = new Set();
 const namedEntities = { amp: "&", apos: "'", quot: '"', lt: "<", gt: ">", nbsp: " " };
 
@@ -48,9 +49,10 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
     return matches[0];
   };
 
-  const company = one("ProfessionalService");
+  const company = one("LocalBusiness");
   assert.ok(company, file);
   assert.ok(!one("Organization"), file);
+  assert.ok(!one("ProfessionalService"), file);
   assert.ok(!nodes.some(node => node["@id"] === origin + "/#local-business"), file);
   assert.equal(company["@id"], organizationId);
   assert.equal(company.url, origin + "/");
@@ -90,17 +92,31 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   }
 
   const service = one("Service");
-  assert.equal(Boolean(service), path.startsWith("services/") && path !== "services/", file);
+  const isServicePage = path.startsWith("services/") && path !== "services/";
+  const isLocationPage = path.startsWith("locations/") && path !== "locations/";
+  assert.equal(Boolean(service), isServicePage || isLocationPage, file);
   if (service) {
-    servicePages.add(path);
-    assert.equal(service["@id"], url + "#service");
     assert.equal(service.provider["@id"], organizationId);
     assert.equal(service.url, url);
     assert.ok(service.name && service.description && service.serviceType, file);
-    area(service);
+    if (isLocationPage) {
+      locationPages.add(path);
+      assert.equal(service["@id"], url + "#location-service");
+      assert.equal(service.areaServed["@type"], "Place", file);
+      assert.equal(service.areaServed.name, breadcrumb.itemListElement.at(-1).name, file);
+      const city = service.areaServed.containedInPlace;
+      assert.equal(city["@type"], "City", file);
+      assert.equal(city.name, "Bengaluru", file);
+      assert.deepEqual(city.containedInPlace, { "@type": "State", name: "Karnataka" }, file);
+    } else {
+      servicePages.add(path);
+      assert.equal(service["@id"], url + "#service");
+      area(service);
+    }
   }
 
-  const faqs = [...html.matchAll(/<details\b[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)]
+  // A non-FAQ accordion must not consume the next summary while looking for an answer.
+  const faqs = [...html.matchAll(/<details\b[^>]*>\s*<summary[^>]*>((?:(?!<\/summary>)[\s\S])*)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/g)]
     .map(([, question, answer]) => [text(question), text(answer)]);
   const faq = one("FAQPage");
   assert.equal(Boolean(faq), faqs.length > 0, file);
@@ -133,6 +149,7 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
 }
 
 assert.equal(servicePages.size, 10);
-assert.equal(articlePages.size, 5);
+assert.equal(locationPages.size, 8);
+assert.equal(articlePages.size, 7);
 assert.ok(!entities.has("AggregateRating"));
-console.log(`JSON-LD verified across the built routes (${servicePages.size} services, ${articlePages.size} articles).`);
+console.log(`JSON-LD verified across the built routes (${servicePages.size} services, ${locationPages.size} locations, ${articlePages.size} articles).`);

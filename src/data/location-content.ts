@@ -3,45 +3,45 @@ import type { AreaChecklist } from "./locations";
 export const locationContent = {
   "yelahanka": {
     "title": "Digital Marketing Agency in Yelahanka, Bangalore",
-    "painHeading": "What's holding back your digital growth in Yelahanka?",
+    "painHeading": "Your customers are searching.",
     "painPoints": [
       [
-        "Limited online visibility",
-        "When potential customers search for your products or services in Yelahanka, your business needs to be easy to find. Local SEO, accurate business information and relevant website content help improve discovery."
+        "Customers can’t find you on Google Maps",
+        "Someone searching for a dentist in Yelahanka New Town needs to know which clinic is nearby and open. Check that your Google Business Profile shows the right category, map pin and hours."
       ],
       [
-        "Enquiries that don't convert",
-        "Traffic and advertising clicks do not always become customers. Relevant targeting, clear landing pages and conversion tracking help identify enquiries that match your business objectives."
+        "Your ads bring clicks but few calls",
+        "A parent who clicks an ad for a weekend course wants timings and fees. Send them straight to the course page, with a way to ask about the next batch."
       ],
       [
-        "An inconsistent digital presence",
-        "Outdated websites, irregular social media content and inconsistent branding can weaken customer confidence. Connect your messaging across the channels where people discover and contact your business."
+        "Visitors leave before they book",
+        "Try arranging a property visit from your phone. Can you see the project location and request a time without filling out a long form?"
       ]
     ],
     "industries": [
       [
         "Education and training",
-        "Reach students and parents with admission-focused campaigns, relevant course pages and a clear way to request information."
+        "Can we visit the campus before applying? Show parents how to reach your Yelahanka campus, list upcoming open days and let them reserve a tour from the admissions page."
       ],
       [
         "Healthcare and wellness",
-        "Help patients discover your services through accurate local listings, informative treatment pages and accessible appointment options."
+        "Which doctor is available this evening? List each practitioner’s hours by clinic and place a booking link beside the schedule."
       ],
       [
         "Real estate and construction",
-        "Use project landing pages, search advertising and lead tracking to attract relevant property enquiries and arrange site visits."
+        "What’s included in the quoted price? Pair each floor plan with a cost breakdown and let buyers request a quote for that exact unit."
       ],
       [
         "Retail and lifestyle",
-        "Build awareness and encourage store visits with local search, relevant promotions and consistent product messaging."
+        "Is my size in stock at the Yelahanka store? Add a WhatsApp link that includes the product name and selected size so staff can confirm availability before a customer travels."
       ],
       [
         "Restaurants and hospitality",
-        "Help customers around Yelahanka New Town discover menus, current offers and reservation or takeaway options."
+        "Can we book a table for eight? Link your Google Business Profile to a mobile menu with group booking options, parking details and a direct call button."
       ],
       [
         "Startups and professional services",
-        "Build credibility through a clear brand identity, a professional website and campaigns aligned with your business objectives."
+        "Have you worked with a business like mine? Publish a short project example explaining the client’s problem, what you did and the result, with permission from the client."
       ]
     ]
   },

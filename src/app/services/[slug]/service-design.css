@@ -586,15 +586,7 @@
   border-left: 4px solid var(--burgundy);
 }
 
-.service-landing .faq-list summary h3 {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  letter-spacing: -.01em;
-}
+
 
 .service-consultation .copy {
   max-width: 62ch;
@@ -647,32 +639,6 @@
   .service-consultation-editorial .service-split { grid-template-columns: minmax(0, 1fr); }
   .service-consultation-editorial-intro { border-radius: 19px 19px 0 0; }
   .service-consultation-editorial .contact-form { border-radius: 0 0 19px 19px; }
-}
-
-.service-faq-editorial { background: #fffaf2; }
-.service-faq-editorial h2 em {
-  color: var(--burgundy);
-  font-family: Georgia, serif;
-  font-weight: 500;
-}
-
-.service-faq-editorial summary { cursor: pointer; }
-.service-faq-editorial summary:focus-visible {
-  outline: 2px solid var(--burgundy);
-  outline-offset: 3px;
-}
-
-.seo-faq-pricing {
-  display: inline-block;
-  margin-bottom: 18px;
-  color: var(--burgundy);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-
-@media (min-width: 768px) {
-  .service-faq-editorial .service-split { grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); }
 }
 
 @media (max-width: 1023px) {

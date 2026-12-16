@@ -1,42 +1,36 @@
+import { growthPackages } from "./packages";
+
 type FAQ = readonly [question: string, answer: string];
 
 export const locationFaqs: Record<string, readonly FAQ[]> = {
   "yelahanka": [
     [
-      "What digital marketing services does ORTIX DIGITAL offer in Yelahanka?",
-      "We offer SEO, Google Ads, Meta Ads, social media marketing, website development, branding and related digital marketing solutions. Our local SEO work can include Google Business Profile optimization."
-    ],
-    [
       "How much does digital marketing cost in Yelahanka?",
-      "Pricing depends on objectives, competition, scope and required services. Advertising budgets and campaign management fees should be considered separately."
+      `Our ${growthPackages[0].name} plan typically costs ${growthPackages[0].monthlyPrice} per month for either basic SEO or social media management. Your quote lists ad spend and applicable GST separately.`
     ],
     [
       "Should my business start with SEO or Google Ads?",
-      "SEO supports longer-term organic visibility, while suitable Google Ads campaigns can test a clear offer sooner. Your website, budget and objectives guide the starting point."
+      "If you want to promote a specific offer, such as an upcoming course, Google Ads can help you test demand quickly. If you want customers to find your services throughout the year, start with local SEO."
     ],
     [
       "Can you improve my visibility on Google Maps?",
-      "Local SEO can improve how clearly eligible listings and website content describe your business. Map rankings depend on relevance, distance and competition."
+      "We check your Google Business Profile for missing services, incorrect hours and map pin errors. Where you appear also depends on what someone searches for and how close they are to your business."
     ],
     [
-      "Do you provide social media marketing and Meta Ads in Yelahanka?",
-      "Yes. We provide content planning, creative design and campaign management around the agreed audience, offer and business objectives."
-    ],
-    [
-      "Do you work with small businesses?",
-      "Yes. We help small businesses select suitable marketing channels, establish a credible digital presence and attract relevant enquiries."
+      "Can I focus ads on neighbourhoods around Yelahanka?",
+      "Yes. Tell us where you deliver or accept bookings. We’ll use the location options available on Google Ads or Meta Ads and check whether enquiries come from areas you serve."
     ],
     [
       "How long does SEO take to show results?",
-      "SEO takes time. Initial improvements may become visible within a few months, but results vary with competition, website quality and implementation."
+      "You may see changes within a few months. We look at which searches bring people to your site and whether those visits lead to enquiries. Timing varies with competition and the work your site needs."
     ],
     [
       "Can I visit the ORTIX DIGITAL office in Yelahanka?",
-      "ORTIX DIGITAL is based in Yelahanka New Town, Bengaluru. Contact us to arrange a consultation and discuss your requirements."
+      "Yes. Contact us before visiting our Yelahanka New Town office so we can agree on a time to discuss your business."
     ],
     [
       "What should I share for a free marketing audit?",
-      "Share your website, priority services, target customers and any existing campaigns. We use this information to identify practical starting points."
+      "Tell us what you sell, which areas you serve and what a useful enquiry looks like. A website link is optional. If you want us to review active ads, include recent campaign data."
     ]
   ],
   "hebbal": [
