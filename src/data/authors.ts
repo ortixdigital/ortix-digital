@@ -9,7 +9,6 @@ export const authors: Partial<Record<string, Author>> = {
     name: "Shervin",
     type: "Person",
     bio: "Shervin writes for Ortix Digital about SEO, paid advertising, and website planning, with practical guides for businesses in Bengaluru.",
-    sameAs: ["TODO_REPLACE: provide Shervin's verified public profile URL"],
   },
 };
 

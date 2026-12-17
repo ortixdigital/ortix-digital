@@ -701,6 +701,27 @@
 .signal-testimonial-controls button:hover { background: #fff6e8; color: #24191c; }
 .signal-testimonial-controls a { text-decoration: underline; text-underline-offset: .28em; }
 
+.signal-home .signal-blog { padding-bottom: 0; }
+.signal-blog + .home-service-areas { padding-top: 24px; }
+
+.signal-blog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.signal-blog-header .kicker { margin: 0; }
+.signal-blog-header .text-link { border-radius: 999px; }
+
+@media (max-width: 420px) {
+  .signal-blog-header .kicker { font-size: .7rem; letter-spacing: .08em; }
+  .signal-blog-header .kicker::before { display: none; }
+  .signal-blog-header .text-link { font-size: .825rem; padding-inline: 12px; }
+}
+
 .signal-blog-intro {
   max-width: 65ch;
   margin-top: 12px;
@@ -716,7 +737,14 @@
   display: flex;
   flex-direction: column;
   padding-bottom: 18px;
-  border-bottom: 1px solid #decac1;
+}
+
+@media (max-width: 899px) {
+  .signal-blog-card:not(:last-child) { border-bottom: 1px solid #decac1; }
+}
+
+@media (min-width: 900px) {
+  .signal-blog-card .copy { flex-grow: 1; }
 }
 
 .signal-blog-media {

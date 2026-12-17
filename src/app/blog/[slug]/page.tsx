@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: Props) {
   const image = siteUrl(post.cover);
   return {
     ...metadata,
-    openGraph: { ...metadata.openGraph, type: "article" as const, modifiedTime: post.lastUpdated, images: [image] },
+    openGraph: { ...metadata.openGraph, type: "article" as const, publishedTime: post.datePublished, modifiedTime: post.lastUpdated, images: [{ url: image, width: post.coverWidth, height: post.coverHeight, alt: post.coverAlt }] },
     twitter: { ...metadata.twitter, images: [image] },
   };
 }

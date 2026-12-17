@@ -1,5 +1,4 @@
 import { guideUrlSlugs } from "./route-slugs";
-import { serviceArt } from "./service-art";
 import { posts as seoPosts } from "./posts/seo";
 import { posts as googleAdsPosts } from "./posts/google-ads";
 import { posts as metaAdsPosts } from "./posts/meta-ads";
@@ -20,20 +19,28 @@ type ArticleDetails = {
 };
 
 const blogAuthorId = "shervin";
-const publicationDate = "TODO_REPLACE: confirm the original publication date for this article";
+
+function blogCover(slug: string, title: string) {
+  return {
+    cover: "/brand/blog/" + slug + ".webp",
+    coverAlt: title,
+    coverWidth: 1600,
+    coverHeight: 900,
+  };
+}
+
+const auditTitle = "SEO Audit Checklist for Bangalore Businesses";
 
 export const seoAuditPost = {
   path: "/blog/seo-audit-checklist-bangalore/",
-  title: "SEO Audit Checklist for Bangalore Businesses",
-  cover: "/brand/blog-seo-audit.webp",
-  coverAlt: "A magnifying glass over a printed search audit checklist",
-  coverWidth: 1200,
-  coverHeight: 800,
+  title: auditTitle,
+  readingMinutes: 13,
+  ...blogCover("seo-audit-checklist-bangalore", auditTitle),
   description: "Audit your website in six steps. Check indexing, on-page SEO, local listings and mobile enquiries, then use the copyable checklist to track fixes.",
   service: "seo",
   authorId: blogAuthorId,
-  lastUpdated: "2026-12-07",
-  datePublished: publicationDate,
+  lastUpdated: "2026-12-17",
+  datePublished: "2026-12-17",
   relatedServices: ["seo", "website-development", "custom-crm", "whatsapp-automation"],
 } as const;
 
@@ -50,13 +57,13 @@ type Reference = { href: string; label: string };
 type LiveGuideSlug = keyof typeof guideUrlSlugs;
 const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
   "google-ads-budget-first-test": {
-    datePublished: publicationDate,
-    lastUpdated: "2026-12-01",
+    datePublished: "2026-12-10",
+    lastUpdated: "2026-12-10",
     relatedServices: ["google-ads", "website-development", "seo"],
   },
   "meta-instant-forms-vs-landing-pages": {
-    datePublished: publicationDate,
-    lastUpdated: "2026-12-01",
+    datePublished: "2026-12-10",
+    lastUpdated: "2026-12-10",
     relatedServices: ["meta-ads", "custom-crm", "whatsapp-automation"],
     followUp: {
       intro: "Once leads arrive, agree who owns the response and which details the team should record. These services address two common handoff gaps.",
@@ -67,8 +74,8 @@ const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
     },
   },
   "social-media-content-calendar": {
-    datePublished: publicationDate,
-    lastUpdated: "2026-12-01",
+    datePublished: "2026-12-12",
+    lastUpdated: "2026-12-12",
     relatedServices: ["social-media-marketing", "email-marketing", "whatsapp-marketing"],
     followUp: {
       intro: "If people want more than a feed update, plan a separate opt-in for the channel they choose. Use the calendar to space updates across channels and avoid repeating every post.",
@@ -79,8 +86,8 @@ const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
     },
   },
   "website-brief-for-service-business": {
-    datePublished: publicationDate,
-    lastUpdated: "2026-12-01",
+    datePublished: "2026-12-12",
+    lastUpdated: "2026-12-12",
     relatedServices: ["website-development", "seo", "custom-crm"],
   },
 };
@@ -104,14 +111,12 @@ const existingGuides = (Object.keys(byService) as (keyof typeof byService)[]).fl
     ...post,
     authorId: blogAuthorId,
     ...articleDetails[post.slug],
+    readingMinutes: 9,
     draft: false as const,
     service,
     urlSlug: guideUrlSlugs[post.slug],
     path: `/blog/${guideUrlSlugs[post.slug]}/`,
-    cover: `/brand/signal/${service}.webp`,
-    coverAlt: serviceArt[service].alt,
-    coverWidth: serviceArt[service].width,
-    coverHeight: serviceArt[service].height,
+    ...blogCover(post.slug, post.title),
     reference: references[post.slug],
   }))
 ));
@@ -122,15 +127,13 @@ const localSearchGuides = localSearchPosts.map(post => {
     ...post,
     authorId: blogAuthorId,
     lastUpdated: "2026-12-16",
-    datePublished: publicationDate,
+    datePublished: "2026-12-15",
     draft: false as const,
     service,
+    readingMinutes: 4,
     urlSlug: post.slug,
     path: `/blog/${post.slug}/`,
-    cover: `/brand/signal/${service}.webp`,
-    coverAlt: serviceArt[service].alt,
-    coverWidth: serviceArt[service].width,
-    coverHeight: serviceArt[service].height,
+    ...blogCover(post.slug, post.title),
     followUp: undefined,
   };
 });

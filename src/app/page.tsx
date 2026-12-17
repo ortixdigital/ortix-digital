@@ -168,7 +168,10 @@ export default function Home() {
     </div></section>
     <section className="section signal-blog" id="insights" aria-labelledby="home-blog-title">
       <div className="shell">
-        <p className="kicker">Blog &amp; Insights</p>
+        <div className="signal-blog-header">
+          <p className="kicker">Blog &amp; Insights</p>
+          <Link className="text-link" href="/blog/">View all guides</Link>
+        </div>
         <h2 id="home-blog-title">Make better marketing decisions. <em>Start with a practical guide.</em></h2>
         <p className="copy signal-blog-intro">Learn how to audit your website, plan a Google Ads budget, and choose where to send people who respond to your Meta ads.</p>
         <div className="signal-blog-grid">
@@ -195,7 +198,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <Link className="text-link mt-6" href="/blog/">View all guides</Link>
       </div>
     </section>
     <section className="section home-service-areas" id="areas-we-serve" aria-labelledby="home-service-areas-title">

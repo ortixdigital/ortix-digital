@@ -8,7 +8,7 @@ export function ArticleDates({ datePublished, lastUpdated }: { datePublished?: s
     {datePublished && /^\d{4}-\d{2}-\d{2}$/.test(datePublished) && (
       <span>Published <time dateTime={datePublished}>{dateFormat.format(new Date(datePublished))}</time></span>
     )}
-    <span>Updated <time dateTime={lastUpdated}>{dateFormat.format(new Date(lastUpdated))}</time></span>
+    {lastUpdated !== datePublished && <span>Updated <time dateTime={lastUpdated}>{dateFormat.format(new Date(lastUpdated))}</time></span>}
   </>;
 }
 
