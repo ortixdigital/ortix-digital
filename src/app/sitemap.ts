@@ -9,15 +9,15 @@ import { indexingEnabled, siteUrl } from "@/lib/seo";
 
 // Record substantive edits here and in each content collection when publishing.
 const pageLastModified: Readonly<Partial<Record<string, string>>> = {
-  "/": "2026-12-14",
+  "/": "2026-12-17",
   "/about/": "2026-12-14",
   [servicesDirectoryPath]: "2026-12-15",
   "/portfolio/": "2026-12-14",
-  "/blog/": "2026-12-16",
+  "/blog/": "2026-12-17",
   "/pricing/": "2026-12-14",
   "/careers/": "2026-12-14",
   "/contact/": "2026-12-14",
-  "/privacy-policy/": "2026-12-04",
+  "/privacy-policy/": "2026-12-17",
   "/terms-and-conditions/": "2026-12-04",
   [locationsPath]: "2026-12-17",
   ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-15"])),
@@ -43,7 +43,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...[...new Set(paths)].map(path => ({ url: siteUrl(path), lastModified: pageLastModified[path] })),
-    ...blogPosts.map(({ path, lastUpdated }) => ({ url: siteUrl(path), lastModified: lastUpdated })),
+    ...blogPosts.map(({ path, lastUpdated, cover }) => ({
+      url: siteUrl(path),
+      lastModified: lastUpdated,
+      images: [siteUrl(cover)],
+    })),
     ...clientWork.map(({ id }) => ({ url: siteUrl(workPath(id)), lastModified: "2026-12-04" })),
   ];
 }

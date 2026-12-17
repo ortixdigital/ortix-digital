@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 import Script from "next/script";
 import { googleTagIds, startTracking, trackLinkClick } from "@/lib/analytics";
 import "./tracking-consent.css";
@@ -68,10 +69,11 @@ export function TrackingConsent() {
   </>;
   if (choice !== null) return null;
   return <aside className="tracking-consent" aria-label="Analytics preferences">
+    <strong><ShieldCheck size={22} aria-hidden="true" /> Your privacy choices</strong>
     <p>Allow Google analytics tags and Meta Pixel to measure visits and enquiries, and Microsoft Clarity to record how you use the site? <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
     <div className="tracking-consent-actions">
       <button type="button" className="button" onClick={() => choose("accept")}>Accept</button>
-      <button type="button" className="button outline" onClick={() => choose("reject")}>Reject</button>
+      <button type="button" className="button" onClick={() => choose("reject")}>Reject</button>
     </div>
   </aside>;
 }

@@ -58,12 +58,12 @@ type LiveGuideSlug = keyof typeof guideUrlSlugs;
 const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
   "google-ads-budget-first-test": {
     datePublished: "2026-12-10",
-    lastUpdated: "2026-12-10",
+    lastUpdated: "2026-12-17",
     relatedServices: ["google-ads", "website-development", "seo"],
   },
   "meta-instant-forms-vs-landing-pages": {
     datePublished: "2026-12-10",
-    lastUpdated: "2026-12-10",
+    lastUpdated: "2026-12-17",
     relatedServices: ["meta-ads", "custom-crm", "whatsapp-automation"],
     followUp: {
       intro: "Once leads arrive, agree who owns the response and which details the team should record. These services address two common handoff gaps.",
@@ -75,7 +75,7 @@ const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
   },
   "social-media-content-calendar": {
     datePublished: "2026-12-12",
-    lastUpdated: "2026-12-12",
+    lastUpdated: "2026-12-17",
     relatedServices: ["social-media-marketing", "email-marketing", "whatsapp-marketing"],
     followUp: {
       intro: "If people want more than a feed update, plan a separate opt-in for the channel they choose. Use the calendar to space updates across channels and avoid repeating every post.",
@@ -87,7 +87,7 @@ const articleDetails: Record<LiveGuideSlug, ArticleDetails> = {
   },
   "website-brief-for-service-business": {
     datePublished: "2026-12-12",
-    lastUpdated: "2026-12-12",
+    lastUpdated: "2026-12-17",
     relatedServices: ["website-development", "seo", "custom-crm"],
   },
 };
@@ -126,7 +126,7 @@ const localSearchGuides = localSearchPosts.map(post => {
   return {
     ...post,
     authorId: blogAuthorId,
-    lastUpdated: "2026-12-16",
+    lastUpdated: "2026-12-17",
     datePublished: "2026-12-15",
     draft: false as const,
     service,

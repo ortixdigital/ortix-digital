@@ -1,4 +1,6 @@
-import { InnerHero } from "@/components/layout/inner-page";
+import { Breadcrumbs } from "@/components/layout/inner-page";
+import { ArrowDownRight, ShieldCheck } from "lucide-react";
+import "./privacy.css";
 import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 
@@ -8,10 +10,26 @@ export const metadata = pageMetadata("Privacy Policy and Website Data Use | ORTI
 export default function PrivacyPage() {
   // TODO_REPLACE: legal review
   return <>
-    <InnerHero title="Privacy Policy" description={description} current={{ label: "Privacy Policy", href: "/privacy-policy/" }} />
+    <header className="privacy-header">
+      <div className="shell">
+        <Breadcrumbs current={{ label: "Privacy Policy", href: "/privacy-policy/" }} />
+        <div className="privacy-intro">
+          <div>
+            <h1>Privacy <em>Policy</em></h1>
+            <p>{description}</p>
+          </div>
+          <nav aria-label="Privacy policy shortcuts">
+            <strong><ShieldCheck aria-hidden="true" /> In this policy</strong>
+            <a href="#information">Information you share <ArrowDownRight aria-hidden="true" /></a>
+            <a href="#measurement">Analytics and consent <ArrowDownRight aria-hidden="true" /></a>
+            <a href="#requests">Privacy requests <ArrowDownRight aria-hidden="true" /></a>
+          </nav>
+        </div>
+      </div>
+    </header>
     <section className="section">
       <div className="shell prose-site copy">
-        <h2>Information you provide</h2>
+        <h2 id="information">Information you provide</h2>
         <p>Our enquiry form asks for your name, email address, phone number, chosen service, and project details. You can also provide your company name. If you email us, we receive your email address and the information you include in your message.</p>
 
         <h2>How we use your information</h2>
@@ -20,12 +38,12 @@ export default function PrivacyPage() {
         <h2>How enquiries are delivered</h2>
         <p>Submitting the form sends your enquiry to Ortix Digital through our email delivery provider. After submission you can choose to continue on WhatsApp. Opening that link shares the form details with WhatsApp so it can prepare a message for you to review. Please keep passwords, payment details, and other sensitive information out of your enquiry.</p>
 
-        <h2>Website measurement and maps</h2>
+        <h2 id="measurement">Website measurement and maps</h2>
         <p>When tracking is enabled, we ask for your permission before loading Google Tag Manager and Meta Pixel. We use them to measure visits, contact and call-to-action clicks, and completed enquiries. A completed enquiry event can include the selected service and where the form appeared. We keep names, contact details and message text out of these event parameters. Google and Meta may use cookies and receive browser or device information when their tags load.</p>
         <p>With your permission, Microsoft Clarity uses cookies, heatmaps and session recordings to help us understand how visitors navigate and interact with the website. Enquiry form content is masked from Clarity, and we configure Clarity for analytics with advertising storage denied. Read the <a className="underline" href="https://privacy.microsoft.com/en-us/privacystatement">Microsoft Privacy Statement</a> for more information.</p>
         <p>We save your Accept or Reject choice in your browser. Clear the browser storage for this site to choose again. If you open our Google Maps link, Google may receive browser and device information.</p>
 
-        <h2>Privacy requests</h2>
+        <h2 id="requests">Privacy requests</h2>
         <p>To ask about information you shared with us or request access, a correction, or deletion, email <a className="underline" href={`mailto:${legalContactEmail}`}>{legalContactEmail}</a>.</p>
       </div>
     </section>
