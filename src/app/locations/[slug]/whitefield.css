@@ -1,0 +1,59 @@
+.whitefield-brief {
+  padding: clamp(18px, 2.5vw, 36px);
+  background: var(--location-cream);
+  color: var(--location-text);
+  border-radius: 14px;
+}
+.whitefield-brief p {
+  font-size: .76rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 650;
+}
+.whitefield-brief blockquote {
+  margin: 16px 0 24px;
+  color: var(--burgundy);
+  font: italic clamp(1.45rem, 2vw, 2rem)/1.2 Georgia, serif;
+}
+.whitefield-brief dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-block: 10px;
+  border-top: 1px solid var(--location-border);
+  font-size: .94rem;
+}
+.whitefield-brief dd { font-weight: 600; }
+.whitefield-buyers {
+  display: grid;
+  gap: clamp(24px, 5vw, 80px);
+  align-items: start;
+}
+.location-detail-page .whitefield-buyers h2 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.whitefield-buyers h2 em { display: block; }
+.whitefield-criteria li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+}
+.whitefield-criteria li + li {
+  border-top: 1px solid var(--location-border);
+  margin-top: 20px;
+  padding-top: 20px;
+}
+.whitefield-criteria span {
+  grid-row: span 2;
+  color: var(--burgundy);
+  font: italic 1.45rem Georgia, serif;
+}
+.whitefield-criteria h3 { font-size: clamp(1.15rem, 1.6vw, 1.45rem); }
+.whitefield-criteria li .copy { margin: 0; }
+@media (min-width: 900px) {
+  .whitefield-buyers { grid-template-columns: 2fr 3fr; }
+}

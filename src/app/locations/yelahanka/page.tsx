@@ -60,7 +60,7 @@ export default function YelahankaPage() {
         featured={featured}
         content={content}
         office
-        officePanel={
+        heroPanel={
           <aside className="yelahanka-office" aria-label="Office location">
             <p><MapPin size={18} aria-hidden="true" /> Ortix Digital office</p>
             <strong>Yelahanka New Town</strong>

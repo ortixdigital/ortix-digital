@@ -47,271 +47,175 @@ export const locationContent = {
   },
   "whitefield": {
     "title": "Digital Marketing Agency in Whitefield, Bangalore",
-    "painHeading": "Connect your marketing to the right customers.",
+    "painHeading": "What gets you onto",
     "painPoints": [
       [
-        "Generic customer messaging",
-        "Corporate buyers and residential customers may need different information before requesting a quote. Make each offer and purchase path clear."
+        "A clear fit",
+        "An office manager near ITPL and a homeowner in Whitefield may both search for an interior designer. Give them separate examples, budgets and enquiry options."
       ],
       [
-        "Limited B2B search visibility",
-        "Specialist providers can be missed in relevant searches when their website does not explain solutions, use cases and capabilities in enough detail."
+        "Evidence they can share",
+        "A facilities team may need approval from finance. Put the scope, delivery schedule and cost drivers together so the buyer can forward one useful page."
       ],
       [
-        "Disconnected lead tracking",
-        "Connect campaign enquiries to their sales stages so commercial and consumer opportunities can be understood separately where appropriate."
+        "A specific next step",
+        "Tell visitors what happens after a quote request. Give your team the project details and a reminder to respond."
       ]
     ],
     "industries": [
       [
         "IT and software",
-        "Create solution-focused pages and search content that explain the problems your technology solves for business buyers."
+        "Can your platform work with our existing tools? List supported integrations, explain migration and offer a demo based on the buyer’s current setup."
       ],
       [
-        "Corporate service providers",
-        "Use search campaigns and quotation pages that collect relevant scope and contact details."
+        "Corporate services",
+        "Can you support two offices on different schedules? Show staffing options and shift patterns. Ask for locations and operating hours before quoting."
       ],
       [
         "Real estate and interiors",
-        "Show relevant project information and track enquiries according to property or design requirements."
+        "Can you finish our office before the lease starts? Show a comparable fit-out, its floor area and delivery stages. Ask for the handover date and a floor plan."
       ],
       [
         "Education",
-        "Present courses or programmes clearly and use admission campaigns with straightforward next steps."
+        "Can our team attend training after work? Publish batch timings, course outcomes and group options. Let a training manager request a proposal for the whole team."
       ],
       [
         "Healthcare",
-        "Provide useful service information, accurate local listings and accessible appointment options."
+        "Which branch offers this appointment? Give each clinic a page with its specialists, timings and map pin. Link directly to the correct booking calendar."
       ],
       [
-        "Retail businesses",
-        "Improve product discovery and promote offers with clear availability and customer contact information."
+        "Retail",
+        "Can I collect this item in Whitefield today? Show pickup hours and offer a stock check that includes the item and size so the store can confirm availability."
       ]
     ]
   },
   "indiranagar": {
     "title": "Digital Marketing Agency in Indiranagar, Bangalore",
-    "painHeading": "Turn brand discovery into customer action.",
+    "painHeading": "They saved your post.",
     "painPoints": [
       [
-        "A brand that blends into the competition",
-        "Communicate what makes your products, experience or service distinctive through consistent creative direction, photography you own and clear messaging."
+        "Give them a date",
+        "A weekend pop-up on 12th Main needs the date, opening hours and exact entrance in the post. A saved screenshot should still make sense on Saturday."
       ],
       [
-        "Visibility without customer action",
-        "Connect social posts and paid campaigns to accurate offer pages, reservation links or relevant store and service information."
+        "Show the price",
+        "If a salon reel features a treatment, include the starting price and duration. Customers can decide whether it fits their budget and schedule."
       ],
       [
-        "An inconsistent brand experience",
-        "Use the same identity and current details across your website, social channels and customer-facing materials."
+        "Link to the right place",
+        "A brunch ad should open the brunch menu and reservation options for the Indiranagar branch. Test that path from a phone."
       ]
     ],
     "industries": [
       [
         "Restaurants and cafés",
-        "Use original, relevant creative and accurate offer information to help interested customers make reservations or plan a visit."
+        "Show the dishes, price per person and available sittings. Link directly to the Indiranagar reservation page.",
+        "Can we book brunch for six this Sunday?",
+        "Compare reservations from the post with tables actually seated."
       ],
       [
         "Fashion and boutiques",
-        "Plan collection launches and visual advertising that link to real products, availability and store details."
+        "Photograph the collection in store. Include a product reference in the WhatsApp link so staff can check stock quickly.",
+        "Can I try this jacket in my size today?",
+        "Count items held for collection and how many customers buy them."
       ],
       [
-        "Beauty salons and spas",
-        "Communicate available treatments and appointment options through consistent social content and suitable advertising."
+        "Salons and spas",
+        "Pair each treatment with its duration, starting price and available stylists. Let customers choose a slot from the same page.",
+        "Can I get a haircut after work on Friday?",
+        "Compare booked appointments with completed visits and rebookings."
       ],
       [
         "Wellness studios",
-        "Promote trial sessions and memberships with up-to-date timetables and straightforward registration links."
+        "Show a short class preview, the trial fee and the next beginner session. Let visitors reserve a mat online.",
+        "Can I join a yoga class if I’m a beginner?",
+        "Follow first-time visitors from trial registration to membership."
       ],
       [
         "Lifestyle brands",
-        "Build recognizable creative assets and campaigns that explain the product and connect with relevant audiences."
+        "Show the product in use, explain personalisation options and publish the latest pickup time for gifts.",
+        "Can you personalise this gift before tomorrow evening?",
+        "Track custom orders confirmed and collected on time."
       ],
       [
         "Events and experiences",
-        "Publish clear event details and registration pages, then measure which promotions generate completed registrations."
+        "Publish the start time, venue pin, ticket inclusions and last entry time alongside the registration link.",
+        "Is there room for two at the pottery workshop?",
+        "Compare registrations with check-ins for each promotion."
       ]
     ]
   },
   "hsr-layout": {
     "title": "Digital Marketing Agency in HSR Layout, Bangalore",
-    "painHeading": "Build a clear foundation for startup growth.",
+    "painHeading": "Before you spend more,",
     "painPoints": [
-      [
-        "Unclear market positioning",
-        "Potential customers need to understand what your product does, who it helps and why it is relevant. Clear positioning supports the website and campaign message."
-      ],
-      [
-        "Advertising before the offer is ready",
-        "Test audience messaging and the landing page before increasing campaign budgets. Confirm that a useful conversion event is recorded."
-      ],
-      [
-        "Growth systems that are not ready",
-        "Make enquiry ownership, website actions and performance tracking clear before scaling marketing activity."
-      ]
+      ["Choose one audience", "An HSR coworking space selling day passes and private offices serves two different buyers. Start with one offer and one page for each."],
+      ["Change one thing", "Try two headlines with the same audience, budget and booking page. If one brings more tours, you have a useful clue about what buyers value."],
+      ["Follow the first sale", "Ask which tours led to a signed membership. A campaign that fills the calendar may still cost more per new customer."]
     ],
     "industries": [
-      [
-        "Startups",
-        "Clarify your value proposition and create a practical brand and launch plan around a defined audience."
-      ],
-      [
-        "SaaS",
-        "Explain product use cases on clear solution pages with relevant demo or trial options."
-      ],
-      [
-        "D2C brands",
-        "Test creative messages and paid campaigns around product discovery and meaningful conversion events."
-      ],
-      [
-        "EdTech",
-        "Present programme benefits and entry requirements clearly, with suitable registration or enquiry paths."
-      ],
-      [
-        "Fitness and wellness",
-        "Promote trial sessions and membership options with clear landing pages and local visibility."
-      ],
-      [
-        "Professional services",
-        "Build a credible website and targeted search campaigns around the problems your business solves."
-      ]
+      ["Early-stage startups", "Would someone pay for the pilot? Invite a small group to try one paid use case. Record what early customers buy and why others decline."],
+      ["SaaS", "Do trial users get to a useful first result? Show one workflow in a short demo. Track how many new accounts complete it and return the following week."],
+      ["Direct-to-consumer brands", "Do shoppers come back for a second order? Compare repeat purchases from a starter pack with those from a first-order discount."],
+      ["Education and training", "Which preview classes lead to enrolment? Publish the syllabus, fees and next batch date alongside the class invitation. Track attendance and paid registrations."],
+      ["Fitness and wellness", "Which class times suit people nearby? Offer separate morning and evening trials at your HSR studio. Compare attendance and new memberships by slot."],
+      ["Professional services", "Are the right clients booking calls? Show a sample project and starting scope. Ask what the buyer needs and when, then count calls that progress to proposals."]
     ]
   },
   "electronic-city": {
     "title": "Digital Marketing Agency in Electronic City, Bangalore",
-    "painHeading": "Make specialized products and services easier to discover.",
+    "painHeading": "Before procurement calls,",
     "painPoints": [
-      [
-        "Technical products are difficult to discover",
-        "Explain capabilities, applications and confirmed specifications clearly so customers searching for specialized products can find useful information."
-      ],
-      [
-        "Low-relevance enquiries",
-        "Use relevant search terms and clear product or service scope to reduce requests that do not match what your business can deliver."
-      ],
-      [
-        "Weak technical credibility online",
-        "Help potential buyers assess your actual expertise with accurate content, appropriate product information and a straightforward quotation process."
-      ]
+      ["Can you make it?", "An engineer comparing suppliers needs to see materials, processes and limits. List the ranges your team can confirm alongside a relevant example."],
+      ["Can you deliver it?", "Show whether you handle prototypes, production runs or both. Explain how quantity and delivery to Electronic City Phase 1 or Phase 2 affect a quote."],
+      ["Who can confirm the details?", "Give buyers a way to ask a technical question before requesting a formal quote. Route it to someone who can check the requirement."]
     ],
     "industries": [
-      [
-        "Manufacturing",
-        "Develop capability pages and product-focused search content that explain genuine manufacturing services and applications."
-      ],
-      [
-        "Electronics suppliers",
-        "Use relevant product pages and search campaigns that link to accurate specifications and quote requests."
-      ],
-      [
-        "Engineering firms",
-        "Present engineering capabilities, industries served and proposal requirements in a clear professional website."
-      ],
-      [
-        "IT services",
-        "Create solution pages and relevant search campaigns for the problems your services address."
-      ],
-      [
-        "Logistics companies",
-        "Explain confirmed routes, service types and quotation requirements through clear pages and targeted ads."
-      ],
-      [
-        "Corporate training",
-        "Publish programme details and give employers a practical way to request an outline or proposal."
-      ]
+      ["Manufacturing", "List the materials and processes you support, then ask for the batch size and target date.", "Can you supply a prototype before we order 500 units?", "Separate prototype requests from production orders and record which trials lead to repeat work."],
+      ["Electronics suppliers", "Show the exact manufacturer part number, the current datasheet and how to check stock. Ask whether alternatives are acceptable.", "Can you quote this part number for delivery to Phase 2?", "Count requests with a confirmed part number and quantity, then follow each quote to an order."],
+      ["Engineering firms", "Explain the scope of a design review and what the client receives. Offer a call to agree how to share confidential files.", "Can your team review our drawings before production?", "Track technical calls that progress to a paid review or a project proposal."],
+      ["IT services", "Publish the systems you support, hours of coverage and escalation options. Ask about the number of users and sites.", "Can you support two offices across Electronic City?", "Compare discovery calls with service proposals and contracts signed."],
+      ["Logistics", "List the routes and collection windows you can confirm. Collect package dimensions, volume and delivery frequency.", "Can you collect from Phase 1 every weekday?", "Compare route enquiries with trial shipments and recurring pickups."],
+      ["Corporate training", "Show a sample agenda, required experience and delivery options. Ask for the group size and preferred shift timings.", "Can you train two shifts at our facility?", "Track course proposals that turn into scheduled and completed sessions."]
     ]
   },
   "koramangala": {
     "title": "Digital Marketing Agency in Koramangala, Bangalore",
-    "painHeading": "Acquire the right customers and strengthen repeat business.",
+    "painHeading": "The first sale is in.",
     "painPoints": [
-      [
-        "Competition for customer attention",
-        "Show what sets the product or experience apart through relevant messages and distinctive creative assets."
-      ],
-      [
-        "Increasing acquisition costs",
-        "Evaluate campaign performance against useful customer actions. Test creative and landing page improvements before increasing budgets."
-      ],
-      [
-        "Limited customer retention",
-        "Plan appropriate, consent-based communications and follow-ups so customers receive relevant updates after their first interaction."
-      ]
+      ["Remember the first offer", "A café in Koramangala 5th Block could compare a breakfast combo with a coffee discount. Record which offer brought each new guest in."],
+      ["Make returning easy", "Put a direct link to the same outlet’s current menu on the receipt. Let customers choose whether they want updates."],
+      ["Count returning guests", "Give both groups the same time to return. Compare second visits and what guests spent before choosing the next promotion."]
     ],
     "industries": [
-      [
-        "D2C brands",
-        "Test acquisition campaigns around clear product benefits and meaningful conversion events."
-      ],
-      [
-        "E-commerce",
-        "Connect product ads to accurate product pages and review steps that influence completed purchases."
-      ],
-      [
-        "Food and beverage",
-        "Build engaging social content and local offers that lead to a relevant menu, reservation or ordering option."
-      ],
-      [
-        "Consumer startups",
-        "Refine brand messaging and performance campaigns around customer acquisition priorities."
-      ],
-      [
-        "Lifestyle businesses",
-        "Use creative content and appropriate consent-based communications for customer engagement."
-      ],
-      [
-        "Multi-location businesses",
-        "Link campaigns to the relevant outlet where offers or availability genuinely vary by branch."
-      ]
+      ["Direct-to-consumer brands", "Use a trial pack insert to explain how to choose a full-size product. Give opted-in buyers a direct link to their preferred variant.", "Do samples lead to full-size orders?", "Count first-time sample buyers who order a full-size product within 30 days."],
+      ["Online stores", "Let shoppers request a restock notice for the exact size and colour they want. Link back to that variant when it returns.", "Which shoppers come back when stock returns?", "Compare restock requests with completed orders for the same variant."],
+      ["Food and beverage", "Show the weekday menu, pickup hours and directions to the correct Koramangala outlet. Use a separate booking link for the lunch offer.", "Do weekend brunch guests return for lunch?", "Count returning brunch guests who redeem the weekday offer."],
+      ["Consumer startups", "After the first booking, offer a shortcut to repeat it. Test whether customers use it before adding a discount.", "Will someone use our service a second time?", "Compare second bookings within the same time window for each campaign."],
+      ["Lifestyle businesses", "Let attendees reserve a place in the next workshop before they leave. Share the dates and materials list with people who request updates.", "Can one workshop fill the next one?", "Track previous attendees who register and attend again."],
+      ["Multi-location businesses", "Show each outlet’s stock, hours and pickup instructions. Give customers a choice of branch when they reorder.", "Do customers return to a different branch?", "Compare repeat orders across all outlets with repeat orders at the original branch."]
     ]
   },
   "manyata-tech-park": {
-    "title": "Digital Marketing Agency near Manyata Tech Park, Bangalore",
-    "painHeading": "Build a clear path from business discovery to a qualified proposal.",
+    "title": "Digital Marketing Agency near Manyata Tech Park",
+    "painHeading": "One proposal.",
     "painPoints": [
-      [
-        "Difficulty reaching business buyers",
-        "Communicate the services you deliver to corporate customers and use relevant campaign targeting to reach appropriate search intent."
-      ],
-      [
-        "Incomplete business enquiries",
-        "Provide a straightforward form with the company, contact and required service details that your team needs to assess a proposal."
-      ],
-      [
-        "Poor follow-up coordination",
-        "Track quotation stages and next actions so business enquiries are not lost across multiple decision-makers or longer purchasing cycles."
-      ]
+      ["Operations checks the fit", "Show the locations, shifts and team sizes you can support. A facilities manager should be able to tell whether you can cover a second shift near Manyata."],
+      ["Procurement compares scope", "List what the quote includes, which items cost extra and what you need to estimate a start date. Make the scope easy to share."],
+      ["Finance checks the cost", "Separate setup fees, monthly charges and usage costs. Explain how a change in headcount would affect the total."]
     ],
     "industries": [
-      [
-        "Corporate IT providers",
-        "Create solution-focused pages and suitable search advertising for support services and business technology needs."
-      ],
-      [
-        "Facility management",
-        "Explain the scope of confirmed services and collect appropriate details for initial proposals or site assessments."
-      ],
-      [
-        "Recruitment and staffing",
-        "Present staffing capabilities and use relevant business-focused enquiries to connect with employers."
-      ],
-      [
-        "Corporate gifting",
-        "Develop product catalogue and quote-request pages that help organizers share quantities and branding requirements."
-      ],
-      [
-        "Corporate training",
-        "Explain programmes and delivery options and provide a practical proposal form for organizational needs."
-      ],
-      [
-        "Business consulting",
-        "Build credibility with clearly described services, relevant search content and a professional consultation path."
-      ]
+      ["Corporate IT", "Publish support hours and escalation options. Ask for the number of users and sites before arranging a technical call.", "Can you cover our evening support shift?", "Count calls that progress to a support proposal and signed agreement."],
+      ["Facility management", "Describe each service separately and offer a walkthrough. Ask about floor area, operating hours and the proposed start date.", "Can you take over housekeeping at our office near Manyata?", "Compare site assessments with quotations and contracts awarded."],
+      ["Recruitment and staffing", "Give employers a separate hiring form from the job application page. Ask for role, headcount and joining window.", "Can you staff a new customer support team?", "Track employer briefs that become interviews and placements."],
+      ["Corporate gifting", "Show order sizes, customisation options and sample timelines. Collect quantities and delivery dates before quoting.", "Can we get a branded sample before ordering 250 welcome kits?", "Follow sample requests through approval and purchase order."],
+      ["Corporate training", "Give HR a sample agenda with batch sizes and delivery formats. Ask which skills the team should use after the session.", "Can you run the same workshop for two shifts?", "Compare training briefs with proposals accepted and sessions delivered."],
+      ["Business consulting", "Share a sample scope with confidential details removed. Explain who joins the first meeting and what the client receives.", "What will our team have at the end of the assessment?", "Track discovery calls that lead to a paid assessment or engagement."]
     ]
   }
 } as const satisfies Record<string, {
   title: string;
   painHeading: string;
   painPoints: readonly AreaChecklist[];
-  industries: readonly AreaChecklist[];
+  industries: readonly (readonly [...AreaChecklist, question?: string, metric?: string])[];
 }>;

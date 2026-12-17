@@ -19,9 +19,16 @@ const pageLastModified: Readonly<Partial<Record<string, string>>> = {
   "/contact/": "2026-12-14",
   "/privacy-policy/": "2026-12-04",
   "/terms-and-conditions/": "2026-12-04",
-  [locationsPath]: "2026-12-16",
+  [locationsPath]: "2026-12-17",
   ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-15"])),
   ...Object.fromEntries(locations.map(({ slug }) => [locationPath(slug), "2026-12-16"])),
+  [locationPath("hebbal")]: "2026-12-17",
+  [locationPath("whitefield")]: "2026-12-17",
+  [locationPath("indiranagar")]: "2026-12-17",
+  [locationPath("hsr-layout")]: "2026-12-17",
+  [locationPath("electronic-city")]: "2026-12-17",
+  [locationPath("koramangala")]: "2026-12-17",
+  [locationPath("manyata-tech-park")]: "2026-12-17",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

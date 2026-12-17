@@ -1,36 +1,57 @@
-import { MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";
 import { InnerHero } from "@/components/layout/inner-page";
-import { locationPath, locations, locationsPath } from "@/data/locations";
+import { hebbalContent, locationPath, locations, locationsPath, yelahanka } from "@/data/locations";
+import { locationContent } from "@/data/location-content";
+import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
+import { AreaDirectory } from "./area-directory";
 
-const description = "Explore ORTIX DIGITAL's digital marketing service areas across Bangalore, from local SEO and advertising to websites, social media and branding.";
+const description = "Explore Ortix Digital’s marketing services across eight Bangalore areas. Find local SEO, advertising and website support or visit our Yelahanka New Town office.";
 export const metadata = pageMetadata("Bangalore Digital Marketing Service Areas | ORTIX DIGITAL", description, locationsPath);
 
-const areaSummaries: Record<string, string> = {
-  "yelahanka": "Local SEO, digital advertising and websites for businesses near our Yelahanka New Town office.",
-  "hebbal": "Lead generation, local SEO and appointment-focused campaigns for Hebbal businesses.",
-  "whitefield": "B2B visibility, professional websites and sales-oriented lead tracking in Whitefield.",
-  "indiranagar": "Creative branding, social media and campaigns for Indiranagar lifestyle businesses.",
-  "hsr-layout": "Startup launch strategy, creative testing and growth-ready websites in HSR Layout.",
-  "electronic-city": "Technical SEO, industrial lead generation and professional websites for Electronic City.",
-  "koramangala": "Customer acquisition, creative marketing and retention for Koramangala brands.",
-  "manyata-tech-park": "Corporate lead generation, professional websites and CRM workflows near Manyata Tech Park."
-};
+const summaries = {
+  "electronic-city": "Help industrial buyers find technical specifications and request a quote from your manufacturing or engineering team.",
+  hebbal: "Turn calls and ad clicks into clinic appointments, consultations and property site visits.",
+  "hsr-layout": "Test a startup launch, compare campaign offers and see which free trials become paid accounts.",
+  indiranagar: "Connect social campaigns to restaurant reservations, salon appointments and boutique visits.",
+  koramangala: "Bring first-time buyers back to your café or online store with timely follow-ups and repeat orders.",
+  "manyata-tech-park": "Reach corporate teams near the park and follow B2B enquiries from the first brief to a proposal.",
+  whitefield: "Show software and IT buyers how your solution works, then track demo requests and sales conversations.",
+  yelahanka: "Help nearby customers find your business on Google Maps, check your hours and get in touch.",
+} satisfies Record<typeof locations[number]["slug"], string>;
+
+const areas = locations.map(({ slug, name }) => {
+  const content = slug === "hebbal" ? hebbalContent : locationContent[slug];
+  return {
+    name, href: locationPath(slug), summary: summaries[slug], office: slug === yelahanka.slug,
+    industries: content.industries.map(([industry]) => industry),
+  };
+}).sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export default function LocationsPage() {
-  return <>
-    <InnerHero title="Digital Marketing Across Bangalore" description="Choose an area to explore digital marketing solutions tailored to the needs of businesses across Bengaluru." current={{ label: "Locations", href: locationsPath }} />
-    <section className="section location-directory"><div className="shell">
-      <p className="kicker">Bengaluru service areas</p>
-      <h2 className="section-title">Local expertise, digital growth.</h2>
-      <p className="copy mb-6">Discover relevant marketing strategies, recommended services and business opportunities across the areas we serve.</p>
-      <div className="cards">{locations.map(({ slug, name }) => <article className="service-card location-card" key={slug}>
-        <span className="location-card-pin"><MapPin size={22} aria-hidden="true" /></span>
-        <h3>{name}</h3>
-        <p className="copy">{areaSummaries[slug] ?? `Explore digital marketing for businesses in ${name}.`}</p>
-        <Link className="text-link" href={locationPath(slug)}>Digital marketing {slug === "manyata-tech-park" ? "near" : "in"} {name}</Link>
-      </article>)}</div>
-    </div></section>
-  </>;
+  return <div className="location-directory">
+    <InnerHero
+      title={<>Digital marketing <em>across Bangalore</em></>}
+      description="Explore how businesses across Bengaluru attract customers, from a café’s first reservation to a software company’s next demo."
+      current={{ label: "Locations", href: locationsPath }}
+      visual={<aside className="directory-office" aria-label="Office information">
+        <p><MapPin size={18} aria-hidden="true" /> Our office</p>
+        <strong>Yelahanka New Town</strong>
+        {officeAddress && <address>{officeAddress}</address>}
+        {businessOpeningHours && <span>{businessOpeningHours.label}</span>}
+        {officeDirectionsUrl && <a href={officeDirectionsUrl}>Open in Google Maps <ArrowUpRight size={17} aria-hidden="true" /></a>}
+      </aside>}
+    />
+    <section className="shell directory-list" aria-labelledby="area-title">
+      <AreaDirectory areas={areas} />
+      <div className="directory-contact">
+        <div>
+          <h2>Outside these areas?</h2>
+          <p>Tell us where you work and which customers you want to reach.</p>
+        </div>
+        <Link href="/contact/#enquiry-title" className="button">Discuss your business <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </div>
+    </section>
+  </div>;
 }

@@ -1,0 +1,121 @@
+.location-detail-page .location-audit-panel {
+  display: grid;
+  gap: 26px;
+  align-items: start;
+  padding: clamp(20px, 4vw, 64px);
+  background: #51051b;
+  color: var(--location-cream);
+  border-radius: 18px;
+}
+.location-detail-page .location-detail-section .location-audit-panel h2 {
+  color: inherit;
+  text-wrap: balance;
+}
+.location-audit-panel p {
+  margin-top: 16px;
+  color: #f7e9d5;
+  line-height: 1.6;
+}
+.location-audit-panel li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+}
+.location-audit-panel li + li {
+  margin-top: 18px;
+  border-top: 1px solid #fff5e740;
+  padding-top: 18px;
+}
+.location-audit-panel li h3 { color: inherit; font-size: 1.15rem; }
+.location-audit-panel li p { margin-top: 5px; font-size: .97rem; }
+.location-audit-panel .button {
+  justify-self: start;
+  background: var(--location-cream);
+  color: #51051b;
+  border: none;
+  gap: 10px;
+}
+.location-audit-panel .button:hover { background: #f5dfc5; }
+.location-audit-panel .button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+@media (min-width: 900px) {
+  .location-detail-page .location-audit-panel {
+    grid-template-columns: 1fr 1.12fr;
+    grid-template-rows: auto auto;
+    column-gap: 6vw;
+    align-content: center;
+  }
+  .location-audit-panel ul { grid-area: 1 / 2 / 3 / 3; }
+  .location-audit-panel > div { align-self: end; }
+}
+
+.location-detail-services .service-goal {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .95rem;
+  color: var(--burgundy);
+  font-weight: 550;
+}
+.location-detail-services .campaign-related-service-row h3 {
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  line-height: 1.18;
+}
+.location-detail-services .campaign-related-service-row p { line-height: 1.6; }
+.location-detail-page[data-grouped-services] #location-more-services {
+  margin-block: clamp(36px, 5vw, 64px) 12px;
+  color: var(--location-text);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: left;
+  text-wrap: balance;
+  scroll-margin-top: 110px;
+}
+.location-detail-page[data-grouped-services] #location-more-services em {
+  font: italic 500 1em/1.15 Georgia, serif;
+  color: var(--burgundy);
+}
+.location-detail-page .location-detail-services .location-services-intro {
+  max-width: 64ch;
+  margin: 0 0 clamp(28px, 3vw, 44px);
+  text-align: left;
+}
+.location-service-groups {
+  display: grid;
+  gap: 24px 4vw;
+}
+.location-service-groups h4 {
+  color: var(--burgundy);
+  font: italic clamp(1.35rem, 2vw, 1.75rem)/1.25 Georgia, serif;
+  margin-bottom: 12px;
+}
+.location-service-groups li {
+  border-top: 1px solid var(--location-border);
+}
+@media (min-width: 960px) {
+  .location-service-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.location-service-groups a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-block: 8px;
+  color: var(--location-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.location-service-groups svg { flex: none; color: var(--burgundy); }
+.location-service-groups a:is(:hover, :focus-visible) {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 540px) {
+  .location-detail-services .campaign-related-service-row {
+    padding: 20px 0;
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .location-detail-services .campaign-related-service-row p { grid-column: 1 / -1; }
+  .location-detail-services .campaign-related-service-arrow { grid-row: 1; }
+}

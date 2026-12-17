@@ -35,184 +35,76 @@ export const locationFaqs: Record<string, readonly FAQ[]> = {
   ],
   "hebbal": [
     [
-      "Can local SEO improve my clinic or service business visibility in Hebbal?",
-      "Accurate business listings, relevant service pages and local SEO can support local discovery. Results depend on competition, relevance and proximity."
+      "How much does digital marketing cost in Hebbal?",
+      `Our ${growthPackages[0].name} plan covers basic SEO or social media management for ${growthPackages[0].monthlyPrice} per month. For SEO and one paid advertising platform, our ${growthPackages[1].name} plan ranges from ${growthPackages[1].monthlyPrice} per month. Ad spend and applicable GST are separate.`
+    ],
+    [
+      "How can patients find my Hebbal clinic on Google Maps?",
+      "We check that your Google Business Profile shows the correct map pin, hours and services. We also make sure the appointment link takes patients to the right clinic if you have several branches."
     ],
     [
       "Can I target customers around Hebbal and Kempapura?",
-      "Yes. We can tailor campaign locations to your confirmed coverage and assess enquiries against the areas your team serves."
+      "Yes. We set location targeting around the areas you serve, then compare the neighbourhoods people mention in enquiries with your delivery or service area. This helps us spot where to adjust your ads."
     ],
     [
-      "Can Google Ads generate appointment enquiries?",
-      "Search campaigns can reach people looking for relevant services. Clear landing pages and appointment options help turn that interest into useful enquiries."
+      "Should I use Google Ads or Meta Ads for bookings?",
+      "Google Ads can reach people already looking for a service, such as a car repair in Hebbal. Meta Ads can introduce an offer visually, such as a fitness trial. Compare the cost per confirmed booking when deciding where to invest."
     ],
     [
-      "How much does digital marketing cost in Hebbal?",
-      "Cost depends on the required channels, campaign scope and website improvements. The audit helps identify a suitable starting point."
+      "How do I know which property ads lead to site visits?",
+      "Record the campaign source when a buyer enquires, then mark each visit as requested, confirmed or completed. Divide each campaign’s spend by its completed visits to compare the cost per visit."
     ],
     [
-      "How should I measure marketing for a property site visit?",
-      "Track eligible enquiries, confirmed visit requests and completed visits separately, where your team can record them."
-    ],
-    [
-      "Can I meet ORTIX DIGITAL to discuss marketing in Hebbal?",
-      "We serve Hebbal from our Yelahanka New Town office. Contact us to arrange a consultation or discuss your requirements remotely."
+      "Does Ortix Digital have an office in Hebbal?",
+      "We serve Hebbal from our office in Yelahanka New Town. You can arrange a visit in advance or discuss your campaign with us remotely."
     ]
   ],
   "whitefield": [
-    [
-      "Do you provide B2B marketing in Whitefield?",
-      "Yes. We can combine SEO, search advertising, professional websites and lead tracking around agreed business-to-business marketing objectives."
-    ],
-    [
-      "Should corporate and residential customers use separate landing pages?",
-      "Separate pages are useful when the services, purchasing process or information needed to request a quote differs."
-    ],
-    [
-      "Can you integrate lead tracking with a CRM?",
-      "Custom CRM solutions help capture enquiries, assign owners and manage follow-up stages according to the agreed workflow."
-    ],
-    [
-      "How do I measure success for a B2B campaign?",
-      "Track relevant enquiries, qualified opportunities and proposals where possible, rather than relying only on clicks."
-    ],
-    [
-      "Can SEO help a technology business explain its solutions?",
-      "Useful solution pages, relevant search content and sound technical SEO can help customers understand and discover what you offer."
-    ],
-    [
-      "How can I start a marketing project for my Whitefield business?",
-      "Share your website, target audience and priority services. We can arrange a consultation through our Yelahanka office or remotely."
-    ]
+    ["How much does digital marketing cost in Whitefield?", `Our ${growthPackages[0].name} plan costs ${growthPackages[0].monthlyPrice} per month for basic SEO or social media management. We quote website and CRM projects separately after reviewing the scope. Ad spend and applicable GST are separate.`],
+    ["Can a Whitefield software company reach buyers outside Bengaluru?", "Yes. We can organise campaigns by market and build pages around the industries, use cases and integrations your buyers search for."],
+    ["Should we have separate pages for corporate and individual customers?", "Use separate pages when buyers need different information. An office interiors quote may need floor area, seating capacity and a handover date. A homeowner may want a room-by-room estimate."],
+    ["Can we keep our existing CRM?", "We first check how your forms, sales stages and reporting work today. Integration depends on the tools and access available. We’ll outline any custom development before you commit."],
+    ["How do we know which campaigns lead to proposals?", "Record the campaign source with each enquiry and keep it attached to the deal. Compare the number and value of proposals by source, then check which ones become signed projects."],
+    ["Do you have a Whitefield office?", "Our office is in Yelahanka New Town. We work with Whitefield businesses remotely and can arrange an office visit in Yelahanka by appointment."]
   ],
   "indiranagar": [
-    [
-      "Can social media marketing help restaurants in Indiranagar?",
-      "Yes. Relevant content, current offers and direct reservation paths can help interested customers find the information needed to visit or book."
-    ],
-    [
-      "Can you help redesign my brand identity?",
-      "We offer branding and creative design for consistent visual communication across your agreed marketing materials."
-    ],
-    [
-      "How do I measure a local promotion?",
-      "Where measurable, review registrations, reservations, offer redemptions and purchases in addition to engagement."
-    ],
-    [
-      "Can Meta Ads promote a new collection or event?",
-      "Yes. Campaigns can introduce a clear offer to suitable audiences and direct them to its current information or registration page."
-    ],
-    [
-      "Do I still need local SEO if my brand uses Instagram?",
-      "Local SEO and accurate business information help customers who move from social discovery to searching for your address, hours or services."
-    ],
-    [
-      "What is the first step for a new Indiranagar campaign?",
-      "Share your brand, customer audience, current channels and the outcome you want. We can prioritize changes through an audit."
-    ]
+    ["What does social media marketing cost in Indiranagar?", `Our ${growthPackages[0].name} plan costs ${growthPackages[0].monthlyPrice} per month for social media management or basic SEO. We quote production outside the agreed scope, ad spend and applicable GST separately.`],
+    ["Should my café focus on Instagram or Google Maps?", "Use Instagram to show what’s on the menu and Maps to help people nearby check your hours, find the entrance and call. Keep the same reservation link on both profiles."],
+    ["Can you promote a new store opening on 100 Feet Road?", "Yes. Share the opening date, storefront photos and a map pin. We can plan a preview, launch ads and a follow-up for people who have opted in."],
+    ["How can we tell whether an ad brings people into our store?", "Use a campaign-specific booking link or a code staff can record at checkout. Track redemptions and completed visits separately from clicks for directions."],
+    ["Can we use our own product photos and videos?", "Yes. Share the material you have permission to use. We’ll review what fits the campaign and identify any missing shots before planning new production."],
+    ["Is your office in Indiranagar?", "Our office is in Yelahanka New Town. We work with Indiranagar businesses remotely and can arrange a meeting at our office by appointment."]
   ],
   "hsr-layout": [
-    [
-      "Do you work with early-stage startups in HSR Layout?",
-      "Our branding, website and marketing services support businesses establishing their initial digital presence and launch strategy."
-    ],
-    [
-      "Should a startup prioritize SEO or paid ads?",
-      "Paid campaigns can test a defined offer, while SEO supports longer-term visibility. The right mix depends on resources, audience and goals."
-    ],
-    [
-      "Can you build a website for a new product launch?",
-      "Yes. We provide website development and branding services tailored to the agreed product and launch requirements."
-    ],
-    [
-      "How should a startup measure early advertising?",
-      "Choose an outcome that matches your stage, such as relevant enquiries, registrations or completed purchases, and evaluate creative tests consistently."
-    ],
-    [
-      "Can you improve the landing page before launching Meta Ads?",
-      "Yes. We can review the message, design and enquiry path, then recommend website improvements within the agreed scope."
-    ],
-    [
-      "Do you have an office in HSR Layout?",
-      "ORTIX DIGITAL is based in Yelahanka New Town and serves HSR Layout. Contact us to arrange a suitable consultation."
-    ]
+    ["How much should an HSR Layout startup budget for marketing?", `Our ${growthPackages[0].name} plan ranges from ${growthPackages[0].monthlyPrice} per month for basic SEO or social media management. Launch creative, landing pages and paid campaigns depend on scope. Ad spend and applicable GST are separate.`],
+    ["Can we start before our product is live?", "Yes. A page describing the problem, a product preview and a waitlist can help you find people for interviews. Ask what they would use first before committing to a full launch."],
+    ["Should we run Google Ads or Meta Ads first?", "If buyers already search for your service, test Google Ads against those searches. If people need to see how a new product works, try a short demonstration on Instagram or Facebook."],
+    ["Can you reach customers outside HSR Layout?", "Yes. A local studio may focus on nearby neighbourhoods, while a software company can test different cities or markets. We choose locations based on where you can serve customers."],
+    ["How do we measure customer acquisition cost?", "Divide the sales and marketing costs for a period by the new paying customers acquired in that period. For longer sales cycles, also follow each group of leads until deals close."],
+    ["Can we meet in HSR Layout?", "We serve HSR Layout remotely from our Yelahanka New Town office. Contact us to schedule a call or arrange a visit to our office."]
   ],
   "electronic-city": [
-    [
-      "Can SEO help manufacturing companies in Electronic City?",
-      "Yes. Relevant product, capability and specification content can improve how buyers discover suitable offerings."
-    ],
-    [
-      "Can Google Ads reach industrial buyers?",
-      "Search campaigns can target relevant product and service searches, supported by accurate technical landing pages."
-    ],
-    [
-      "Do we need separate pages for Electronic City Phase 1 and Phase 2?",
-      "Only create separate pages if meaningful service, location or availability differences justify them."
-    ],
-    [
-      "Can you build a website for an engineering or electronics business?",
-      "Yes. We provide website development tailored to confirmed products, capabilities and enquiry requirements."
-    ],
-    [
-      "How should industrial leads be measured?",
-      "Assess enquiry relevance, suitability for a quote and subsequent proposal or order stages where your team can track them."
-    ],
-    [
-      "How do I request an audit for my Electronic City business?",
-      "Share your website, main capabilities, intended buyers and current marketing activities. We can identify suitable priorities."
-    ]
+    ["What does industrial marketing cost in Electronic City?", `Our ${growthPackages[0].name} plan ranges from ${growthPackages[0].monthlyPrice} per month for basic SEO or social media management. For a technical catalogue, we quote separately based on the product range and content required. Ad spend and applicable GST are separate.`],
+    ["Can you help us reach buyers outside Electronic City?", "Yes. We can organise campaigns around the regions you supply and the applications your buyers search for. Local installation work and nationwide product orders can have separate campaigns."],
+    ["Do our engineers need to write the website copy?", "We can work from approved catalogues, product sheets and conversations with your team. A technical reviewer on your side confirms specifications and performance claims before publication."],
+    ["What if our projects are confidential?", "We can describe approved capabilities without naming customers or publishing drawings. Use a general enquiry form for first contact and agree on a secure way to exchange files separately."],
+    ["Should we start with SEO or Google Ads?", "If your product pages lack specifications or a quote option, start there. Once buyers can assess your offer, Google Ads can test selected search terms while SEO improves how the catalogue is organised and found."],
+    ["Can we arrange a technical consultation?", "Yes. We serve Electronic City from Yelahanka New Town. Arrange a remote call with your sales and technical leads or schedule a visit to our office."]
   ],
   "koramangala": [
-    [
-      "Can you manage advertising for D2C brands?",
-      "We offer Google Ads and Meta Ads management with strategies aligned to the products, audiences and agreed conversion objectives."
-    ],
-    [
-      "How can email marketing support customer retention?",
-      "Relevant messages to people who have opted in can support product discovery, repeat engagement and follow-up."
-    ],
-    [
-      "Can businesses with several outlets run separate campaigns?",
-      "Yes, if offers, availability or services differ between genuine branches. Link each campaign to accurate branch information."
-    ],
-    [
-      "How can I reduce wasted advertising spend?",
-      "Review targeting, creative and landing page performance against meaningful outcomes before changing budgets."
-    ],
-    [
-      "Do you offer creative branding in Koramangala?",
-      "Yes. Our branding and design services support consistent visual communication across your agreed channels."
-    ],
-    [
-      "Can I arrange a marketing consultation for my Koramangala business?",
-      "Contact our Yelahanka New Town office to arrange a consultation or discuss your requirements remotely."
-    ]
+    ["What does digital marketing cost in Koramangala?", `Our ${growthPackages[0].name} plan ranges from ${growthPackages[0].monthlyPrice} per month for social media management or basic SEO. We quote paid campaigns, email programmes and additional production according to scope. Ad spend and applicable GST are separate.`],
+    ["Can you promote just one Koramangala outlet?", "Yes. We can use the outlet’s own offer, directions and booking link. We then compare bookings or redemptions at that branch with the campaign spend."],
+    ["Should we offer a discount to get repeat orders?", "Start with the reason customers might return. A refill reminder or early access to a new collection may be enough. Compare the margin from repeat orders before extending a discount."],
+    ["How do we measure repeat purchases?", "Group customers by the date of their first order. Count how many of those people bought again within a fixed period, then divide by the original group size. Count each returning person once."],
+    ["Can we use email and WhatsApp together?", "Yes. Use each channel only for customers who opted in to it. We can plan separate messages for each channel and avoid sending the same promotion twice."],
+    ["Where can we meet the Ortix team?", "We work with Koramangala businesses remotely from Yelahanka New Town. Contact us to arrange a call or an appointment at our office."]
   ],
   "manyata-tech-park": [
-    [
-      "Can digital marketing help reach businesses near Manyata Tech Park?",
-      "Relevant search campaigns and specialist service pages can help corporate buyers discover services that meet their needs."
-    ],
-    [
-      "What should a B2B enquiry form include?",
-      "Start with company details, contact information and the required service. Ask for additional requirements when needed for a proposal."
-    ],
-    [
-      "Can a CRM help manage corporate enquiries?",
-      "A custom CRM can organize opportunities, assign responsibilities and track follow-ups and quotation stages."
-    ],
-    [
-      "How do I measure a B2B campaign?",
-      "Review relevant enquiries, qualified opportunities and proposals where those outcomes can be measured, rather than clicks alone."
-    ],
-    [
-      "Does ORTIX DIGITAL have an office inside Manyata Tech Park?",
-      "No. Our office is in Yelahanka New Town, and we provide services to businesses near Manyata Tech Park. Contact us to arrange a consultation."
-    ],
-    [
-      "Can you help improve a corporate services website?",
-      "Yes. We provide website development and SEO services focused on communicating capabilities and making proposal enquiries clear."
-    ]
+    ["How much does B2B marketing near Manyata Tech Park cost?", `Our ${growthPackages[0].name} plan ranges from ${growthPackages[0].monthlyPrice} per month for basic SEO or social media management. We quote proposal pages and CRM development separately. Ad spend and applicable GST are separate.`],
+    ["Can you reach buyers who work outside the park?", "Yes. We can plan campaigns around the services a buyer needs and the areas your team covers. An office manager near Manyata and a procurement team in another city may research the same contract."],
+    ["How can we reduce job applications on our sales form?", "Give careers and supplier enquiries separate links. We can also review the search terms behind your ads and exclude recruitment queries when the campaign is for buyers."],
+    ["What should we ask for in a proposal request?", "Start with the company, contact details, service required and expected timing. Ask for a quantity or site count if it affects pricing. Arrange a separate discussion for confidential details."],
+    ["How do we measure campaigns when contracts take months to close?", "Keep the original campaign source with the company record. Review qualified requests, proposals sent and contracts won separately so recent leads have time to progress."],
+    ["Is Ortix Digital based inside Manyata Tech Park?", "No. We serve businesses near Manyata Tech Park from our Yelahanka New Town office. We can meet remotely or arrange an office visit in Yelahanka."]
   ]
 };

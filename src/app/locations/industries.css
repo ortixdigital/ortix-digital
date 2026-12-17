@@ -1,11 +1,11 @@
-.yelahanka-ideas {
+.industry-ideas {
   margin-top: clamp(24px, 4vw, 48px);
   border-bottom: 1px solid var(--location-border);
 }
-.yelahanka-ideas details {
+.industry-ideas details {
   border-top: 1px solid var(--location-border);
 }
-.yelahanka-ideas summary {
+.industry-ideas summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,12 +16,12 @@
   font-weight: 600;
   list-style: none;
 }
-.yelahanka-ideas summary::-webkit-details-marker { display: none; }
-.yelahanka-ideas summary svg { flex: none; color: var(--burgundy); }
-.yelahanka-ideas summary:hover,
-.yelahanka-ideas details[open] summary { color: var(--burgundy); }
-.yelahanka-ideas details[open] svg { transform: rotate(45deg); }
-.yelahanka-ideas details > div {
+.industry-ideas summary::-webkit-details-marker { display: none; }
+.industry-ideas summary svg { flex: none; color: var(--burgundy); }
+.industry-ideas summary:hover,
+.industry-ideas details[open] summary { color: var(--burgundy); }
+.industry-ideas details[open] svg { transform: rotate(45deg); }
+.industry-ideas details > div {
   display: grid;
   align-items: center;
   gap: clamp(14px, 3vw, 48px);
@@ -30,11 +30,11 @@
   background: var(--location-accent);
   border-left: 3px solid var(--burgundy);
 }
-.yelahanka-ideas h3 {
+.industry-ideas h3 {
   color: var(--burgundy);
   font: italic clamp(1.55rem, 2.6vw, 2.6rem)/1.15 Georgia, serif;
 }
-.yelahanka-ideas details .copy { margin: 0; }
+.industry-ideas details .copy { margin: 0; }
 @media (min-width: 800px) {
-  .yelahanka-ideas details > div { grid-template-columns: 2fr 3fr; }
+  .industry-ideas details > div { grid-template-columns: 2fr 3fr; }
 }

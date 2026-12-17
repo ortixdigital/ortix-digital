@@ -1,0 +1,41 @@
+.indiranagar-campaign {
+  padding: clamp(20px, 3vw, 40px);
+  color: var(--location-text);
+  background: #f8e3ce;
+  border-radius: 8px;
+  text-align: center;
+}
+.indiranagar-campaign > span {
+  font-size: .75rem;
+  letter-spacing: .1em;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+.indiranagar-campaign p {
+  margin-block: 20px 26px;
+  font-size: clamp(1.85rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  color: var(--burgundy);
+}
+.indiranagar-campaign em {
+  display: block;
+  font: italic 1em/1.15 Georgia, serif;
+}
+.indiranagar-campaign dl {
+  padding-top: 10px;
+  border-top: 1px dashed #a76d61;
+  font-size: .95rem;
+  text-align: left;
+}
+.indiranagar-campaign dl > div {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 8px;
+  padding-block: 7px;
+}
+.indiranagar-campaign dt { color: var(--burgundy); font-weight: 650; }
+.location-detail-page[data-area="indiranagar"] .area-example {
+  background: #f8e3ce;
+}
