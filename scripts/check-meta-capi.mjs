@@ -14,6 +14,7 @@ const directory = await mkdtemp(join(tmpdir(), "ortix-capi-"));
 const logPath = join(directory, "events.jsonl");
 const port = 34921;
 const origin = `http://127.0.0.1:${port}`;
+const testEventCode = process.env.ORTIX_TEST_META_CODE ?? "TEST12345";
 const mockSource = `
 import { appendFileSync } from "node:fs";
 const originalFetch = globalThis.fetch;
@@ -48,6 +49,7 @@ const server = spawn(process.execPath, [
     SITE_TRACKING_ENABLED: "true",
     META_PIXEL_ID: "1926140735024385",
     META_CAPI_ACCESS_TOKEN: "mock-token",
+    META_CAPI_TEST_EVENT_CODE: testEventCode,
     LEAD_EMAIL_PROVIDER_URL: "https://email.test.invalid/send",
     LEAD_EMAIL_PROVIDER_KEY: "mock-token",
     LEAD_EMAIL_FROM: "test@example.invalid",
@@ -141,6 +143,7 @@ try {
   const meta = logged.find(record => record.type === "meta");
   const event = meta.body.data[0];
   assert.equal(meta.url, "https://graph.facebook.com/v25.0/1926140735024385/events");
+  assert.equal(meta.body.test_event_code, testEventCode || undefined);
   assert.equal(event.event_name, "Lead");
   assert.equal(event.event_id, first.body.eventId);
   await verifyBrowser(event.event_id);

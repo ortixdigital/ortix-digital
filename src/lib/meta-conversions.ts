@@ -81,6 +81,7 @@ export function createMetaLead(request: NextRequest, eventId: string, lead: { em
 export async function sendMetaLead(event: LeadEvent) {
   const pixelId = process.env.META_PIXEL_ID?.trim();
   const token = process.env.META_CAPI_ACCESS_TOKEN?.trim();
+  const testEventCode = process.env.META_CAPI_TEST_EVENT_CODE?.trim();
   if (pixelId !== expectedPixelId || !token) {
     console.warn("[Meta CAPI] Missing or mismatched server configuration.");
     return;
@@ -89,7 +90,10 @@ export async function sendMetaLead(event: LeadEvent) {
     const response = await fetch(`https://graph.facebook.com/${graphVersion}/${pixelId}/events`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ data: [event] }),
+      body: JSON.stringify({
+        data: [event],
+        ...(testEventCode ? { test_event_code: testEventCode } : {}),
+      }),
       cache: "no-store",
       redirect: "error",
       signal: AbortSignal.timeout(4000),
@@ -101,6 +105,7 @@ export async function sendMetaLead(event: LeadEvent) {
     }
     const result: { events_received?: number } = await response.json();
     if (result.events_received !== 1) console.warn("[Meta CAPI] Event receipt could not be confirmed.");
+    else if (testEventCode) console.info("[Meta CAPI] Test Lead accepted.", event.event_id);
   } catch {
     console.warn("[Meta CAPI] Event request failed or timed out.");
   }
