@@ -1,8 +1,13 @@
+import { CrmStudy } from "../crm-study";
+import { VarnamStudy } from "../varnam-study";
+import { HavensStudy } from "../havens-study";
+import { AspinStudy } from "../aspin-study";
+import { RecruitmentStudy } from "../recruitment-study";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WorkVisual, workServiceName } from "@/components/home/client-work";
 import { InnerHero } from "@/components/layout/inner-page";
-import { clientWork, workPath } from "@/data/client-work";
+import { clientWork, featuredWork, workPath } from "@/data/client-work";
 import { servicePath } from "@/data/route-slugs";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,6 +26,15 @@ async function findWork(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const work = await findWork(params);
+  if (work.id === "hidden-havens") return pageMetadata(work.metaTitle, work.metaDescription, workPath(work.id), false, {
+    src: "/brand/portfolio/hidden-havens-desktop.webp", width: 1425, height: 850, alt: "Hidden Havens property services homepage",
+  });
+  if (work.id === "aspin-abacus") return pageMetadata(work.metaTitle, work.metaDescription, workPath(work.id), false, {
+    src: "/brand/portfolio/aspin-desktop.webp", width: 1425, height: 695, alt: "Aspin Abacus online classes homepage",
+  });
+  if (work.id === featuredWork.id) return pageMetadata(work.metaTitle, work.metaDescription, workPath(work.id), false, {
+    src: "/brand/portfolio/teammates-desktop.webp", width: 1425, height: 850, alt: "Teammates HR Solutions recruitment homepage",
+  });
   return pageMetadata(work.metaTitle, work.metaDescription, workPath(work.id), false, {
     src: `/brand/portfolio/${work.id}.webp`,
     width: 960,
@@ -32,6 +46,12 @@ export async function generateMetadata({ params }: Props) {
 export default async function CaseStudy({ params }: Props) {
   const work = await findWork(params);
 
+  if (work.id === "custom-crm") return <CrmStudy work={work} />;
+  if (work.id === "tata-varnam") return <VarnamStudy work={work} />;
+  if (work.id === "hidden-havens") return <HavensStudy work={work} />;
+  if (work.id === featuredWork.id) return <RecruitmentStudy />;
+  if (work.id === "aspin-abacus") return <AspinStudy work={work} />;
+
   return <>
     <InnerHero
       title={work.name}
@@ -42,7 +62,7 @@ export default async function CaseStudy({ params }: Props) {
       visual={<WorkVisual work={work} sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 48vw, 620px" />}
     >
       <div className="actions">
-        <Link className="button outline" href="#delivery">See What Ortix Delivered</Link>
+        <Link className="button outline" href="#delivery">See What Ortix Digital Delivered</Link>
         <Link className="button" href="/contact/">Discuss Your Project</Link>
       </div>
     </InnerHero>
@@ -53,7 +73,7 @@ export default async function CaseStudy({ params }: Props) {
             <li><a href="#overview">Overview</a></li>
             <li><a href="#focus">Project focus</a></li>
             <li><a href="#approach">Our approach</a></li>
-            <li><a href="#delivery">What Ortix delivered</a></li>
+            <li><a href="#delivery">What Ortix Digital delivered</a></li>
           </ul>
         </nav>
         <div className="prose-site copy">
@@ -64,7 +84,7 @@ export default async function CaseStudy({ params }: Props) {
           <p>{work.focus}</p>
           <h2 id="approach">Our Approach</h2>
           <p>{work.approach}</p>
-          <h2 id="delivery">What Ortix Delivered</h2>
+          <h2 id="delivery">What Ortix Digital Delivered</h2>
           <dl className="case-study-deliverables">
             {work.scope.map(({ service, description }) => <div key={service}>
               <dt>{service === "paid-ads" ? workServiceName(service) : <Link className="underline" href={servicePath(service)}>{workServiceName(service)}</Link>}</dt>

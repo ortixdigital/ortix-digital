@@ -7,7 +7,7 @@ export const locationsPath = "/locations/";
 export const yelahanka = {
   "slug": "yelahanka",
   "name": "Yelahanka",
-  "description": "ORTIX DIGITAL is a digital marketing agency based in Yelahanka New Town, Bengaluru. We help businesses strengthen their online presence through SEO, Google Ads, Meta Ads, social media marketing, website development and strategic branding."
+  "description": "Ortix Digital is a digital marketing agency based in Yelahanka New Town, Bengaluru. We help businesses strengthen their online presence through SEO, Google Ads, Meta Ads, social media marketing, website development and strategic branding."
 } as const;
 
 export const hebbalContent = {

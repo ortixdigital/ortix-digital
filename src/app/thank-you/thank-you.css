@@ -1,0 +1,40 @@
+.thanks-page {
+  background: radial-gradient(ellipse at 50% 12%, #fffefa, #faf0e1);
+  padding-top: 12px;
+}
+.thanks-page .breadcrumb { margin-bottom: 0; color: #655153; font-size: .85rem; }
+.thanks {
+  color: #291b20;
+  padding: clamp(26px, 3vw, 46px) 0 clamp(28px, 4vw, 58px);
+  text-align: center;
+}
+.thanks svg[stroke] { color: inherit; }
+.thanks-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  color: white;
+  background: var(--burgundy);
+  box-shadow: 0 0 0 9px #7400200d, 0 0 0 18px #74002006;
+}
+.thanks h1 { font-size: clamp(3rem, 7vw, 6rem); line-height: 1; letter-spacing: -.055em; margin: 32px 0 18px; }
+.thanks em { font-family: Georgia, serif; font-weight: 400; color: var(--burgundy); }
+.thanks-status { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 650; letter-spacing: -.025em; }
+.thanks-copy, .thanks-note { margin: 12px auto 0; max-width: 54ch; color: #5d4b49; line-height: 1.65; text-wrap: balance; }
+.thanks-copy { font-size: clamp(1rem, 1.3vw, 1.125rem); }
+.thanks .button { margin-top: 24px; border-radius: 12px; gap: 10px; }
+.thanks-note { font-size: .875rem; }
+.thanks nav {
+  margin: 30px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid #decebf;
+  max-width: 510px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: clamp(18px, 4vw, 64px);
+}
+.thanks nav a { display: flex; align-items: center; gap: 6px; min-height: 46px; font-weight: 600; color: var(--burgundy); }
+.thanks nav a:hover { text-decoration: underline; text-underline-offset: 4px; }

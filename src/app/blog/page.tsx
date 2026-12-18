@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import "./blog-index.css";
 
 const description = "Find practical guides on auditing your SEO, budgeting for Google Ads, choosing Meta lead forms, planning social content and briefing a new website.";
-export const metadata = pageMetadata("Bangalore Digital Marketing Blog & Guides | ORTIX DIGITAL", description, "/blog/");
+export const metadata = pageMetadata("Bangalore Digital Marketing Blog & Guides | Ortix Digital", description, "/blog/");
 
 export default function BlogPage() {
   return <div className="blog-index">

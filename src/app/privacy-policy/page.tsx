@@ -5,7 +5,7 @@ import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 
 const description = "Read how Ortix Digital handles information you submit through enquiry forms and how your consent choices apply to website analytics and the Meta Pixel.";
-export const metadata = pageMetadata("Privacy Policy and Website Data Use | ORTIX DIGITAL", description, "/privacy-policy/");
+export const metadata = pageMetadata("Privacy Policy and Website Data Use | Ortix Digital", description, "/privacy-policy/");
 
 export default function PrivacyPage() {
   // TODO_REPLACE: legal review

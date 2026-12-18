@@ -19,7 +19,7 @@ const applicationSteps = [
   { title: "Share a sample if you have one", description: "A class project, freelance example, or personal project is fine. Include a link and briefly explain what you did." },
 ] as const;
 
-export const metadata = pageMetadata("Digital Marketing Careers in Bangalore | ORTIX DIGITAL", description, path, false, {
+export const metadata = pageMetadata("Digital Marketing Careers in Bangalore | Ortix Digital", description, path, false, {
   src: "/brand/careers-studio.webp",
   width: 1320,
   height: 880,
@@ -32,7 +32,7 @@ export default function CareersPage() {
       <div className="shell careers-hero-grid">
         <div className="careers-hero-copy">
           <Breadcrumbs current={{ label: "Careers", href: path }} />
-          <p className="kicker">Careers at Ortix Digital</p>
+          <p className="kicker brand-label">Careers at Ortix Digital</p>
           <h1 id="careers-title">Start your career with <em>Ortix Digital in Bangalore.</em></h1>
           <p className="copy">Explore entry-level openings in SEO, telecalling and graphic design. Choose a role to see how to apply and what you can share with your CV.</p>
           <a className="button" href="#current-openings">

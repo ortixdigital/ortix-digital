@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { AreaDirectory } from "./area-directory";
 
 const description = "Explore Ortix Digital’s marketing services across eight Bangalore areas. Find local SEO, advertising and website support or visit our Yelahanka New Town office.";
-export const metadata = pageMetadata("Bangalore Digital Marketing Service Areas | ORTIX DIGITAL", description, locationsPath);
+export const metadata = pageMetadata("Bangalore Digital Marketing Service Areas | Ortix Digital", description, locationsPath);
 
 const summaries = {
   "electronic-city": "Help industrial buyers find technical specifications and request a quote from your manufacturing or engineering team.",

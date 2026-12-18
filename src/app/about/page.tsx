@@ -10,7 +10,7 @@ import { WorkPrinciples } from "./work-principles";
 import "./about.css";
 
 const description = "Get to know Ortix Digital and how we plan SEO, paid ads, websites and automation around how your business attracts customers and handles enquiries.";
-export const metadata = pageMetadata("About ORTIX DIGITAL | Digital Marketing in Bangalore", description, "/about/", false, {
+export const metadata = pageMetadata("About Ortix Digital | Digital Marketing in Bangalore", description, "/about/", false, {
   src: "/brand/about-studio-mockup.webp",
   width: 1200,
   height: 900,
@@ -18,7 +18,7 @@ export const metadata = pageMetadata("About ORTIX DIGITAL | Digital Marketing in
 });
 
 const questions = [
-  ["Can we hire Ortix for just one service?", "Yes. You can discuss a focused project such as an SEO audit, a Google Ads campaign or a website update. We’ll explain if that work depends on another part of your marketing before you decide how to proceed."],
+  ["Can we hire Ortix Digital for just one service?", "Yes. You can discuss a focused project such as an SEO audit, a Google Ads campaign or a website update. We’ll explain if that work depends on another part of your marketing before you decide how to proceed."],
   ["What do you need from us before work begins?", "Tell us which services you want to promote, who you want to reach and what a useful enquiry looks like. Share your website, active channels and brand materials if you have them. We’ll confirm what access is needed once we agree on scope."],
   ["Can you work with our existing website or marketing team?", "Yes. We can review your current website or campaigns and coordinate with the people who manage them. We’ll agree who owns each change and who will approve it."],
   ["Who approves changes before they go live?", "We agree with you on who can approve the work and which changes need sign-off. That gives both teams a clear point of contact for reviewing copy, creative, website updates or campaign changes."],
@@ -63,7 +63,7 @@ export default function AboutPage() {
     </div></section>
     <section className="section about-faq-section" id="faq" aria-labelledby="about-faq-title"><div className="shell split">
       <div>
-        <p className="kicker">Working With Ortix</p>
+        <p className="kicker brand-label">Working With Ortix Digital</p>
         <h2 id="about-faq-title">Before we work together, <em>here’s what to expect.</em></h2>
       </div>
       <div className="faq-list about-faq">

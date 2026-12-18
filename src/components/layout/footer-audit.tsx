@@ -10,6 +10,7 @@ const routesWithConsultation = new Set(
 
 export function FooterAudit({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  if (pathname.replace(/\/$/, "") === "/thank-you") return null;
   if (routesWithConsultation.has(pathname.replace(/\/$/, ""))) return null;
 
   return <div className="shell footer-audit">{children}</div>;

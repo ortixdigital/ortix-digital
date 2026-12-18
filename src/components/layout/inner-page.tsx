@@ -15,7 +15,7 @@ export function InnerHero({ title, description, current, parents = [], visual, e
   return <section className="section inner-hero dark"><div className="shell">
     <Breadcrumbs current={current} parents={parents} />
     <div className={visual ? "inner-hero-split" : undefined}>
-      <div>{eyebrow && <p className="kicker">{eyebrow}</p>}<h1>{title}</h1><p className="copy">{description}</p>{children}</div>
+      <div>{eyebrow && <p className={eyebrow.includes("Ortix Digital") ? "kicker brand-label" : "kicker"}>{eyebrow}</p>}<h1>{title}</h1><p className="copy">{description}</p>{children}</div>
       {visual}
     </div>
   </div></section>;

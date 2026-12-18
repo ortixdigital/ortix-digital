@@ -38,7 +38,7 @@ const coreServices = [
 ] as const;
 
 export const siteConfig = {
-  siteName: "ORTIX DIGITAL",
+  siteName: "Ortix Digital",
   displayName: "Ortix Digital",
   url: "https://www.ortixdigital.com",
   logoPath: "/brand/ortix-digital-logo.png",

@@ -25,7 +25,7 @@ export const locationFaqs: Record<string, readonly FAQ[]> = {
       "You may see changes within a few months. We look at which searches bring people to your site and whether those visits lead to enquiries. Timing varies with competition and the work your site needs."
     ],
     [
-      "Can I visit the ORTIX DIGITAL office in Yelahanka?",
+      "Can I visit the Ortix Digital office in Yelahanka?",
       "Yes. Contact us before visiting our Yelahanka New Town office so we can agree on a time to discuss your business."
     ],
     [
@@ -97,7 +97,7 @@ export const locationFaqs: Record<string, readonly FAQ[]> = {
     ["Should we offer a discount to get repeat orders?", "Start with the reason customers might return. A refill reminder or early access to a new collection may be enough. Compare the margin from repeat orders before extending a discount."],
     ["How do we measure repeat purchases?", "Group customers by the date of their first order. Count how many of those people bought again within a fixed period, then divide by the original group size. Count each returning person once."],
     ["Can we use email and WhatsApp together?", "Yes. Use each channel only for customers who opted in to it. We can plan separate messages for each channel and avoid sending the same promotion twice."],
-    ["Where can we meet the Ortix team?", "We work with Koramangala businesses remotely from Yelahanka New Town. Contact us to arrange a call or an appointment at our office."]
+    ["Where can we meet the Ortix Digital team?", "We work with Koramangala businesses remotely from Yelahanka New Town. Contact us to arrange a call or an appointment at our office."]
   ],
   "manyata-tech-park": [
     ["How much does B2B marketing near Manyata Tech Park cost?", `Our ${growthPackages[0].name} plan ranges from ${growthPackages[0].monthlyPrice} per month for basic SEO or social media management. We quote proposal pages and CRM development separately. Ad spend and applicable GST are separate.`],

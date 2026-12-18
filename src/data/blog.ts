@@ -5,7 +5,6 @@ import { posts as metaAdsPosts } from "./posts/meta-ads";
 import { posts as socialMediaPosts } from "./posts/social-media";
 import { posts as websitePosts } from "./posts/website";
 import { posts as brandingPosts } from "./posts/branding";
-import { blogDrafts } from "./posts/drafts";
 import { localSearchPosts } from "./posts/local-search";
 import type { PostContent } from "./posts/types";
 import type { ServiceId } from "@/lib/siteConfig";
@@ -112,7 +111,6 @@ const existingGuides = (Object.keys(byService) as (keyof typeof byService)[]).fl
     authorId: blogAuthorId,
     ...articleDetails[post.slug],
     readingMinutes: 9,
-    draft: false as const,
     service,
     urlSlug: guideUrlSlugs[post.slug],
     path: `/blog/${guideUrlSlugs[post.slug]}/`,
@@ -128,7 +126,6 @@ const localSearchGuides = localSearchPosts.map(post => {
     authorId: blogAuthorId,
     lastUpdated: "2026-12-17",
     datePublished: "2026-12-15",
-    draft: false as const,
     service,
     readingMinutes: 4,
     urlSlug: post.slug,
@@ -140,11 +137,7 @@ const localSearchGuides = localSearchPosts.map(post => {
 
 export const guidePosts = [...localSearchGuides, ...existingGuides];
 export const blogPosts = [seoAuditPost, ...guidePosts];
-export const routedBlogPosts = [
-  ...guidePosts,
-  ...blogDrafts.map(post => ({ ...post, authorId: blogAuthorId, path: `/blog/${post.urlSlug}/` })),
-];
 
 export function getBlogPost(slug: string) {
-  return routedBlogPosts.find(post => post.urlSlug === slug);
+  return guidePosts.find(post => post.urlSlug === slug);
 }

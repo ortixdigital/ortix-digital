@@ -1,3 +1,4 @@
+import { EnquiryProvider } from "@/components/forms/enquiry-provider";
 import { localBusinessSchema, websiteSchema } from "@/lib/schema";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -11,6 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { indexingEnabled } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import "./globals.css";
+import "./brand-label.css";
 
 const trackingEnabled = process.env.SITE_TRACKING_ENABLED === undefined
   ? indexingEnabled
@@ -35,8 +37,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main-content">Skip to content</a>
         {trackingEnabled && <TrackingConsent />}
         <HolidayOffer />
-        <Header brand={<Brand />} />
-        <main id="main-content" tabIndex={-1}>{children}</main>
+        <EnquiryProvider>
+          <Header brand={<Brand />} />
+          <main id="main-content" tabIndex={-1}>{children}</main>
+        </EnquiryProvider>
         <Footer />
         <WhatsAppLink className="floating-whatsapp" floating />
         <JsonLd data={localBusinessSchema(logoAvailable)} />

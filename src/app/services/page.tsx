@@ -17,7 +17,7 @@ const categories = [
 ] as const;
 
 export const metadata = pageMetadata(
-  "Digital Marketing Services in Bangalore | ORTIX DIGITAL",
+  "Digital Marketing Services in Bangalore | Ortix Digital",
   description,
   servicesDirectoryPath,
 );

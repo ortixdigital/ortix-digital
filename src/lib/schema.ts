@@ -115,7 +115,7 @@ export function serviceSchema(path: string, name: string, description: string) {
   };
 }
 
-/* A served neighbourhood is a Place, not an additional ORTIX office. */
+/* A served neighbourhood is a Place, not an additional Ortix Digital office. */
 export function locationServiceSchema(path: string, locationName: string, description: string) {
   const preposition = locationName === "Manyata Tech Park" ? "near" : "in";
   return {

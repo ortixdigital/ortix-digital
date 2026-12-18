@@ -94,43 +94,43 @@ export function generateStaticParams() {
 
 const searchMetadata: Record<string, readonly [title: string, description: string]> = {
   "/services/seo-services-bangalore/": [
-    "SEO Services for Bangalore Businesses | ORTIX DIGITAL",
+    "SEO Services for Bangalore Businesses | Ortix Digital",
     "Explore SEO services in Bangalore covering technical audits, keyword mapping, on-page updates, local search and reporting. See what’s included in each plan.",
   ],
   "/services/google-ads-management-bangalore/": [
-    "Google Ads Management in Bangalore | ORTIX DIGITAL",
+    "Google Ads Management in Bangalore | Ortix Digital",
     "Plan and manage Google Ads campaigns in Bangalore. Use search terms, budgets, landing pages and conversion tracking to see which clicks become enquiries.",
   ],
   "/services/meta-ads-management-bangalore/": [
-    "Meta Ads Agency in Bangalore for Leads | ORTIX DIGITAL",
+    "Meta Ads Agency in Bangalore for Leads | Ortix Digital",
     "Run Facebook and Instagram ads with Ortix Digital in Bangalore. Compare creative, instant forms and landing pages, then use lead quality to guide campaigns.",
   ],
   "/services/social-media-marketing-bangalore/": [
-    "Social Media Marketing in Bangalore | ORTIX DIGITAL",
+    "Social Media Marketing in Bangalore | Ortix Digital",
     "Plan social media content for your Bangalore business. Build a publishing calendar, develop brand-aligned creative and track how audiences respond.",
   ],
   "/services/website-development-bangalore/": [
-    "Website Design & Development in Bangalore | ORTIX DIGITAL",
+    "Website Design & Development in Bangalore | Ortix Digital",
     "Explore responsive website design and development in Bangalore for service businesses and online stores. Compare website types, features and the build process.",
   ],
   "/services/branding-design-services-bangalore/": [
-    "Branding & Design Services in Bangalore | ORTIX DIGITAL",
+    "Branding & Design Services in Bangalore | Ortix Digital",
     "Create a consistent visual identity for your Bangalore business. Explore logo design, brand guidelines and creative assets for your website and campaigns.",
   ],
   "/services/email-marketing-bangalore/": [
-    "Email Marketing Services in Bangalore | ORTIX DIGITAL",
+    "Email Marketing Services in Bangalore | Ortix Digital",
     "Build email campaigns for opted-in contacts, from newsletters and welcome sequences to follow-ups. Explore campaign planning, segmentation and reporting.",
   ],
   "/services/whatsapp-marketing-bangalore/": [
-    "WhatsApp Marketing Services in Bangalore | ORTIX DIGITAL",
+    "WhatsApp Marketing Services in Bangalore | Ortix Digital",
     "Plan WhatsApp marketing in Bangalore for opted-in customers. Write offers and updates, schedule sends and track replies, redemptions and orders.",
   ],
   "/services/whatsapp-automation-bangalore/": [
-    "WhatsApp Business Automation in Bangalore | ORTIX DIGITAL",
+    "WhatsApp Business Automation in Bangalore | Ortix Digital",
     "Set up WhatsApp workflows that collect enquiry details, route conversations and hand requests to the right team. Explore automation for Bangalore businesses.",
   ],
   "/services/custom-crm-development-bangalore/": [
-    "Custom CRM Development in Bangalore | ORTIX DIGITAL",
+    "Custom CRM Development in Bangalore | Ortix Digital",
     "Build a CRM around how your team handles leads, follow-ups and sales. Define pipeline stages, assign enquiries and track the next action in one place.",
   ],
 };

@@ -37,7 +37,7 @@ const testimonials: readonly Testimonial[] = [
     name: "Ananya Rao",
     role: "Founder",
     service: "SEO",
-    quote: "Ortix explained what was keeping our service pages from showing up in search and gave us a clear order for fixing things. We knew what was changing and why.",
+    quote: "Ortix Digital explained what was keeping our service pages from showing up in search and gave us a clear order for fixing things. We knew what was changing and why.",
   },
   {
     id: "Google Ads",
@@ -45,7 +45,7 @@ const testimonials: readonly Testimonial[] = [
     name: "Rohan Mehta",
     role: "Managing Director",
     service: "Google Ads",
-    quote: "We wanted enquiries from people looking for our specific services. Ortix helped us refine the search terms and showed us which campaigns were bringing in relevant calls.",
+    quote: "We wanted enquiries from people looking for our specific services. Ortix Digital helped us refine the search terms and showed us which campaigns were bringing in relevant calls.",
   },
   {
     id: "Meta Ads",
@@ -53,7 +53,7 @@ const testimonials: readonly Testimonial[] = [
     name: "Priya Menon",
     role: "Marketing Manager",
     service: "Meta Ads",
-    quote: "Ortix helped us test different ways to present the same offer. Their reporting made it easy to see which ads were worth keeping and what we should try next.",
+    quote: "Ortix Digital helped us test different ways to present the same offer. Their reporting made it easy to see which ads were worth keeping and what we should try next.",
   },
   {
     id: "Social Media Marketing",
@@ -61,7 +61,7 @@ const testimonials: readonly Testimonial[] = [
     name: "Kavya Shetty",
     role: "Brand Manager",
     service: "Social Media Marketing",
-    quote: "We used to decide what to post at the last minute. Ortix gave us a content plan we could keep up with and helped us find a style that felt right for our business.",
+    quote: "We used to decide what to post at the last minute. Ortix Digital gave us a content plan we could keep up with and helped us find a style that felt right for our business.",
   },
   {
     id: "Website Development",
@@ -124,11 +124,11 @@ export default function Home() {
     <section className="section" id="about" aria-labelledby="home-about-title">
       <div className="shell home-about-card" id="why-ortix">
         <div className="home-about-copy">
-          <p className="kicker">About ORTIX DIGITAL</p>
+          <p className="kicker brand-label">About Ortix Digital</p>
           <h2 id="home-about-title">Find Out What’s Holding Back Your Enquiries</h2>
-          <p className="copy">ORTIX DIGITAL is a digital marketing company in Bangalore. We start by looking at how customers hear about you, what they see before they get in touch, and how your team follows up.</p>
+          <p className="copy">Ortix Digital is a digital marketing company in Bangalore. We start by looking at how customers hear about you, what they see before they get in touch, and how your team follows up.</p>
           <p className="copy">That helps us recommend where to start. It might mean improving a service page, refining an ad campaign or making it easier for your team to respond to new enquiries.</p>
-          <Link className="text-link" href="/about/">Learn About ORTIX DIGITAL</Link>
+          <Link className="text-link" href="/about/">Learn About Ortix Digital</Link>
         </div>
         <Image
           className="home-about-image"

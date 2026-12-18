@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/siteConfig";
 import "./contact.css";
 
 const description = "Request a free marketing consultation with Ortix Digital. Tell us about your SEO, advertising or website needs, and find our Bengaluru office details.";
-export const metadata = pageMetadata("Contact ORTIX DIGITAL | Free Marketing Consultation", description, "/contact/");
+export const metadata = pageMetadata("Contact Ortix Digital | Free Marketing Consultation", description, "/contact/");
 
 const officeMapUrl = new URL("https://maps.google.com/maps");
 officeMapUrl.search = new URLSearchParams({

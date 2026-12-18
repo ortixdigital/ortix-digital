@@ -15,7 +15,7 @@ const auditActions = {
   "custom-crm": "Assign each enquiry to a team member and track the next follow-up.",
   "whatsapp-automation": "Route WhatsApp enquiries to the right team when customers start a chat.",
 };
-const page = pageMetadata("SEO Audit Checklist for Bangalore Firms | ORTIX DIGITAL", description, path);
+const page = pageMetadata("SEO Audit Checklist for Bangalore Firms | Ortix Digital", description, path);
 const coverUrl = siteUrl(cover);
 export const metadata = {
   ...page,

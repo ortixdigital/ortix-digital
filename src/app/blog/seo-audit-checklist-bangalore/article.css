@@ -111,7 +111,6 @@
 }
 
 .blog-audit-criteria,
-.blog-draft-details,
 .blog-article-follow-up {
   margin-top: 18px;
   padding: 16px 18px;
@@ -119,12 +118,12 @@
   background: #f8edf0;
 }
 
-:is(.blog-audit-criteria, .blog-draft-details) dt {
+.blog-audit-criteria dt {
   color: var(--burgundy);
   font-weight: 750;
 }
 
-:is(.blog-audit-criteria, .blog-draft-details) dd + dt { margin-top: 10px; }
+.blog-audit-criteria dd + dt { margin-top: 10px; }
 .blog-article-follow-up ul { margin-top: 8px; }
 
 .blog-checklist-table {

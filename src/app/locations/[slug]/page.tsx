@@ -28,32 +28,32 @@ async function findArea(params: Props["params"]) {
 
 const searchMetadata: Record<string, readonly [title: string, description: string]> = {
   "hebbal": [
-    "Digital Marketing Agency in Hebbal | ORTIX DIGITAL",
-    "Grow your business in Hebbal with ORTIX DIGITAL's local SEO, Google Ads, Meta Ads and lead-generation strategies. Request a free marketing audit."
+    "Digital Marketing Agency in Hebbal | Ortix Digital",
+    "Grow your business in Hebbal with Ortix Digital's local SEO, Google Ads, Meta Ads and lead-generation strategies. Request a free marketing audit."
   ],
   "whitefield": [
-    "Digital Marketing Agency in Whitefield | ORTIX DIGITAL",
-    "ORTIX DIGITAL offers SEO, B2B digital marketing, website development and lead-generation solutions for growing businesses in Whitefield, Bengaluru."
+    "Digital Marketing Agency in Whitefield | Ortix Digital",
+    "Ortix Digital offers SEO, B2B digital marketing, website development and lead-generation solutions for growing businesses in Whitefield, Bengaluru."
   ],
   "indiranagar": [
-    "Digital Marketing Agency in Indiranagar | ORTIX DIGITAL",
-    "Grow your Indiranagar brand with ORTIX DIGITAL's social media marketing, Meta Ads, branding, creative design and digital marketing services."
+    "Digital Marketing Agency in Indiranagar | Ortix Digital",
+    "Grow your Indiranagar brand with Ortix Digital's social media marketing, Meta Ads, branding, creative design and digital marketing services."
   ],
   "hsr-layout": [
-    "Digital Marketing Agency in HSR Layout | ORTIX DIGITAL",
-    "Grow your startup in HSR Layout with ORTIX DIGITAL's performance marketing, SEO, branding and website development services. Request a free audit."
+    "Digital Marketing Agency in HSR Layout | Ortix Digital",
+    "Grow your startup in HSR Layout with Ortix Digital's performance marketing, SEO, branding and website development services. Request a free audit."
   ],
   "electronic-city": [
-    "Digital Marketing Agency in Electronic City | ORTIX DIGITAL",
-    "Digital marketing for technology and industrial businesses in Electronic City. Explore ORTIX DIGITAL's SEO, Google Ads and website services."
+    "Digital Marketing Agency in Electronic City | Ortix Digital",
+    "Digital marketing for technology and industrial businesses in Electronic City. Explore Ortix Digital's SEO, Google Ads and website services."
   ],
   "koramangala": [
-    "Digital Marketing Agency in Koramangala | ORTIX DIGITAL",
-    "ORTIX DIGITAL helps Koramangala businesses grow through performance marketing, social media, Meta Ads, branding and customer acquisition strategies."
+    "Digital Marketing Agency in Koramangala | Ortix Digital",
+    "Ortix Digital helps Koramangala businesses grow through performance marketing, social media, Meta Ads, branding and customer acquisition strategies."
   ],
   "manyata-tech-park": [
-    "Digital Marketing near Manyata Tech Park | ORTIX DIGITAL",
-    "Reach corporate customers near Manyata Tech Park with ORTIX DIGITAL's B2B digital marketing, Google Ads, website development and CRM solutions."
+    "Digital Marketing near Manyata Tech Park | Ortix Digital",
+    "Reach corporate customers near Manyata Tech Park with Ortix Digital's B2B digital marketing, Google Ads, website development and CRM solutions."
   ]
 };
 
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Props) {
   const path = locationPath(area.slug);
   const preposition = area.slug === "manyata-tech-park" ? "near" : "in";
   const [title, description] = searchMetadata[area.slug] ?? [
-    `Digital Marketing Agency ${preposition} ${area.name} | ORTIX DIGITAL`,
+    `Digital Marketing Agency ${preposition} ${area.name} | Ortix Digital`,
     area.description,
   ];
   return pageMetadata(title, description, path);

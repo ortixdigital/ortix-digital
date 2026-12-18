@@ -1,0 +1,40 @@
+.crm-visual {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 20% 20%, #e6ecd8, #9caa80);
+  border-radius: 22px;
+  padding: 5%;
+  color: #25371b;
+}
+.folio-card .crm-visual { border-radius: 0; aspect-ratio: 4/3; display: grid; align-content: center; }
+.crm-window {
+  display: grid;
+  grid-template-columns: 21% 1fr;
+  font-size: 1.72cqw;
+  line-height: 1.3;
+  overflow: hidden;
+  border-radius: 2cqw;
+  background: #f6f6ef;
+  box-shadow: 0 2cqw 5cqw #1c291732;
+}
+.crm-menu { background: #243916; color: #fffefa; padding: 3cqw 1.2cqw; }
+.crm-menu strong { display: block; text-align: center; background: white; color: #30431a; padding: 1cqw 0; margin-bottom: 4cqw; border-radius: .7cqw; font-size: 2.1cqw; }
+.crm-menu small { display: block; font-size: 1.3cqw; letter-spacing: .35cqw; }
+.crm-window span, .crm-title, .crm-top { display: flex; align-items: center; gap: 1cqw; }
+.crm-menu span { padding: 1.45cqw 1cqw; }
+.crm-menu span:first-of-type { background: #50652d; border-radius: 1cqw; }
+.folio .crm-window svg { width: 2.1cqw; height: 2.1cqw; transform: none; }
+.crm-top, .crm-title { justify-content: space-between; font-weight: 700; }
+.crm-top { background: white; padding: 1.2cqw 2cqw; border-bottom: 1px solid #e4e6df; }
+.crm-window b { margin-left: auto; padding: .7cqw; border-radius: 50%; background: #e8ecd9; }
+.crm-title { margin: 3cqw 2cqw; font-size: 3.65cqw; letter-spacing: -.12cqw; }
+.crm-title span { color: white; background: #425820; padding: 1cqw; font-size: 1.55cqw; letter-spacing: normal; border-radius: .7cqw; }
+.crm-metrics, .crm-panels { margin: 2cqw; display: grid; gap: 1cqw; grid-template-columns: repeat(5,1fr); }
+.crm-metrics > div, .crm-panels > div { padding: 1cqw; background: #fffefa; border: 1px solid #e0e5d6; border-radius: 1.2cqw; }
+.crm-metrics > div { display: flex; flex-direction: column; align-items: start; gap: 1cqw; }
+.folio .crm-metrics svg { background: #e9f0d8; padding: .8cqw; width: 4cqw; height: 4cqw; border-radius: .7cqw; }
+.crm-metrics strong { margin-top: auto; font-size: 3.6cqw; }
+.crm-panels { grid-template-columns: 1fr 1fr; margin-bottom: 3cqw; }
+.crm-panels > div { padding: 1.6cqw; }
+.crm-panels strong { font-size: 2cqw; }
+.crm-panels span { padding: .9cqw; margin-top: 1cqw; background: #f5f6ef; border-radius: .7cqw; }
+.crm-visual figcaption { text-align: center; margin-top: 3cqw; font-size: clamp(.72rem, 2.6cqw, .92rem); font-weight: 650; }

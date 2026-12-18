@@ -9,7 +9,7 @@ import { PricingQuoteForm } from "./pricing-quote-form";
 import "./pricing.css";
 
 const description = "Compare Ortix Digital’s marketing plans, see what each scope covers, and find out when to request a custom quote for your Bangalore business.";
-export const metadata = pageMetadata("Digital Marketing Pricing in Bangalore | ORTIX DIGITAL", description, "/pricing/");
+export const metadata = pageMetadata("Digital Marketing Pricing in Bangalore | Ortix Digital", description, "/pricing/");
 
 export default function PricingPage() {
   return <>

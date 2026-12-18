@@ -11,8 +11,8 @@ import "./yelahanka.css";
 const path = locationPath(yelahanka.slug);
 const content = locationContent.yelahanka;
 const heroDescription = "Based in Yelahanka New Town, Bengaluru, we help local businesses get discovered on Google, attract relevant customers and turn website visits into enquiries.";
-const description = "ORTIX DIGITAL in Yelahanka New Town offers SEO, Google Ads, Meta Ads, social media, website development and branding. Get a free marketing audit.";
-export const metadata = pageMetadata("Digital Marketing Agency in Yelahanka | ORTIX DIGITAL", description, path);
+const description = "Ortix Digital in Yelahanka New Town offers SEO, Google Ads, Meta Ads, social media, website development and branding. Get a free marketing audit.";
+export const metadata = pageMetadata("Digital Marketing Agency in Yelahanka | Ortix Digital", description, path);
 
 const checklist = [
   [

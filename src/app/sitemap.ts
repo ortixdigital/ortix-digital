@@ -9,26 +9,25 @@ import { indexingEnabled, siteUrl } from "@/lib/seo";
 
 // Record substantive edits here and in each content collection when publishing.
 const pageLastModified: Readonly<Partial<Record<string, string>>> = {
-  "/": "2026-12-17",
+  "/": "2026-12-18",
   "/about/": "2026-12-14",
   [servicesDirectoryPath]: "2026-12-15",
-  "/portfolio/": "2026-12-14",
+  "/portfolio/": "2026-12-18",
   "/blog/": "2026-12-17",
-  "/pricing/": "2026-12-14",
+  "/pricing/": "2026-12-18",
   "/careers/": "2026-12-14",
-  "/contact/": "2026-12-14",
+  "/contact/": "2026-12-18",
   "/privacy-policy/": "2026-12-17",
-  "/terms-and-conditions/": "2026-12-04",
+  "/terms-and-conditions/": "2026-12-18",
   [locationsPath]: "2026-12-17",
-  ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-15"])),
-  ...Object.fromEntries(locations.map(({ slug }) => [locationPath(slug), "2026-12-16"])),
-  [locationPath("hebbal")]: "2026-12-17",
-  [locationPath("whitefield")]: "2026-12-17",
-  [locationPath("indiranagar")]: "2026-12-17",
-  [locationPath("hsr-layout")]: "2026-12-17",
-  [locationPath("electronic-city")]: "2026-12-17",
-  [locationPath("koramangala")]: "2026-12-17",
-  [locationPath("manyata-tech-park")]: "2026-12-17",
+  ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-18"])),
+  ...Object.fromEntries(locations.map(({ slug }) => [locationPath(slug), "2026-12-18"])),
+};
+
+const projectScreenshots: Partial<Record<string, string>> = {
+  "teammates-hr-solutions": "teammates",
+  "aspin-abacus": "aspin",
+  "hidden-havens": "hidden-havens",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -48,6 +47,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastUpdated,
       images: [siteUrl(cover)],
     })),
-    ...clientWork.map(({ id }) => ({ url: siteUrl(workPath(id)), lastModified: "2026-12-04" })),
+    ...clientWork.map(({ id }) => {
+      const prefix = projectScreenshots[id];
+      return {
+        url: siteUrl(workPath(id)),
+        lastModified: "2026-12-18",
+        images: prefix
+          ? ["desktop", "mobile"].map(device => siteUrl(`/brand/portfolio/${prefix}-${device}.webp`))
+          : undefined,
+      };
+    }),
   ];
 }
