@@ -4,45 +4,32 @@ import { useLayoutEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import Script from "next/script";
-import { googleTagIds, startTracking, trackLinkClick } from "@/lib/analytics";
+import { googleTagIds, revokeMetaConsent, startTracking, trackLinkClick } from "@/lib/analytics";
+import { consentChangeEvent, consentKey, getTrackingChoice, setTrackingChoice, syncTrackingCookie } from "@/lib/tracking-consent";
 import "./tracking-consent.css";
 
-const key = "ortix-tracking-consent";
-const changeEvent = "ortix-tracking-consent-change";
-// Ask again when an earlier acceptance did not include Microsoft Clarity.
-const accepted = "accept-v2";
-type Choice = "accept" | "reject";
-let sessionChoice: Choice | undefined;
-
-function getChoice() {
-  try {
-    const saved = localStorage.getItem(key);
-    return sessionChoice ?? (saved === accepted ? "accept" : saved === "reject" ? "reject" : null);
-  } catch {
-    return sessionChoice ?? null;
-  }
-}
-
 function subscribe(notify: () => void) {
-  window.addEventListener(changeEvent, notify);
-  return () => window.removeEventListener(changeEvent, notify);
-}
-
-function choose(choice: Choice) {
-  sessionChoice = choice;
-  try {
-    localStorage.setItem(key, choice === "accept" ? accepted : choice);
-  } catch {
-    // Keep the choice in memory when browser storage is unavailable.
-  }
-  window.dispatchEvent(new Event(changeEvent));
+  const storageChanged = (event: StorageEvent) => {
+    if (event.key === consentKey || event.key === null) notify();
+  };
+  window.addEventListener(consentChangeEvent, notify);
+  window.addEventListener("storage", storageChanged);
+  return () => {
+    window.removeEventListener(consentChangeEvent, notify);
+    window.removeEventListener("storage", storageChanged);
+  };
 }
 
 export function TrackingConsent() {
-  const choice = useSyncExternalStore(subscribe, getChoice, () => undefined);
+  const choice = useSyncExternalStore(subscribe, getTrackingChoice, () => undefined);
 
   useLayoutEffect(() => {
-    if (choice !== "accept") return;
+    if (choice === undefined) return;
+    syncTrackingCookie(choice);
+    if (choice !== "accept") {
+      revokeMetaConsent();
+      return;
+    }
     startTracking();
     document.addEventListener("click", trackLinkClick, true);
     document.addEventListener("auxclick", trackLinkClick, true);
@@ -70,10 +57,10 @@ export function TrackingConsent() {
   if (choice !== null) return null;
   return <aside className="tracking-consent" aria-label="Analytics preferences">
     <strong><ShieldCheck size={22} aria-hidden="true" /> Your privacy choices</strong>
-    <p>Allow Google analytics tags and Meta Pixel to measure visits and enquiries, and Microsoft Clarity to record how you use the site? <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
+    <p>Allow Google analytics, Meta Pixel and Conversions API to measure visits and enquiries, including hashed email and phone for Meta matching, and Microsoft Clarity to understand site usage? <Link className="underline" href="/privacy-policy/">Privacy Policy</Link></p>
     <div className="tracking-consent-actions">
-      <button type="button" className="button" onClick={() => choose("accept")}>Accept</button>
-      <button type="button" className="button" onClick={() => choose("reject")}>Reject</button>
+      <button type="button" className="button" onClick={() => setTrackingChoice("accept")}>Accept</button>
+      <button type="button" className="button" onClick={() => setTrackingChoice("reject")}>Reject</button>
     </div>
   </aside>;
 }

@@ -9,14 +9,10 @@ import Footer from "@/components/layout/footer";
 import { WhatsAppLink } from "@/components/layout/whatsapp-link";
 import { Brand, logoAvailable } from "@/components/layout/brand";
 import { JsonLd } from "@/components/JsonLd";
-import { indexingEnabled } from "@/lib/seo";
+import { indexingEnabled, trackingEnabled } from "@/lib/seo";
 import { siteConfig } from "@/lib/siteConfig";
 import "./globals.css";
 import "./brand-label.css";
-
-const trackingEnabled = process.env.SITE_TRACKING_ENABLED === undefined
-  ? indexingEnabled
-  : process.env.SITE_TRACKING_ENABLED === "true";
 
 const inter = localFont({
   src: "./fonts/inter.woff2",

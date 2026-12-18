@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "seo:check": "node scripts/check-seo.mjs",
-    "check:schema": "node scripts/check-schema.mjs"
+    "check:schema": "node scripts/check-schema.mjs",
+    "check:meta-capi": "node scripts/check-meta-capi.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

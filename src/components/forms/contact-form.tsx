@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEnquiry } from "./enquiry-provider";
 import { ChevronDown } from "lucide-react";
 import { trackLead } from "@/lib/analytics";
+import { getTrackingChoice } from "@/lib/tracking-consent";
 import { services } from "@/data/services";
 import { quotePlanOptions } from "@/data/packages";
 import type { ServiceId } from "@/lib/siteConfig";
@@ -17,7 +18,7 @@ const fields = [
   { name: "company", label: "Company Name", autoComplete: "organization", maxLength: 120 },
 ] as const;
 type EnquiryField = "name" | "email" | "phone" | "company" | "service" | "details" | "auditUrl" | "plan";
-type EnquiryState = { message?: string; whatsAppUrl?: string; service?: string; errors?: Partial<Record<EnquiryField, string[]>> };
+type EnquiryState = { message?: string; whatsAppUrl?: string; service?: string; eventId?: string; marketingConsent?: boolean; errors?: Partial<Record<EnquiryField, string[]>> };
 const failure = "We couldn't send your enquiry. Try again or email us directly.";
 
 type EnquiryIntent = "consultation" | "audit" | "quote";
@@ -42,6 +43,7 @@ export function ContactForm({
   const [navigating, startTransition] = useTransition();
   const alert = useRef<HTMLParagraphElement>(null);
   const sending = useRef(false);
+  const submission = useRef<{ payload: string; id: string; marketingConsent: boolean } | null>(null);
   const [state, setState] = useState<EnquiryState>({});
   const [pending, setPending] = useState(false);
 
@@ -58,17 +60,32 @@ export function ContactForm({
     setPending(true);
     setState({});
     try {
+      const payload = { ...Object.fromEntries(data), intent };
+      const serialized = JSON.stringify(payload);
+      if (submission.current?.payload !== serialized) {
+        submission.current = {
+          payload: serialized,
+          id: crypto.randomUUID(),
+          marketingConsent: getTrackingChoice() === "accept",
+        };
+      }
       const response = await fetch("/api/lead/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(data), intent }),
+        body: JSON.stringify({
+          ...payload,
+          submissionId: submission.current.id,
+          marketingConsent: submission.current.marketingConsent && getTrackingChoice() === "accept",
+          eventSourcePath: window.location.pathname,
+        }),
       });
       const result: EnquiryState = await response.json();
       if (response.ok && result.whatsAppUrl && result.service) {
         confirm({ intent, whatsAppUrl: result.whatsAppUrl });
+        submission.current = null;
         form.current?.reset();
         form.current?.closest("dialog")?.close();
-        trackLead(result.service, location);
+        if (result.eventId) trackLead(result.service, location, result.eventId, result.marketingConsent === true);
         startTransition(() => router.push("/thank-you/"));
       } else {
         setState({ message: result.message ?? failure, errors: result.errors });

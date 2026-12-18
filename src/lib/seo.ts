@@ -19,6 +19,9 @@ function confirmedOrigin() {
 }
 
 export const indexingEnabled = Boolean(confirmedOrigin()) && process.env.SITE_INDEXABLE !== "false";
+export const trackingEnabled = process.env.SITE_TRACKING_ENABLED === undefined
+  ? indexingEnabled
+  : process.env.SITE_TRACKING_ENABLED === "true";
 
 export function siteUrl(path: string) {
   return new URL(path, siteConfig.url).href;

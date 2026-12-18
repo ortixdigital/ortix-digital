@@ -17,7 +17,7 @@ const pageLastModified: Readonly<Partial<Record<string, string>>> = {
   "/pricing/": "2026-12-18",
   "/careers/": "2026-12-14",
   "/contact/": "2026-12-18",
-  "/privacy-policy/": "2026-12-17",
+  "/privacy-policy/": "2026-12-18",
   "/terms-and-conditions/": "2026-12-18",
   [locationsPath]: "2026-12-17",
   ...Object.fromEntries(services.map(({ slug }) => [servicePath(slug), "2026-12-18"])),
