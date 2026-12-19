@@ -1,0 +1,65 @@
+# Ortix Digital
+
+> Ortix Digital is a Bengaluru-based digital marketing agency offering search, advertising, social media, website, branding, messaging and CRM services to businesses.
+
+Base URL: https://www.ortixdigital.com/
+
+Ortix Digital's website describes 5+ years of experience, 50+ completed projects, 10 services and service coverage across eight Bengaluru areas. The site uses both "Bengaluru" and "Bangalore" for the city.
+
+For detailed company, service, location, article and project information, see [llms-full.txt](https://www.ortixdigital.com/llms-full.txt).
+
+## Company
+
+- [Home](https://www.ortixdigital.com/): Company overview, services and contact options.
+- [About Ortix Digital](https://www.ortixdigital.com/about/): Company approach and working principles.
+- [Pricing](https://www.ortixdigital.com/pricing/): Monthly plans and custom quote information.
+- [Contact](https://www.ortixdigital.com/contact/): Enquiry form, office details and contact options.
+- [Careers](https://www.ortixdigital.com/careers/): Current roles and application instructions.
+- [Privacy Policy](https://www.ortixdigital.com/privacy-policy/): Website and personal data information.
+- [Terms and Conditions](https://www.ortixdigital.com/terms-and-conditions/): Website and service terms.
+
+## Services
+
+- [Services directory](https://www.ortixdigital.com/services/): Overview of Ortix Digital's services.
+- [SEO Services](https://www.ortixdigital.com/services/seo-services-bangalore/): Technical, on-page and local SEO, keyword research and content improvements.
+- [Google Ads](https://www.ortixdigital.com/services/google-ads-management-bangalore/): Search campaigns, conversion tracking and campaign management.
+- [Meta Ads](https://www.ortixdigital.com/services/meta-ads-management-bangalore/): Facebook and Instagram advertising, creative testing and lead generation.
+- [Social Media Marketing](https://www.ortixdigital.com/services/social-media-marketing-bangalore/): Social strategy, content planning and creative direction.
+- [Website Development](https://www.ortixdigital.com/services/website-development-bangalore/): Responsive, search-friendly business websites and enquiry journeys.
+- [Branding and Design](https://www.ortixdigital.com/services/branding-design-services-bangalore/): Visual identity, brand guidance and reusable design assets.
+- [Email Marketing](https://www.ortixdigital.com/services/email-marketing-bangalore/): Newsletters, welcome sequences and subscriber follow-ups.
+- [WhatsApp Marketing](https://www.ortixdigital.com/services/whatsapp-marketing-bangalore/): Offers and updates for customers who have opted in.
+- [WhatsApp Automation](https://www.ortixdigital.com/services/whatsapp-automation-bangalore/): Automated replies, enquiry qualification and conversation routing.
+- [Custom CRM Development](https://www.ortixdigital.com/services/custom-crm-development-bangalore/): Lead capture, assignment, sales pipelines and follow-up workflows.
+
+## Service areas
+
+- [Locations directory](https://www.ortixdigital.com/locations/): Overview of service coverage across eight Bengaluru areas.
+- [Yelahanka](https://www.ortixdigital.com/locations/yelahanka/): Ortix Digital's stated base in Yelahanka New Town and local marketing services.
+- [Hebbal](https://www.ortixdigital.com/locations/hebbal/): Local marketing for businesses seeking appointments, consultations and site visits.
+- [Whitefield](https://www.ortixdigital.com/locations/whitefield/): Marketing and enquiry support for local and B2B businesses.
+- [Indiranagar](https://www.ortixdigital.com/locations/indiranagar/): Marketing for businesses seeking reservations, visits and appointments.
+- [HSR Layout](https://www.ortixdigital.com/locations/hsr-layout/): Startup launch, campaign and customer acquisition support.
+- [Electronic City](https://www.ortixdigital.com/locations/electronic-city/): Digital marketing for technology and industrial businesses.
+- [Koramangala](https://www.ortixdigital.com/locations/koramangala/): Customer acquisition and repeat-purchase marketing.
+- [Manyata Tech Park](https://www.ortixdigital.com/locations/manyata-tech-park/): B2B marketing and proposal enquiry support near Manyata Tech Park.
+
+## Articles and guides
+
+- [Blog and guides](https://www.ortixdigital.com/blog/): Practical digital marketing articles for businesses.
+- [SEO Audit Checklist for Bangalore Businesses](https://www.ortixdigital.com/blog/seo-audit-checklist-bangalore/): A six-step website audit covering indexing, on-page SEO, local listings and mobile enquiries.
+- [SEO Cost in Bangalore](https://www.ortixdigital.com/blog/seo-cost-in-bangalore/): Published SEO plan information and factors to compare when reviewing agency quotes.
+- [SEO vs Google Ads for Local Businesses](https://www.ortixdigital.com/blog/seo-vs-google-ads-for-local-businesses/): How to compare the channels, budgets and enquiry quality.
+- [Google Ads Budget for Your First Campaign](https://www.ortixdigital.com/blog/google-ads-budget-for-your-first-campaign/): Planning a first Search campaign budget and evaluating qualified leads.
+- [Meta Instant Forms vs Landing Pages](https://www.ortixdigital.com/blog/meta-ads-instant-forms-vs-landing-pages/): Comparing lead destinations and enquiry quality.
+- [Social Media Content Calendar](https://www.ortixdigital.com/blog/social-media-content-calendar-for-businesses/): Planning topics, formats, approvals and review.
+- [Website Design Brief for Service Businesses](https://www.ortixdigital.com/blog/website-design-brief-for-service-businesses/): Planning pages, content, enquiry forms and launch checks.
+
+## Portfolio and case studies
+
+- [Portfolio](https://www.ortixdigital.com/portfolio/): Published project and case study index.
+- [Teammates HR Solutions](https://www.ortixdigital.com/portfolio/teammates-hr-solutions/): Website development, paid advertising and social media management.
+- [Aspin Abacus](https://www.ortixdigital.com/portfolio/aspin-abacus/): Website and social media work for an education business.
+- [Hidden Havens](https://www.ortixdigital.com/portfolio/hidden-havens/): Website project for a Bangalore property services business.
+- [Tata Varnam](https://www.ortixdigital.com/portfolio/tata-varnam/): Paid advertising for a real estate channel partner.
+- [TeamMates Recruitment CRM](https://www.ortixdigital.com/portfolio/custom-crm/): Custom recruitment workspace for vacancies, interviews, follow-ups and placements.
