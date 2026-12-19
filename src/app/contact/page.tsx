@@ -4,14 +4,17 @@ import { Suspense } from "react";
 import { ContactEnquiryContent, ContactEnquiryForm } from "./contact-enquiry-form";
 import { BusinessLinks } from "@/components/layout/business-links";
 import { InnerHero } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import { servicesDirectoryPath } from "@/data/navigation";
 import { businessOpeningHours, officeAddress } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
+import { schemaEntityRef, webPageSchema } from "@/lib/schema";
 import { siteConfig } from "@/lib/siteConfig";
 import "./contact.css";
 
 const description = "Request a free marketing consultation with Ortix Digital. Tell us about your SEO, advertising or website needs, and find our Bengaluru office details.";
-export const metadata = pageMetadata("Contact Ortix Digital | Free Marketing Consultation", description, "/contact/");
+const pageName = "Contact Ortix Digital | Free Marketing Consultation";
+export const metadata = pageMetadata(pageName, description, "/contact/");
 
 const officeMapUrl = new URL("https://maps.google.com/maps");
 officeMapUrl.search = new URLSearchParams({
@@ -28,6 +31,10 @@ const nextSteps = [
 
 export default function ContactPage() {
   return <div className="contact-page">
+    <JsonLd data={webPageSchema("/contact/", pageName, description, {
+      pageTypes: ["ContactPage"],
+      mainEntity: schemaEntityRef("/", "organization"),
+    })} />
     <InnerHero
       title={<>Let’s talk about <em>what you want to improve.</em></>}
       description="Tell us where your business needs help, whether it’s reaching more customers, improving your website, or following up on enquiries. Share what you’ve tried so far so we can discuss where to start."

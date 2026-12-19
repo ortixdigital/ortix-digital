@@ -1,4 +1,5 @@
 import { getAuthor } from "@/data/authors";
+import type { Work } from "@/data/client-work";
 import { serviceRegions } from "@/data/navigation";
 import { businessEmail, businessOpeningHours, businessPhone, businessProfileLinks, googleBusinessProfile, officeAddress } from "./business";
 import { siteConfig } from "./siteConfig";
@@ -86,6 +87,8 @@ export function websiteSchema() {
 }
 
 export type Crumb = { label: string; href: string };
+type EntityReference = { "@id": string };
+type FaqQuestion = readonly [question: string, answer: string, ...unknown[]];
 
 export function breadcrumbSchema(parentCrumbs: readonly Crumb[], current: Crumb) {
   return {
@@ -101,6 +104,65 @@ export function breadcrumbSchema(parentCrumbs: readonly Crumb[], current: Crumb)
   };
 }
 
+export function schemaEntityRef(path: string, fragment: string): EntityReference {
+  return { "@id": absolute(path + "#" + fragment) };
+}
+
+export function webPageSchema(
+  path: string,
+  name: string,
+  description: string,
+  options: {
+    pageTypes?: readonly ("AboutPage" | "ContactPage" | "CollectionPage")[];
+    about?: readonly EntityReference[];
+    mainEntity?: EntityReference;
+    questions?: readonly FaqQuestion[];
+  } = {},
+) {
+  const about = [...new Map(
+    [organization, ...(options.about ?? [])].map(entity => [entity["@id"], entity]),
+  ).values()];
+  const questions = options.questions?.flatMap(([question, answer]) =>
+    confirmed(question) && confirmed(answer) ? [{
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    }] : [],
+  );
+  const pageTypes = ["WebPage", ...(options.pageTypes ?? []), ...(options.questions ? ["FAQPage"] : [])];
+
+  return {
+    "@context": context,
+    "@type": [...new Set(pageTypes)],
+    "@id": absolute(path + "#webpage"),
+    url: absolute(path),
+    name,
+    description: confirmed(description),
+    isPartOf: { "@id": absolute("/#website") },
+    about,
+    breadcrumb: path === "/" ? undefined : schemaEntityRef(path, "breadcrumb"),
+    mainEntity: questions ?? options.mainEntity,
+  };
+}
+
+export function itemListSchema(
+  path: string,
+  items: readonly { name: string; path: string; fragment: string }[],
+) {
+  return {
+    "@context": context,
+    "@type": "ItemList",
+    "@id": absolute(path + "#itemlist"),
+    numberOfItems: items.length,
+    itemListElement: items.map(({ name, path: itemPath, fragment }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: schemaEntityRef(itemPath, fragment),
+    })),
+  };
+}
+
 export function serviceSchema(path: string, name: string, description: string) {
   return {
     "@context": context,
@@ -110,6 +172,7 @@ export function serviceSchema(path: string, name: string, description: string) {
     name,
     description,
     serviceType: name,
+    mainEntityOfPage: schemaEntityRef(path, "webpage"),
     provider: organization,
     areaServed,
   };
@@ -126,6 +189,7 @@ export function locationServiceSchema(path: string, locationName: string, descri
     name: `Digital Marketing Services ${preposition} ${locationName}`,
     description,
     serviceType: "Digital Marketing",
+    mainEntityOfPage: schemaEntityRef(path, "webpage"),
     provider: organization,
     areaServed: {
       "@type": "Place",
@@ -142,22 +206,6 @@ export function locationServiceSchema(path: string, locationName: string, descri
   };
 }
 
-export function faqSchema(path: string, questions: readonly (readonly [string, string, ...unknown[]])[]) {
-  return {
-    "@context": context,
-    "@type": "FAQPage",
-    "@id": absolute(path + "#faq"),
-    url: absolute(path),
-    mainEntity: questions.flatMap(([question, answer]) =>
-      confirmed(question) && confirmed(answer) ? [{
-        "@type": "Question",
-        name: question,
-        acceptedAnswer: { "@type": "Answer", text: answer },
-      }] : [],
-    ),
-  };
-}
-
 type Article = {
   path: string; title: string; description: string; cover: string;
   lastUpdated: string; datePublished: string; authorId?: string;
@@ -168,9 +216,9 @@ export function articleSchema(post: Article) {
   const cover = confirmed(post.cover);
   return {
     "@context": context,
-    "@type": "Article",
+    "@type": "BlogPosting",
     "@id": absolute(post.path + "#article"),
-    mainEntityOfPage: absolute(post.path),
+    mainEntityOfPage: schemaEntityRef(post.path, "webpage"),
     url: absolute(post.path),
     headline: post.title,
     description: post.description,
@@ -186,6 +234,19 @@ export function articleSchema(post: Article) {
       sameAs: profileLinks(author.sameAs),
     } : organization,
     publisher: organization,
+  };
+}
+
+export function creativeWorkSchema(work: Work, path: string) {
+  return {
+    "@context": context,
+    "@type": "CreativeWork",
+    "@id": absolute(path + "#creativework"),
+    url: absolute(path),
+    name: work.name,
+    description: work.summary,
+    creator: organization,
+    mainEntityOfPage: schemaEntityRef(path, "webpage"),
   };
 }
 

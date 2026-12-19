@@ -2,15 +2,30 @@ import Image from "next/image";
 import Link from "next/link";
 import { GuideCard } from "@/components/blog/guide-card";
 import { InnerHero } from "@/components/layout/inner-page";
-import { guidePosts, seoAuditPost } from "@/data/blog";
+import { blogPosts, guidePosts, seoAuditPost } from "@/data/blog";
 import { pageMetadata } from "@/lib/seo";
+import { itemListSchema, schemaEntityRef, webPageSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/JsonLd";
 import "./blog-index.css";
 
 const description = "Find practical guides on auditing your SEO, budgeting for Google Ads, choosing Meta lead forms, planning social content and briefing a new website.";
-export const metadata = pageMetadata("Bangalore Digital Marketing Blog & Guides | Ortix Digital", description, "/blog/");
+const path = "/blog/";
+const pageName = "Bangalore Digital Marketing Blog & Guides | Ortix Digital";
+const articleItems = blogPosts.map(({ path: articlePath, title }) => ({
+  name: title,
+  path: articlePath,
+  fragment: "article",
+}));
+export const metadata = pageMetadata(pageName, description, path);
 
 export default function BlogPage() {
-  return <div className="blog-index">
+  return <>
+    <JsonLd data={webPageSchema(path, pageName, description, {
+      pageTypes: ["CollectionPage"],
+      mainEntity: schemaEntityRef(path, "itemlist"),
+    })} />
+    <JsonLd data={itemListSchema(path, articleItems)} />
+    <div className="blog-index">
     <InnerHero
       title={<>Digital marketing guides for <em>Bangalore businesses.</em></>}
       eyebrow="Ortix Digital Blog & Insights"
@@ -38,5 +53,6 @@ export default function BlogPage() {
         ))}
       </div>
     </section>
-  </div>;
+    </div>
+  </>;
 }

@@ -1,13 +1,16 @@
 import { Breadcrumbs } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import { ArrowDownRight, FileText } from "lucide-react";
 import Link from "next/link";
 import "../privacy-policy/privacy.css";
 import "./terms.css";
 import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
 
 const description = "Read the terms governing use of the Ortix Digital website, including site content, external links and enquiries about our digital marketing services.";
-export const metadata = pageMetadata("Website and Service Terms & Conditions | Ortix Digital", description, "/terms-and-conditions/");
+const pageName = "Website and Service Terms & Conditions | Ortix Digital";
+export const metadata = pageMetadata(pageName, description, "/terms-and-conditions/");
 
 const sections = [
   {
@@ -44,6 +47,7 @@ const sections = [
 
 export default function TermsPage() {
   return <>
+    <JsonLd data={webPageSchema("/terms-and-conditions/", pageName, description)} />
     <header className="privacy-header terms-header">
       <div className="shell">
         <Breadcrumbs current={{ label: "Terms & Conditions", href: "/terms-and-conditions/" }} />

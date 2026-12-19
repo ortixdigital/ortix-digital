@@ -1,14 +1,22 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";
 import { InnerHero } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import { hebbalContent, locationPath, locations, locationsPath, yelahanka } from "@/data/locations";
 import { locationContent } from "@/data/location-content";
 import { businessOpeningHours, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
 import { AreaDirectory } from "./area-directory";
+import { itemListSchema, schemaEntityRef, webPageSchema } from "@/lib/schema";
 
 const description = "Explore Ortix Digital’s marketing services across eight Bangalore areas. Find local SEO, advertising and website support or visit our Yelahanka New Town office.";
-export const metadata = pageMetadata("Bangalore Digital Marketing Service Areas | Ortix Digital", description, locationsPath);
+const pageName = "Bangalore Digital Marketing Service Areas | Ortix Digital";
+const locationItems = locations.map(({ slug, name }) => ({
+  name,
+  path: locationPath(slug),
+  fragment: "location-service",
+}));
+export const metadata = pageMetadata(pageName, description, locationsPath);
 
 const summaries = {
   "electronic-city": "Help industrial buyers find technical specifications and request a quote from your manufacturing or engineering team.",
@@ -31,6 +39,11 @@ const areas = locations.map(({ slug, name }) => {
 
 export default function LocationsPage() {
   return <div className="location-directory">
+    <JsonLd data={webPageSchema(locationsPath, pageName, description, {
+      pageTypes: ["CollectionPage"],
+      mainEntity: schemaEntityRef(locationsPath, "itemlist"),
+    })} />
+    <JsonLd data={itemListSchema(locationsPath, locationItems)} />
     <InnerHero
       title={<>Digital marketing <em>across Bangalore</em></>}
       description="Explore how businesses across Bengaluru attract customers, from a café’s first reservation to a software company’s next demo."

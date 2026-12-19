@@ -1,5 +1,7 @@
 import { InnerHero } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
@@ -9,10 +11,12 @@ import { PricingQuoteForm } from "./pricing-quote-form";
 import "./pricing.css";
 
 const description = "Compare Ortix Digital’s marketing plans, see what each scope covers, and find out when to request a custom quote for your Bangalore business.";
-export const metadata = pageMetadata("Digital Marketing Pricing in Bangalore | Ortix Digital", description, "/pricing/");
+const pageName = "Digital Marketing Pricing in Bangalore | Ortix Digital";
+export const metadata = pageMetadata(pageName, description, "/pricing/");
 
 export default function PricingPage() {
   return <>
+    <JsonLd data={webPageSchema("/pricing/", pageName, description)} />
     <div className="pricing-hero">
       <InnerHero
         title={<>Digital marketing pricing for <em>Bangalore businesses.</em></>}

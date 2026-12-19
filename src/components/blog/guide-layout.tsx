@@ -1,4 +1,4 @@
-import { articleSchema, faqSchema } from "@/lib/schema";
+import { articleSchema, schemaEntityRef, webPageSchema } from "@/lib/schema";
 import { servicePath } from "@/data/route-slugs";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,7 +100,10 @@ export function GuideLayout({ post, toc, accent, topic, questions, cta, serviceH
         </ul>
       </div>
     </section>
+    <JsonLd data={webPageSchema(path, title, description, {
+      about: [schemaEntityRef(path, "article")],
+      questions,
+    })} />
     <JsonLd data={articleSchema(post)} />
-    <JsonLd data={faqSchema(path, questions)} />
   </div>;
 }

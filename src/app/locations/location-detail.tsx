@@ -30,7 +30,7 @@ import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { locationFaqs } from "@/data/location-faqs";
 import { businessOpeningHours, businessPhone, businessPhoneLabel, officeAddress, officeDirectionsUrl } from "@/lib/business";
 import { siteConfig } from "@/lib/siteConfig";
-import { faqSchema } from "@/lib/schema";
+import { schemaEntityRef, webPageSchema } from "@/lib/schema";
 import "@/components/related-services.css";
 import "./location-detail.css";
 import "./challenges.css";
@@ -162,8 +162,15 @@ export function LocationDetail({ area, title, description, heading, checklist, f
   const consultation = Boolean(copy);
   const groupedServices = office || consultation;
   const auditSteps = content.auditSteps ?? checklist;
+  const path = locationPath(slug);
+  const pageName = `Digital Marketing Agency ${manyata ? "near" : "in"} ${name}`;
+  const serviceRef = schemaEntityRef(path, "location-service");
 
-  return <div className="location-detail-page" data-area={slug} data-consultation={consultation || undefined} data-grouped-services={groupedServices || undefined}>
+  return <>
+    <JsonLd data={webPageSchema(path, pageName, description, questions.length
+      ? { about: [serviceRef], questions }
+      : { about: [serviceRef], mainEntity: serviceRef })} />
+    <div className="location-detail-page" data-area={slug} data-consultation={consultation || undefined} data-grouped-services={groupedServices || undefined}>
     <InnerHero
       title={title}
       description={description}
@@ -393,7 +400,6 @@ export function LocationDetail({ area, title, description, heading, checklist, f
         </div>
       </div>
       </section>}
-      <JsonLd data={faqSchema(locationPath(slug), questions)} />
     </>}
 
     {office ? <section className="section location-detail-section" id="yelahanka-contact" aria-labelledby="location-detail-office-title">
@@ -450,4 +456,5 @@ export function LocationDetail({ area, title, description, heading, checklist, f
       </div>
     </section>}
   </div>;
+  </>;
 }

@@ -7,9 +7,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WorkVisual, workServiceName } from "@/components/home/client-work";
 import { InnerHero } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import { clientWork, featuredWork, workPath } from "@/data/client-work";
 import { servicePath } from "@/data/route-slugs";
 import { pageMetadata } from "@/lib/seo";
+import { creativeWorkSchema, schemaEntityRef, webPageSchema } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,14 +47,22 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CaseStudy({ params }: Props) {
   const work = await findWork(params);
+  const path = workPath(work.id);
+  const structuredData = <>
+    <JsonLd data={webPageSchema(path, work.name, work.summary, {
+      mainEntity: schemaEntityRef(path, "creativework"),
+    })} />
+    <JsonLd data={creativeWorkSchema(work, path)} />
+  </>;
 
-  if (work.id === "custom-crm") return <CrmStudy work={work} />;
-  if (work.id === "tata-varnam") return <VarnamStudy work={work} />;
-  if (work.id === "hidden-havens") return <HavensStudy work={work} />;
-  if (work.id === featuredWork.id) return <RecruitmentStudy />;
-  if (work.id === "aspin-abacus") return <AspinStudy work={work} />;
+  if (work.id === "custom-crm") return <>{structuredData}<CrmStudy work={work} /></>;
+  if (work.id === "tata-varnam") return <>{structuredData}<VarnamStudy work={work} /></>;
+  if (work.id === "hidden-havens") return <>{structuredData}<HavensStudy work={work} /></>;
+  if (work.id === featuredWork.id) return <>{structuredData}<RecruitmentStudy /></>;
+  if (work.id === "aspin-abacus") return <>{structuredData}<AspinStudy work={work} /></>;
 
   return <>
+    {structuredData}
     <InnerHero
       title={work.name}
       description={work.summary}

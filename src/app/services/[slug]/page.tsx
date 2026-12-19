@@ -1,4 +1,4 @@
-import { faqSchema, serviceSchema } from "@/lib/schema";
+import { schemaEntityRef, serviceSchema, webPageSchema } from "@/lib/schema";
 import { serviceArt } from "@/data/service-art";
 import { servicePath, serviceUrlSlugs } from "@/data/route-slugs";
 import Image from "next/image";
@@ -166,6 +166,7 @@ export default async function ServicePage({ params }: Props) {
   const isWebsiteDevelopment = slug === "website-development";
   const isBranding = slug === "branding-design";
   const guide = serviceGuides[slug];
+  const path = servicePath(slug);
   const core = hasCoreDesign(slug);
   const design = core ? designs[slug] : undefined;
   const description = isEmailMarketing
@@ -184,7 +185,7 @@ export default async function ServicePage({ params }: Props) {
       title={isWebsiteDevelopment ? <>Website Design &amp; Development in <em>Bangalore</em></> : isBranding ? <>Branding &amp; Design Services in <em>Bangalore</em></> : isWhatsAppAutomation ? <>WhatsApp Business Automation in <em>Bangalore</em></> : <>{service.headline.slice(0, -"Bangalore".length)}<em>Bangalore</em></>}
       description={<><strong className="service-hero-support">{editorialHeroSupport[slug]}</strong>{description}</>}
       parents={[{ label: "Services", href: servicesDirectoryPath }]}
-      current={{ label: service.title, href: servicePath(service.slug) }}
+      current={{ label: service.title, href: path }}
       eyebrow={isEmailMarketing ? "Email Campaigns & Automation" : isWhatsAppMarketing ? "Opt-in WhatsApp Campaigns" : isWhatsAppAutomation ? "Automated Replies & Team Handover" : isCustomCrm ? "Lead Tracking & Follow-up" : design?.eyebrow}
       visual={
         <Image
@@ -212,7 +213,10 @@ export default async function ServicePage({ params }: Props) {
     <ServiceFaqAndEnquiry slug={slug} title={service.title} />
     <ResultsSnapshot service={slug} />
     <RelatedServices serviceIds={guide.related} campaign={slug} />
-    <JsonLd data={serviceSchema(servicePath(slug), service.title, guide.description)} />
-    <JsonLd data={faqSchema(servicePath(slug), guide.faq)} />
+    <JsonLd data={webPageSchema(path, service.title, description, {
+      about: [schemaEntityRef(path, "service")],
+      questions: guide.faq,
+    })} />
+    <JsonLd data={serviceSchema(path, service.title, guide.description)} />
   </div>;
 }

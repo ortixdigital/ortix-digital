@@ -1,15 +1,19 @@
 import { Breadcrumbs } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import { ArrowDownRight, ShieldCheck } from "lucide-react";
 import "./privacy.css";
 import { legalContactEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
 
 const description = "Read how Ortix Digital handles information you submit through enquiry forms and how your consent choices apply to website analytics and the Meta Pixel.";
-export const metadata = pageMetadata("Privacy Policy and Website Data Use | Ortix Digital", description, "/privacy-policy/");
+const pageName = "Privacy Policy and Website Data Use | Ortix Digital";
+export const metadata = pageMetadata(pageName, description, "/privacy-policy/");
 
 export default function PrivacyPage() {
   // TODO_REPLACE: legal review
   return <>
+    <JsonLd data={webPageSchema("/privacy-policy/", pageName, description)} />
     <header className="privacy-header">
       <div className="shell">
         <Breadcrumbs current={{ label: "Privacy Policy", href: "/privacy-policy/" }} />

@@ -1,5 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
-import { faqSchema } from "@/lib/schema";
+import { webPageSchema } from "@/lib/schema";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, Target } from "lucide-react";
@@ -10,7 +10,8 @@ import { WorkPrinciples } from "./work-principles";
 import "./about.css";
 
 const description = "Get to know Ortix Digital and how we plan SEO, paid ads, websites and automation around how your business attracts customers and handles enquiries.";
-export const metadata = pageMetadata("About Ortix Digital | Digital Marketing in Bangalore", description, "/about/", false, {
+const pageName = "About Ortix Digital | Digital Marketing in Bangalore";
+export const metadata = pageMetadata(pageName, description, "/about/", false, {
   src: "/brand/about-studio-mockup.webp",
   width: 1200,
   height: 900,
@@ -27,7 +28,7 @@ const questions = [
 
 export default function AboutPage() {
   return <div className="about-page">
-    <JsonLd data={faqSchema("/about/", questions)} />
+    <JsonLd data={webPageSchema("/about/", pageName, description, { pageTypes: ["AboutPage"], questions })} />
     <InnerHero
       title={<>About Ortix Digital. <em>A clear plan for your business.</em></>}
       eyebrow="Our Approach"

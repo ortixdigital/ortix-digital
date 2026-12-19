@@ -1,12 +1,15 @@
 import { Breadcrumbs } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import { ArrowDown, ArrowRight, Headset, PenTool, Search } from "lucide-react";
 import Image from "next/image";
 import { businessEmail } from "@/lib/business";
 import { pageMetadata } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
 import "./careers.css";
 
 const path = "/careers/";
 const description = "Explore career opportunities at Ortix Digital in Bangalore, including SEO, telecalling and graphic design. View listed roles and application details.";
+const pageName = "Digital Marketing Careers in Bangalore | Ortix Digital";
 const openings = [
   { title: "SEO Specialist", Icon: Search },
   { title: "Telecaller", Icon: Headset },
@@ -19,7 +22,7 @@ const applicationSteps = [
   { title: "Share a sample if you have one", description: "A class project, freelance example, or personal project is fine. Include a link and briefly explain what you did." },
 ] as const;
 
-export const metadata = pageMetadata("Digital Marketing Careers in Bangalore | Ortix Digital", description, path, false, {
+export const metadata = pageMetadata(pageName, description, path, false, {
   src: "/brand/careers-studio.webp",
   width: 1320,
   height: 880,
@@ -28,6 +31,7 @@ export const metadata = pageMetadata("Digital Marketing Careers in Bangalore | O
 
 export default function CareersPage() {
   return <>
+    <JsonLd data={webPageSchema(path, pageName, description)} />
     <section className="careers-hero" aria-labelledby="careers-title">
       <div className="shell careers-hero-grid">
         <div className="careers-hero-copy">

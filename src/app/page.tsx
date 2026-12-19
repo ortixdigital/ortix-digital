@@ -5,7 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { StartingPoint } from "@/components/home/starting-point";
 import { ServiceCards } from "@/components/home/service-cards";
 import { TestimonialCarousel } from "@/components/home/testimonial-carousel";
-import { FAQ } from "@/components/home/faq";
+import { FAQ, homeFaqQuestions } from "@/components/home/faq";
+import { JsonLd } from "@/components/JsonLd";
 import { ContactSection } from "@/components/forms/contact-section";
 import { businessWhatsAppUrl, googleBusinessProfile } from "@/lib/business";
 import { guidePosts, seoAuditPost } from "@/data/blog";
@@ -13,6 +14,7 @@ import { locationPath, locations } from "@/data/locations";
 import { services } from "@/data/services";
 import { auditContactPath } from "@/data/route-slugs";
 import { homeDescription, homeTitle, pageMetadata } from "@/lib/seo";
+import { webPageSchema } from "@/lib/schema";
 import "./signal.css";
 
 export const metadata = {
@@ -217,6 +219,7 @@ export default function Home() {
         </ul>
       </div>
     </section>
+    <JsonLd data={webPageSchema("/", homeTitle, homeDescription, { questions: homeFaqQuestions })} />
     <FAQ />
     <ContactSection />
   </div>;

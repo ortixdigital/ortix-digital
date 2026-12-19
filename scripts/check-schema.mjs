@@ -8,7 +8,11 @@ const build = ".next/server/app";
 const articlePages = new Set();
 const servicePages = new Set();
 const locationPages = new Set();
+const portfolioPages = new Set();
+const pageEntities = new Set();
 const entities = new Set();
+const definedIds = new Set();
+const listItemReferences = [];
 const namedEntities = { amp: "&", apos: "'", quot: '"', lt: "<", gt: ">", nbsp: " " };
 
 function text(html) {
@@ -43,6 +47,8 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
       for (const type of [node["@type"]].flat()) entities.add(type);
       return node;
     });
+  assert.equal(new Set(nodes.map(node => node["@id"])).size, nodes.length, `${file} has duplicate @id values`);
+  nodes.forEach(node => definedIds.add(node["@id"]));
   const one = type => {
     const matches = nodes.filter(node => [node["@type"]].flat().includes(type));
     assert.ok(matches.length <= 1, `${file} duplicates ${type}`);
@@ -74,6 +80,10 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   assert.ok(!nodes.some(node => node["@type"] === "Review"), file);
   const breadcrumb = one("BreadcrumbList");
   const website = one("WebSite");
+  const noindex = /<meta name="robots" content="[^"]*noindex/i.test(html);
+  const isDraft = html.includes(">Draft outline<");
+  const isCanonicalPage = !["offer-terms/", "thank-you/"].includes(path) && !isDraft;
+  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1], url, file);
   assert.ok(website, file);
   assert.equal(Boolean(breadcrumb), !isHome, file);
   if (website) {
@@ -91,6 +101,18 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
     assert.deepEqual(breadcrumb.itemListElement, crumbs, file);
   }
 
+  const webpage = one("WebPage");
+  assert.equal(Boolean(webpage), isCanonicalPage, file);
+  if (!isCanonicalPage) assert.ok(noindex, file);
+  if (webpage) {
+    pageEntities.add(path);
+    assert.equal(webpage["@id"], url + "#webpage");
+    assert.equal(webpage.url, url);
+    assert.equal(webpage.isPartOf["@id"], website["@id"]);
+    assert.ok(webpage.about.some(entity => entity["@id"] === organizationId), file);
+    assert.equal(webpage.breadcrumb?.["@id"], breadcrumb?.["@id"]);
+  }
+
   const service = one("Service");
   const isServicePage = path.startsWith("services/") && path !== "services/";
   const isLocationPage = path.startsWith("locations/") && path !== "locations/";
@@ -98,10 +120,12 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   if (service) {
     assert.equal(service.provider["@id"], organizationId);
     assert.equal(service.url, url);
+    assert.equal(service.mainEntityOfPage["@id"], webpage["@id"]);
     assert.ok(service.name && service.description && service.serviceType, file);
     if (isLocationPage) {
       locationPages.add(path);
       assert.equal(service["@id"], url + "#location-service");
+      assert.ok(webpage.about.some(entity => entity["@id"] === service["@id"]), file);
       assert.equal(service.areaServed["@type"], "Place", file);
       assert.equal(service.areaServed.name, breadcrumb.itemListElement.at(-1).name, file);
       const city = service.areaServed.containedInPlace;
@@ -121,20 +145,22 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
   const faq = one("FAQPage");
   assert.equal(Boolean(faq), faqs.length > 0, file);
   if (faq) {
-    assert.equal(faq["@id"], url + "#faq");
+    assert.equal(faq, webpage);
+    assert.equal(faq["@id"], url + "#webpage");
     assert.deepEqual(faq.mainEntity.map(question => [question.name, question.acceptedAnswer.text]), faqs, file);
     assert.ok(faq.mainEntity.every(question => question["@type"] === "Question" && question.acceptedAnswer["@type"] === "Answer"));
   }
 
-  const article = one("Article");
-  const isDraft = html.includes(">Draft outline<");
+  const article = one("BlogPosting");
+  assert.ok(!one("Article"), file);
   if (isDraft) assert.match(html, /<meta name="robots" content="noindex/, file);
   const isArticle = path.startsWith("blog/") && path !== "blog/" && !isDraft;
   assert.equal(Boolean(article), isArticle, file);
   if (article) {
     articlePages.add(path);
     assert.equal(article["@id"], url + "#article");
-    assert.equal(article.mainEntityOfPage, url);
+    assert.equal(article.mainEntityOfPage["@id"], webpage["@id"]);
+    assert.ok(webpage.about.some(entity => entity["@id"] === article["@id"]), file);
     assert.equal(article.publisher["@id"], organizationId);
     assert.equal(article.headline, text(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? ""));
     assert.equal(new URL(article.image).origin, origin);
@@ -146,10 +172,52 @@ for (const file of readdirSync(build, { recursive: true }).filter(name => name.e
     assert.equal(article.author["@type"], "Person");
     assert.ok(article.author.name && article.author["@id"], file);
   }
+
+  const collectionTypes = {
+    "services/": 10,
+    "locations/": 8,
+    "blog/": 7,
+    "portfolio/": 5,
+  };
+  const expectedItems = collectionTypes[path];
+  const collectionPage = [webpage?.["@type"]].flat().includes("CollectionPage");
+  assert.equal(collectionPage, expectedItems !== undefined, file);
+  const itemList = one("ItemList");
+  assert.equal(Boolean(itemList), expectedItems !== undefined, file);
+  if (itemList) {
+    assert.equal(itemList["@id"], url + "#itemlist");
+    assert.equal(itemList.numberOfItems, expectedItems);
+    assert.equal(itemList.itemListElement.length, expectedItems);
+    assert.ok(itemList.itemListElement.every((item, index) =>
+      item["@type"] === "ListItem" && item.position === index + 1 && item.item?.["@id"],
+    ), file);
+    assert.equal(webpage.mainEntity["@id"], itemList["@id"]);
+    listItemReferences.push(...itemList.itemListElement.map(item => item.item["@id"]));
+  }
+
+  const work = one("CreativeWork");
+  const isPortfolioDetail = path.startsWith("portfolio/") && path !== "portfolio/";
+  assert.equal(Boolean(work), isPortfolioDetail, file);
+  if (work) {
+    portfolioPages.add(path);
+    assert.equal(work["@id"], url + "#creativework");
+    assert.equal(work.mainEntityOfPage["@id"], webpage["@id"]);
+    assert.equal(webpage.mainEntity["@id"], work["@id"]);
+    assert.equal(work.creator["@id"], organizationId);
+  }
+
+  const expectedPageType = {
+    "about/": "AboutPage",
+    "contact/": "ContactPage",
+  }[path];
+  if (expectedPageType) assert.ok([webpage["@type"]].flat().includes(expectedPageType), file);
 }
 
 assert.equal(servicePages.size, 10);
 assert.equal(locationPages.size, 8);
 assert.equal(articlePages.size, 7);
+assert.equal(portfolioPages.size, 5);
+assert.equal(pageEntities.size, 41);
+assert.ok(listItemReferences.every(id => definedIds.has(id)), "Every ItemList item must reference a defined page entity");
 assert.ok(!entities.has("AggregateRating"));
-console.log(`JSON-LD verified across the built routes (${servicePages.size} services, ${locationPages.size} locations, ${articlePages.size} articles).`);
+console.log(`JSON-LD verified across ${pageEntities.size} canonical pages (${servicePages.size} services, ${locationPages.size} locations, ${articlePages.size} articles, ${portfolioPages.size} case studies).`);

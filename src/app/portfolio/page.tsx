@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
+import { clientWork, workPath } from "@/data/client-work";
 import { pageMetadata } from "@/lib/seo";
+import { itemListSchema, schemaEntityRef, webPageSchema } from "@/lib/schema";
 import { ProjectIndex } from "./project-index";
 import "./portfolio.css";
 
 const path = "/portfolio/";
 const description = "Explore Ortix Digital's website development, paid advertising, social media and CRM projects, including recruitment work for Teammates HR Solutions.";
-export const metadata = pageMetadata("Digital Marketing & Website Portfolio | Ortix Digital", description, path, false, {
+const pageName = "Digital Marketing & Website Portfolio | Ortix Digital";
+const portfolioItems = clientWork.map(({ id, name }) => ({
+  name,
+  path: workPath(id),
+  fragment: "creativework",
+}));
+export const metadata = pageMetadata(pageName, description, path, false, {
   src: "/brand/portfolio/teammates-desktop.webp",
   width: 1425,
   height: 850,
@@ -16,6 +25,11 @@ export const metadata = pageMetadata("Digital Marketing & Website Portfolio | Or
 
 export default function PortfolioPage() {
   return <div className="folio">
+    <JsonLd data={webPageSchema(path, pageName, description, {
+      pageTypes: ["CollectionPage"],
+      mainEntity: schemaEntityRef(path, "itemlist"),
+    })} />
+    <JsonLd data={itemListSchema(path, portfolioItems)} />
     <div className="shell">
       <Breadcrumbs current={{ label: "Portfolio", href: path }} />
       <header className="folio-intro">

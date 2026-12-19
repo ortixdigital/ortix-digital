@@ -1,5 +1,3 @@
-import { JsonLd } from "@/components/JsonLd";
-import { faqSchema } from "@/lib/schema";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { auditContactPath } from "@/data/route-slugs";
@@ -15,6 +13,8 @@ const questions = [
   ["Can you improve my existing website?", "Yes. We can review your mobile layout, service pages, page speed and enquiry forms, then recommend which improvements to make on your current site."],
   ["Can you help my team follow up on enquiries?", "Yes. WhatsApp automation can collect the first details or route enquiries. A custom CRM can help your team assign each lead and track the next follow-up."],
 ] satisfies readonly [question: string, answer: string, href?: string][];
+
+export const homeFaqQuestions = questions;
 
 const midpoint = Math.ceil(questions.length / 2);
 const columns = [questions.slice(0, midpoint), questions.slice(midpoint)];
@@ -32,6 +32,5 @@ export function FAQ() {
         </details>)}
       </div>)}
     </div>
-    <JsonLd data={faqSchema("/", questions)} />
   </div></section>;
 }

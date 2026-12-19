@@ -1,14 +1,23 @@
 import { SignalServiceIcon } from "@/components/home/signal-service-icon";
 import { InnerHero } from "@/components/layout/inner-page";
+import { JsonLd } from "@/components/JsonLd";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { servicesDirectoryPath } from "@/data/navigation";
 import { auditContactPath, servicePath } from "@/data/route-slugs";
 import { serviceCategories, services } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
+import { itemListSchema, schemaEntityRef, webPageSchema } from "@/lib/schema";
 import "./services-directory.css";
 
 const description = "Explore Ortix Digital’s marketing services in Bangalore, from SEO and paid ads to website design, branding, WhatsApp automation and custom CRM development.";
+const pageName = "Digital Marketing Services in Bangalore | Ortix Digital";
+const path = servicesDirectoryPath;
+const serviceItems = services.map(({ slug, title }) => ({
+  name: title,
+  path: servicePath(slug),
+  fragment: "service",
+}));
 
 const categories = [
   { id: "marketing", title: "Marketing", summary: "Reach people through search, advertising, social media, email and WhatsApp campaigns." },
@@ -16,14 +25,15 @@ const categories = [
   { id: "automation", title: "Automation & CRM", summary: "Help your team respond to enquiries, assign leads and keep track of follow-ups." },
 ] as const;
 
-export const metadata = pageMetadata(
-  "Digital Marketing Services in Bangalore | Ortix Digital",
-  description,
-  servicesDirectoryPath,
-);
+export const metadata = pageMetadata(pageName, description, path);
 
 export default function ServicesPage() {
   return <>
+    <JsonLd data={webPageSchema(path, pageName, description, {
+      pageTypes: ["CollectionPage"],
+      mainEntity: schemaEntityRef(path, "itemlist"),
+    })} />
+    <JsonLd data={itemListSchema(path, serviceItems)} />
     <div className="services-directory-hero">
       <InnerHero
         title={<>Digital marketing services for <em>Bangalore businesses.</em></>}
